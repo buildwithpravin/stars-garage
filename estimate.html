@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Menu & Estimate Builder | Stars Garage — Ajman, UAE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Barlow Condensed', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#D91E2A',
+                            darkRed: '#B8141F',
+                            lightRed: '#FDF2F3',
+                            ink: '#14171A',
+                            slate: '#4A525D',
+                            surface: '#F4F5F7',
+                            border: '#E2E5E9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-brand-ink font-sans antialiased selection:bg-brand-red selection:text-white">
+
+    <!-- 1. Top Utility Bar -->
+    <div class="bg-brand-ink text-white text-xs border-b border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+                <a href="https://maps.app.goo.gl/QGmuv3PBgX6o1ooC8" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-red"></i>
+                    Al Doha St, New Industrial Area, Ajman, UAE
+                </a>
+                <span class="hidden sm:flex items-center gap-1.5 text-neutral-300">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-red"></i>
+                    Sat – Thu: 8:00 AM – 8:00 PM <span class="text-neutral-500">(Fri Closed)</span>
+                </span>
+            </div>
+            <div class="flex items-center gap-5 ml-auto sm:ml-0">
+                <a href="tel:+971508945745" class="flex items-center gap-1.5 font-semibold text-white hover:text-red-400 transition-colors">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-red"></i>
+                    +971 50 894 5745
+                </a>
+                <a href="https://wa.me/971508945745" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    WhatsApp Desk
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Main Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="/" class="flex items-center gap-3.5 group focus:outline-none">
+                    <svg class="w-11 h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stars Garage Logo">
+                        <polygon points="50,3 63.5,35.5 98,38.5 71.5,61 79.5,95 50,76.5 20.5,95 28.5,61 2,38.5 36.5,35.5" fill="#D91E2A"/>
+                        <path d="M58.5 46.5H49.5V52.5H53.8C53.1 55.3 51.1 56.8 48.2 56.8C44.2 56.8 41.6 53.9 41.6 49.5C41.6 45.1 44.3 42.2 48.3 42.2C50.8 42.2 52.7 43.3 53.6 45.2L59.2 42.3C57.3 38.6 53.4 36.4 48.2 36.4C40.5 36.4 35.1 41.8 35.1 49.5C35.1 57.2 40.4 62.6 47.9 62.6C55.4 62.6 59.6 57.5 59.6 49.8C59.6 48.6 59.2 47.4 58.5 46.5Z" fill="#FFFFFF"/>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span class="font-display text-2xl sm:text-[28px] font-extrabold tracking-tight text-brand-ink leading-none uppercase">
+                            STARS <span class="text-brand-red">GARAGE</span>
+                        </span>
+                        <span class="text-[10px] font-bold tracking-[0.22em] text-brand-slate uppercase mt-1">
+                            AJMAN • UAE
+                        </span>
+                    </div>
+                </a>
+
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="/" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Home</a>
+                    <a href="/estimate" class="text-sm font-bold text-brand-red transition-colors">Services & Estimate</a>
+                    <a href="/about" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">About Us</a>
+                    <a href="/contact" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Contact Us</a>
+                </nav>
+
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="#calculator" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-brand-border bg-brand-surface hover:border-brand-ink text-brand-ink text-xs font-bold transition-colors">
+                        <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-red"></i>
+                        <span>Estimate</span>
+                        <span id="nav-estimate-count" class="px-1.5 py-0.5 rounded bg-brand-ink text-white text-[11px] font-extrabold">1</span>
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-2 lg:hidden">
+                    <a href="#calculator" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-surface border border-brand-border text-brand-ink text-xs font-bold">
+                        <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-red"></i>
+                        <span id="mobile-estimate-count">1</span>
+                    </a>
+                    <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation" class="p-2.5 rounded-lg border border-brand-border text-brand-ink hover:bg-brand-surface">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu-panel" class="hidden lg:hidden bg-white border-b border-brand-border px-4 pt-3 pb-6 space-y-2">
+            <a href="/" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Home</a>
+            <a href="/estimate" class="block px-3 py-2.5 rounded-lg text-sm font-bold bg-brand-surface text-brand-red">Services & Estimate Builder</a>
+            <a href="/about" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">About Us</a>
+            <a href="/contact" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Contact Us</a>
+        </div>
+    </header>
+
+    <!-- 3. Filterable Services Catalog -->
+    <section id="services" class="py-12 lg:py-16 bg-white border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Standardized Multi-Brand Workshop Menu</span>
+                    <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-ink uppercase mt-1">Repair & Maintenance Catalog</h1>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="service-tabs">
+                    <button type="button" data-category="all" class="service-tab active px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-brand-ink text-white transition-colors">All Services</button>
+                    <button type="button" data-category="periodic" class="service-tab px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-brand-surface text-brand-ink hover:bg-neutral-200 transition-colors">Periodic Maintenance</button>
+                    <button type="button" data-category="mechanical" class="service-tab px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-brand-surface text-brand-ink hover:bg-neutral-200 transition-colors">Mechanical & Engine</button>
+                    <button type="button" data-category="ac" class="service-tab px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-brand-surface text-brand-ink hover:bg-neutral-200 transition-colors">AC & Electrical</button>
+                    <button type="button" data-category="brakes" class="service-tab px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-brand-surface text-brand-ink hover:bg-neutral-200 transition-colors">Brakes & Suspension</button>
+                    <button type="button" data-category="diagnostics" class="service-tab px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-brand-surface text-brand-ink hover:bg-neutral-200 transition-colors">Diagnostics & RTA Passing</button>
+                </div>
+            </div>
+
+            <div id="services-catalog-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- 4. Interactive Service Estimate & WhatsApp Booking Calculator -->
+    <section id="calculator" class="py-16 lg:py-24 bg-brand-surface border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Workshop Job Card & Estimate Builder</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-ink uppercase mt-1">Build Your Estimate & Schedule Drop-Off</h2>
+                <p class="text-sm text-brand-slate mt-2">
+                    Select any vehicle make, choose one or more services, and generate an itemized AED parts & labor estimate ready to send to our Ajman workshop desk.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="bg-white border border-brand-border rounded-xl p-6">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <span class="w-6 h-6 rounded bg-brand-ink text-white text-xs font-extrabold flex items-center justify-center">1</span>
+                            <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">Vehicle Specifications</h3>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="calc-make" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Make *</label>
+                                <select id="calc-make" class="w-full rounded-lg bg-brand-surface border border-brand-border px-3.5 py-2.5 text-sm font-semibold text-brand-ink focus:outline-none focus:border-brand-red">
+                                    <option value="Toyota">Toyota</option>
+                                    <option value="Nissan">Nissan</option>
+                                    <option value="Lexus">Lexus</option>
+                                    <option value="Honda">Honda</option>
+                                    <option value="Mitsubishi">Mitsubishi</option>
+                                    <option value="Hyundai">Hyundai</option>
+                                    <option value="Kia">Kia</option>
+                                    <option value="Mazda">Mazda</option>
+                                    <option value="Suzuki">Suzuki</option>
+                                    <option value="Infiniti">Infiniti</option>
+                                    <option value="Subaru">Subaru</option>
+                                    <option value="Ford">Ford</option>
+                                    <option value="Chevrolet">Chevrolet</option>
+                                    <option value="GMC / Dodge / Jeep">GMC / Dodge / Jeep</option>
+                                    <option value="Mercedes-Benz">Mercedes-Benz</option>
+                                    <option value="BMW / Audi / VW">BMW / Audi / VW</option>
+                                    <option value="MG / Geely / Changan">MG / Geely / Changan</option>
+                                    <option value="Other Make">Other Make</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="calc-model" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Model *</label>
+                                <input type="text" id="calc-model" placeholder="e.g. Camry, Patrol, C200, Explorer" class="w-full rounded-lg bg-brand-surface border border-brand-border px-3.5 py-2.5 text-sm text-brand-ink placeholder-neutral-400 focus:outline-none focus:border-brand-red">
+                            </div>
+
+                            <div>
+                                <label for="calc-year" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Model Year *</label>
+                                <select id="calc-year" class="w-full rounded-lg bg-brand-surface border border-brand-border px-3.5 py-2.5 text-sm font-semibold text-brand-ink focus:outline-none focus:border-brand-red"></select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Engine Configuration *</label>
+                                <div class="grid grid-cols-3 gap-2" id="engine-selector">
+                                    <button type="button" data-engine="4-Cylinder" class="engine-btn active py-2.5 px-2 rounded-lg border border-brand-ink bg-brand-ink text-white text-xs font-bold transition-colors">4-Cyl</button>
+                                    <button type="button" data-engine="V6 Engine" class="engine-btn py-2.5 px-2 rounded-lg border border-brand-border bg-white text-brand-ink hover:border-brand-ink text-xs font-bold transition-colors">V6</button>
+                                    <button type="button" data-engine="V8 Engine" class="engine-btn py-2.5 px-2 rounded-lg border border-brand-border bg-white text-brand-ink hover:border-brand-ink text-xs font-bold transition-colors">V8</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-brand-border rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded bg-brand-ink text-white text-xs font-extrabold flex items-center justify-center">2</span>
+                                <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">Select Services & Symptoms</h3>
+                            </div>
+                            <button type="button" id="clear-services-btn" class="text-xs font-bold text-brand-red hover:underline">Clear All</button>
+                        </div>
+
+                        <div id="calculator-service-list" class="grid sm:grid-cols-2 gap-2.5 mb-4"></div>
+
+                        <div>
+                            <label for="calc-symptom" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Specific Mechanical Symptom / Notes (Optional)</label>
+                            <textarea id="calc-symptom" rows="2" placeholder="e.g. AC blowing warm in traffic, vibration when braking at 100 km/h, check engine light..." class="w-full rounded-lg bg-brand-surface border border-brand-border px-3.5 py-2.5 text-sm text-brand-ink placeholder-neutral-400 focus:outline-none focus:border-brand-red"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-brand-border rounded-xl p-6">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <span class="w-6 h-6 rounded bg-brand-ink text-white text-xs font-extrabold flex items-center justify-center">3</span>
+                            <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">Drop-Off Slot & Contact</h3>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="calc-date" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Preferred Drop-Off Date</label>
+                                <input type="date" id="calc-date" class="w-full rounded-lg bg-brand-surface border border-brand-border px-3.5 py-2.5 text-sm font-semibold text-brand-ink focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div>
+                                <label for="calc-slot" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Time Window (Sat–Thu)</label>
+                                <select id="calc-slot" class="w-full rounded-lg bg-brand-surface border border-brand-border px-3.5 py-2.5 text-sm font-semibold text-brand-ink focus:outline-none focus:border-brand-red">
+                                    <option value="8:00 AM – 10:30 AM (Morning Drop-off)">8:00 AM – 10:30 AM (Morning)</option>
+                                    <option value="10:30 AM – 1:30 PM (Midday)">10:30 AM – 1:30 PM (Midday)</option>
+                                    <option value="2:00 PM – 5:00 PM (Afternoon)">2:00 PM – 5:00 PM (Afternoon)</option>
+                                    <option value="5:00 PM – 8:00 PM (Evening)">5:00 PM – 8:00 PM (Evening)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="calc-name" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Your Name</label>
+                                <input type="text" id="calc-name" placeholder="Full Name" class="w-full rounded-lg bg-brand-surface border border-brand-border px-3.5 py-2.5 text-sm text-brand-ink placeholder-neutral-400 focus:outline-none focus:border-brand-red">
+                            </div>
+                            <div>
+                                <label for="calc-phone" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">UAE Mobile Number</label>
+                                <input type="tel" id="calc-phone" placeholder="050 123 4567" class="w-full rounded-lg bg-brand-surface border border-brand-border px-3.5 py-2.5 text-sm text-brand-ink placeholder-neutral-400 focus:outline-none focus:border-brand-red">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 lg:sticky lg:top-24">
+                    <div class="bg-white border-2 border-brand-ink rounded-xl overflow-hidden shadow-md">
+                        <div class="bg-brand-ink text-white px-6 py-4 flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-brand-red">Itemized AED Breakdown</span>
+                                <h3 class="font-display text-2xl font-extrabold uppercase tracking-wide">Workshop Estimate Summary</h3>
+                            </div>
+                            <i data-lucide="file-spreadsheet" class="w-6 h-6 text-brand-red"></i>
+                        </div>
+
+                        <div class="p-6 space-y-5">
+                            <div class="pb-4 border-b border-brand-border flex items-center justify-between">
+                                <div>
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-brand-slate">Selected Vehicle</p>
+                                    <p id="summary-vehicle" class="text-base font-extrabold text-brand-ink mt-0.5">2020 Toyota (4-Cylinder)</p>
+                                </div>
+                                <span id="summary-time" class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-xs font-bold text-brand-ink">Est. 0 Mins</span>
+                            </div>
+
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-brand-slate mb-2.5">Selected Services</p>
+                                <div id="summary-items-list" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+                            </div>
+
+                            <div class="p-4 rounded-lg bg-brand-surface border border-brand-border space-y-2 text-sm">
+                                <div class="flex justify-between text-brand-slate">
+                                    <span>Estimated OEM Parts</span>
+                                    <span id="summary-parts" class="font-bold text-brand-ink">AED 0</span>
+                                </div>
+                                <div class="flex justify-between text-brand-slate">
+                                    <span>Estimated Workshop Labor</span>
+                                    <span id="summary-labor" class="font-bold text-brand-ink">AED 0</span>
+                                </div>
+                                <div class="pt-2.5 border-t border-brand-border flex justify-between items-baseline">
+                                    <span class="font-extrabold text-brand-ink uppercase text-xs tracking-wider">Total Estimated Range</span>
+                                    <span id="summary-total" class="font-display text-2xl font-extrabold text-brand-red">AED 0</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-slate">WhatsApp Job Card Preview</span>
+                                    <button type="button" id="copy-jobcard-btn" class="inline-flex items-center gap-1 text-xs font-bold text-brand-red hover:text-brand-darkRed">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        <span id="copy-jobcard-text">Copy Job Card</span>
+                                    </button>
+                                </div>
+                                <pre id="jobcard-preview" class="p-3 rounded-lg bg-brand-surface border border-brand-border text-[11px] text-brand-ink font-mono whitespace-pre-wrap leading-relaxed"></pre>
+                            </div>
+
+                            <div class="space-y-2.5 pt-1">
+                                <button type="button" id="send-whatsapp-booking" class="w-full py-3.5 px-5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    Send Booking & Estimate via WhatsApp
+                                </button>
+                                <p class="text-[11px] text-center text-brand-slate">
+                                    No advance payment required. Final quote confirmed upon physical inspection.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Footer -->
+    <footer class="bg-brand-ink text-white pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-800">
+                <div class="lg:col-span-5 space-y-4">
+                    <a href="/" class="inline-flex items-center gap-3.5">
+                        <svg class="w-11 h-11 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stars Garage Logo">
+                            <polygon points="50,3 63.5,35.5 98,38.5 71.5,61 79.5,95 50,76.5 20.5,95 28.5,61 2,38.5 36.5,35.5" fill="#D91E2A"/>
+                            <path d="M58.5 46.5H49.5V52.5H53.8C53.1 55.3 51.1 56.8 48.2 56.8C44.2 56.8 41.6 53.9 41.6 49.5C41.6 45.1 44.3 42.2 48.3 42.2C50.8 42.2 52.7 43.3 53.6 45.2L59.2 42.3C57.3 38.6 53.4 36.4 48.2 36.4C40.5 36.4 35.1 41.8 35.1 49.5C35.1 57.2 40.4 62.6 47.9 62.6C55.4 62.6 59.6 57.5 59.6 49.8C59.6 48.6 59.2 47.4 58.5 46.5Z" fill="#FFFFFF"/>
+                        </svg>
+                        <div class="flex flex-col">
+                            <span class="font-display text-2xl font-extrabold tracking-tight text-white leading-none uppercase">
+                                STARS <span class="text-brand-red">GARAGE</span>
+                            </span>
+                            <span class="text-[10px] font-bold tracking-[0.22em] text-neutral-400 uppercase mt-1">
+                                AJMAN • UAE
+                            </span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-neutral-400 max-w-md leading-relaxed">
+                        Multi-brand automotive maintenance, computer diagnostics, AC repair, and mechanical overhauls on Al Doha Street, New Industrial Area, Ajman.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="tel:+971508945745" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold transition-colors">
+                            <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-red"></i>
+                            +971 50 894 5745
+                        </a>
+                        <a href="https://wa.me/971508945745" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-xs font-bold transition-colors">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                            WhatsApp Desk
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-display text-base font-extrabold uppercase tracking-wider text-white">Pages</h4>
+                    <ul class="space-y-2 text-sm text-neutral-400">
+                        <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="/estimate" class="hover:text-white transition-colors">Services & Estimate Calculator</a></li>
+                        <li><a href="/about" class="hover:text-white transition-colors">About Stars Garage</a></li>
+                        <li><a href="/contact" class="hover:text-white transition-colors">Contact & Location</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="font-display text-base font-extrabold uppercase tracking-wider text-white">Workshop Address & Hours</h4>
+                    <div class="space-y-2 text-sm text-neutral-400">
+                        <p class="flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-red shrink-0 mt-1"></i>
+                            <a href="https://maps.app.goo.gl/QGmuv3PBgX6o1ooC8" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                                Stars Garage, Al Doha Street (شارع الدوحه), New Industrial Area, Ajman, UAE
+                            </a>
+                        </p>
+                        <p class="flex items-start gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-brand-red shrink-0 mt-1"></i>
+                            <span>Saturday – Thursday: 8:00 AM – 8:00 PM<br><span class="text-neutral-500">Friday: Closed</span></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-neutral-500">
+                <p>© <span id="footer-year"></span> Stars Garage Automotive Workshop, Ajman, UAE. All rights reserved.</p>
+                <p>Multi-Brand Automotive Service Center</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+            const WORKSHOP_WA_NUMBER = '971508945745';
+
+            const SERVICES_DATA = [
+                {
+                    id: 'major-10k',
+                    category: 'periodic',
+                    categoryLabel: 'Periodic Maintenance',
+                    title: '10,000 KM Major Periodic Service',
+                    partsBase: 140,
+                    laborBase: 80,
+                    durationMins: 60,
+                    timeLabel: '60 Mins',
+                    checklist: [
+                        'Fully synthetic 5W-30 / 5W-40 engine oil & genuine OEM oil filter',
+                        'Engine air filter & cabin AC filter inspection/cleaning',
+                        '36-point vehicle health & fluid level top-up'
+                    ]
+                },
+                {
+                    id: 'ac-gcc',
+                    category: 'ac',
+                    categoryLabel: 'AC & Electrical',
+                    title: 'GCC Spec AC System & Gas Recharge',
+                    partsBase: 110,
+                    laborBase: 90,
+                    durationMins: 75,
+                    timeLabel: '75 Mins',
+                    checklist: [
+                        'R134a refrigerant recovery, vacuum leak test & precision recharge',
+                        'Condenser external pressure wash & cooling fan pressure check',
+                        'Cabin vent temperature & compressor clutch verification'
+                    ]
+                },
+                {
+                    id: 'gearbox-flush',
+                    category: 'mechanical',
+                    categoryLabel: 'Mechanical & Engine',
+                    title: 'Automatic / CVT Gearbox Fluid Flush',
+                    partsBase: 190,
+                    laborBase: 110,
+                    durationMins: 90,
+                    timeLabel: '90 Mins',
+                    checklist: [
+                        'Manufacturer-spec ATF / CVT / Dual-Clutch transmission fluid',
+                        'Transmission pan gasket & strainer inspection',
+                        'TCM adaptation reset & road shift-quality verification'
+                    ]
+                },
+                {
+                    id: 'brake-overhaul',
+                    category: 'brakes',
+                    categoryLabel: 'Brakes & Suspension',
+                    title: 'Brake Pads & Disc Skimming Package',
+                    partsBase: 160,
+                    laborBase: 100,
+                    durationMins: 90,
+                    timeLabel: '90 Mins',
+                    checklist: [
+                        'Front or rear OEM brake pad replacement & caliper pin lubrication',
+                        'Precision on-car or lathe brake rotor disc resurfacing',
+                        'Brake fluid moisture test & ABS bleed check'
+                    ]
+                },
+                {
+                    id: 'suspension-overhaul',
+                    category: 'brakes',
+                    categoryLabel: 'Brakes & Suspension',
+                    title: 'Suspension & Steering Overhaul',
+                    partsBase: 220,
+                    laborBase: 150,
+                    durationMins: 150,
+                    timeLabel: '2.5 Hours',
+                    checklist: [
+                        'Lower control arm bushings, ball joints & stabilizer link check',
+                        'Shock absorber rebound test & steering rack boot inspection',
+                        'Wheel alignment geometry preparation'
+                    ]
+                },
+                {
+                    id: 'obd-scan',
+                    category: 'diagnostics',
+                    categoryLabel: 'Diagnostics & RTA Passing',
+                    title: 'Computerized OBD-II Engine Diagnostics',
+                    partsBase: 0,
+                    laborBase: 100,
+                    durationMins: 45,
+                    timeLabel: '45 Mins',
+                    checklist: [
+                        'Full ECU, TCM, ABS & SRS module fault code scan',
+                        'Live fuel trim, O2 sensor & misfire cylinder analysis',
+                        'Printed fault report & root-cause repair plan'
+                    ]
+                },
+                {
+                    id: 'rta-prep',
+                    category: 'diagnostics',
+                    categoryLabel: 'Diagnostics & RTA Passing',
+                    title: 'Pre-Purchase & RTA Passing Inspection',
+                    partsBase: 0,
+                    laborBase: 150,
+                    durationMins: 60,
+                    timeLabel: '60 Mins',
+                    checklist: [
+                        'Full 36-point mechanical, chassis & underbody hoist check',
+                        'Engine compression & transmission road test evaluation',
+                        'RTA renewal readiness checklist (lights, tires, leaks, brakes)'
+                    ]
+                },
+                {
+                    id: 'timing-engine',
+                    category: 'mechanical',
+                    categoryLabel: 'Mechanical & Engine',
+                    title: 'Engine Tune-Up & Timing Service',
+                    partsBase: 240,
+                    laborBase: 180,
+                    durationMins: 180,
+                    timeLabel: '3 Hours',
+                    checklist: [
+                        'Iridium spark plugs, throttle body & MAF sensor cleaning',
+                        'Serpentine drive belt & tensioner pulley inspection',
+                        'Fuel injector spray balance & PCV valve check'
+                    ]
+                },
+                {
+                    id: 'battery-electrical',
+                    category: 'ac',
+                    categoryLabel: 'AC & Electrical',
+                    title: 'Battery, Alternator & Starter Service',
+                    partsBase: 210,
+                    laborBase: 50,
+                    durationMins: 35,
+                    timeLabel: '35 Mins',
+                    checklist: [
+                        'High-heat UAE spec battery replacement with 12-month warranty',
+                        'Alternator charging output & parasitic draw test',
+                        'Terminal anti-corrosion treatment & ECU memory saver'
+                    ]
+                }
+            ];
+
+            const ENGINE_MULTIPLIERS = {
+                '4-Cylinder': 1.0,
+                'V6 Engine': 1.25,
+                'V8 Engine': 1.45
+            };
+
+            let selectedServiceIds = new Set(['major-10k']);
+            let selectedEngine = '4-Cylinder';
+            let activeCategory = 'all';
+
+            const mobileToggle = document.getElementById('mobile-menu-toggle');
+            const mobilePanel = document.getElementById('mobile-menu-panel');
+            mobileToggle.addEventListener('click', () => mobilePanel.classList.toggle('hidden'));
+
+            const calcYearSelect = document.getElementById('calc-year');
+            for (let y = 2026; y >= 2002; y--) {
+                const opt = document.createElement('option');
+                opt.value = y;
+                opt.textContent = y;
+                if (y === 2020) opt.selected = true;
+                calcYearSelect.appendChild(opt);
+            }
+
+            const calcDateInput = document.getElementById('calc-date');
+            const nextDay = new Date();
+            nextDay.setDate(nextDay.getDate() + 1);
+            if (nextDay.getDay() === 5) nextDay.setDate(nextDay.getDate() + 1);
+            calcDateInput.value = nextDay.toISOString().split('T')[0];
+            calcDateInput.min = new Date().toISOString().split('T')[0];
+
+            const catalogGrid = document.getElementById('services-catalog-grid');
+            function renderCatalog() {
+                catalogGrid.innerHTML = '';
+                const filtered = activeCategory === 'all'
+                    ? SERVICES_DATA
+                    : SERVICES_DATA.filter(s => s.category === activeCategory);
+
+                filtered.forEach(svc => {
+                    const isAdded = selectedServiceIds.has(svc.id);
+                    const startingTotal = svc.partsBase + svc.laborBase;
+
+                    const card = document.createElement('div');
+                    card.className = `rounded-xl border ${isAdded ? 'border-brand-red bg-brand-lightRed/30' : 'border-brand-border bg-white'} p-6 flex flex-col justify-between transition-all`;
+
+                    const checklistHtml = svc.checklist.map(item => `
+                        <li class="flex items-start gap-2 text-xs text-brand-slate">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-brand-red shrink-0 mt-0.5"></i>
+                            <span>${item}</span>
+                        </li>
+                    `).join('');
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-brand-surface text-brand-slate border border-brand-border">${svc.categoryLabel}</span>
+                                <span class="text-xs font-bold text-brand-ink flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-brand-red"></i>${svc.timeLabel}</span>
+                            </div>
+                            <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase leading-snug mb-3">${svc.title}</h3>
+                            <ul class="space-y-2 mb-6">${checklistHtml}</ul>
+                        </div>
+                        <div class="pt-4 border-t border-brand-border flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-slate block">Starting From</span>
+                                <span class="font-display text-2xl font-extrabold text-brand-ink">AED ${startingTotal}</span>
+                            </div>
+                            <button type="button" data-id="${svc.id}" class="toggle-estimate-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors ${isAdded ? 'bg-brand-ink text-white' : 'bg-brand-red hover:bg-brand-darkRed text-white'}">
+                                <i data-lucide="${isAdded ? 'check' : 'plus'}" class="w-3.5 h-3.5"></i>
+                                ${isAdded ? 'Added' : 'Add to Estimate'}
+                            </button>
+                        </div>
+                    `;
+                    catalogGrid.appendChild(card);
+                });
+
+                lucide.createIcons();
+
+                document.querySelectorAll('.toggle-estimate-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-id');
+                        if (selectedServiceIds.has(id)) selectedServiceIds.delete(id);
+                        else selectedServiceIds.add(id);
+                        renderCatalog();
+                        renderCalculatorCheckboxes();
+                        updateEstimateSummary();
+                    });
+                });
+            }
+
+            document.querySelectorAll('.service-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.service-tab').forEach(t => {
+                        t.classList.remove('active', 'bg-brand-ink', 'text-white');
+                        t.classList.add('bg-brand-surface', 'text-brand-ink');
+                    });
+                    tab.classList.add('active', 'bg-brand-ink', 'text-white');
+                    tab.classList.remove('bg-brand-surface', 'text-brand-ink');
+                    activeCategory = tab.getAttribute('data-category');
+                    renderCatalog();
+                });
+            });
+
+            const calcServiceList = document.getElementById('calculator-service-list');
+            function renderCalculatorCheckboxes() {
+                calcServiceList.innerHTML = '';
+                SERVICES_DATA.forEach(svc => {
+                    const checked = selectedServiceIds.has(svc.id);
+                    const label = document.createElement('label');
+                    label.className = `cursor-pointer flex items-center justify-between gap-2 p-3 rounded-lg border text-xs font-bold transition-colors ${checked ? 'border-brand-red bg-white text-brand-ink shadow-xs' : 'border-brand-border bg-brand-surface/70 text-brand-slate hover:border-brand-ink'}`;
+                    label.innerHTML = `
+                        <span class="flex items-center gap-2.5">
+                            <input type="checkbox" value="${svc.id}" ${checked ? 'checked' : ''} class="calc-svc-checkbox accent-[#D91E2A] w-4 h-4 rounded">
+                            <span class="leading-tight">${svc.title}</span>
+                        </span>
+                        <span class="text-[11px] font-extrabold text-brand-ink shrink-0">AED ${svc.partsBase + svc.laborBase}+</span>
+                    `;
+                    calcServiceList.appendChild(label);
+                });
+
+                document.querySelectorAll('.calc-svc-checkbox').forEach(cb => {
+                    cb.addEventListener('change', () => {
+                        if (cb.checked) selectedServiceIds.add(cb.value);
+                        else selectedServiceIds.delete(cb.value);
+                        renderCatalog();
+                        renderCalculatorCheckboxes();
+                        updateEstimateSummary();
+                    });
+                });
+            }
+
+            function setEngineType(engine) {
+                selectedEngine = engine;
+                document.querySelectorAll('.engine-btn').forEach(btn => {
+                    if (btn.getAttribute('data-engine') === engine) {
+                        btn.classList.add('active', 'border-brand-ink', 'bg-brand-ink', 'text-white');
+                        btn.classList.remove('border-brand-border', 'bg-white', 'text-brand-ink');
+                    } else {
+                        btn.classList.remove('active', 'border-brand-ink', 'bg-brand-ink', 'text-white');
+                        btn.classList.add('border-brand-border', 'bg-white', 'text-brand-ink');
+                    }
+                });
+            }
+
+            document.querySelectorAll('.engine-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setEngineType(btn.getAttribute('data-engine'));
+                    updateEstimateSummary();
+                });
+            });
+
+            document.getElementById('clear-services-btn').addEventListener('click', () => {
+                selectedServiceIds.clear();
+                renderCatalog();
+                renderCalculatorCheckboxes();
+                updateEstimateSummary();
+            });
+
+            const calcMake = document.getElementById('calc-make');
+            const calcModel = document.getElementById('calc-model');
+            const calcSymptom = document.getElementById('calc-symptom');
+            const calcSlot = document.getElementById('calc-slot');
+            const calcName = document.getElementById('calc-name');
+            const calcPhone = document.getElementById('calc-phone');
+
+            function updateEstimateSummary() {
+                const count = selectedServiceIds.size;
+                document.getElementById('nav-estimate-count').textContent = count;
+                document.getElementById('mobile-estimate-count').textContent = count;
+
+                const make = calcMake.value;
+                const model = calcModel.value.trim();
+                const year = calcYearSelect.value;
+                const mult = ENGINE_MULTIPLIERS[selectedEngine] || 1.0;
+
+                document.getElementById('summary-vehicle').textContent =
+                    `${year} ${make}${model ? ' ' + model : ''} (${selectedEngine})`;
+
+                const itemsContainer = document.getElementById('summary-items-list');
+                itemsContainer.innerHTML = '';
+
+                let totalParts = 0;
+                let totalLabor = 0;
+                let totalMins = 0;
+                const chosenTitles = [];
+
+                if (count === 0) {
+                    itemsContainer.innerHTML = `
+                        <div class="p-3 rounded-lg bg-brand-surface border border-dashed border-brand-border text-xs text-brand-slate text-center">
+                            No services selected yet. Choose services from the catalog or checklist.
+                        </div>
+                    `;
+                } else {
+                    SERVICES_DATA.forEach(svc => {
+                        if (selectedServiceIds.has(svc.id)) {
+                            const p = Math.round((svc.partsBase * mult) / 5) * 5;
+                            const l = Math.round((svc.laborBase * (mult > 1 ? 1.15 : 1)) / 5) * 5;
+                            totalParts += p;
+                            totalLabor += l;
+                            totalMins += svc.durationMins;
+                            chosenTitles.push(`${svc.title} (~AED ${p + l})`);
+
+                            const row = document.createElement('div');
+                            row.className = 'flex items-center justify-between gap-2 text-xs py-1.5 px-2.5 rounded bg-brand-surface border border-brand-border';
+                            row.innerHTML = `
+                                <span class="font-semibold text-brand-ink truncate">${svc.title}</span>
+                                <span class="font-bold text-brand-ink shrink-0">AED ${p + l}</span>
+                            `;
+                            itemsContainer.appendChild(row);
+                        }
+                    });
+                }
+
+                const grandLow = totalParts + totalLabor;
+                const grandHigh = Math.round((grandLow * 1.25) / 10) * 10;
+
+                document.getElementById('summary-parts').textContent = `AED ${totalParts}`;
+                document.getElementById('summary-labor').textContent = `AED ${totalLabor}`;
+                document.getElementById('summary-total').textContent =
+                    grandLow > 0 ? `AED ${grandLow} – ${grandHigh}` : 'AED 0';
+
+                const hoursText = totalMins >= 60
+                    ? `${(totalMins / 60).toFixed(1).replace('.0', '')} Hrs`
+                    : `${totalMins} Mins`;
+                document.getElementById('summary-time').textContent = `Est. ${hoursText}`;
+
+                const dateVal = calcDateInput.value || 'Flexible';
+                const slotVal = calcSlot.value;
+                const custNameVal = calcName.value.trim();
+                const custPhoneVal = calcPhone.value.trim();
+                const symptomVal = calcSymptom.value.trim();
+
+                let jobCard = `STARS GARAGE AJMAN — SERVICE INQUIRY\n`;
+                jobCard += `Vehicle: ${year} ${make}${model ? ' ' + model : ''} (${selectedEngine})\n`;
+                jobCard += `Services:\n`;
+                if (chosenTitles.length > 0) {
+                    chosenTitles.forEach(t => { jobCard += `• ${t}\n`; });
+                    jobCard += `Est. Range: AED ${grandLow} – ${grandHigh}\n`;
+                } else {
+                    jobCard += `• General Inspection / Custom Request\n`;
+                }
+                jobCard += `Drop-off: ${dateVal} | ${slotVal}\n`;
+                if (custNameVal || custPhoneVal) {
+                    jobCard += `Customer: ${custNameVal || 'N/A'} (${custPhoneVal || 'N/A'})\n`;
+                }
+                if (symptomVal) {
+                    jobCard += `Notes: ${symptomVal}`;
+                }
+
+                document.getElementById('jobcard-preview').textContent = jobCard.trim();
+                return jobCard.trim();
+            }
+
+            [calcMake, calcModel, calcYearSelect, calcDateInput, calcSlot, calcName, calcPhone, calcSymptom].forEach(el => {
+                el.addEventListener('input', updateEstimateSummary);
+                el.addEventListener('change', updateEstimateSummary);
+            });
+
+            document.getElementById('copy-jobcard-btn').addEventListener('click', () => {
+                const text = updateEstimateSummary();
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    const label = document.getElementById('copy-jobcard-text');
+                    label.textContent = 'Copied to Clipboard';
+                    setTimeout(() => { label.textContent = 'Copy Job Card'; }, 2000);
+                } catch (err) {
+                    console.error('Copy failed', err);
+                }
+                document.body.removeChild(ta);
+            });
+
+            document.getElementById('send-whatsapp-booking').addEventListener('click', () => {
+                const message = updateEstimateSummary();
+                const url = `https://wa.me/${WORKSHOP_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+            });
+
+            renderCatalog();
+            renderCalculatorCheckboxes();
+            updateEstimateSummary();
+        });
+    </script>
+</body>
+</html>
