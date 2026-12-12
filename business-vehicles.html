@@ -144,15 +144,15 @@
                 </nav>
 
                 <div class="hidden md:flex items-center gap-3">
-                    <a href="#business-inquiry" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-sm font-bold shadow-sm transition-colors">
-                        <i data-lucide="briefcase" class="w-4 h-4"></i>
-                        Vehicle Inquiry
+                    <a href="#fleet-selector" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-sm font-bold shadow-sm transition-colors">
+                        <i data-lucide="truck" class="w-4 h-4"></i>
+                        Fleet Estimator
                     </a>
                 </div>
 
                 <div class="flex items-center gap-2 lg:hidden">
-                    <a href="#business-inquiry" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-red text-white text-xs font-bold">
-                        Inquiry
+                    <a href="#fleet-selector" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-red text-white text-xs font-bold">
+                        Fleet
                     </a>
                     <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation" class="p-2.5 rounded-lg border border-brand-border text-brand-ink hover:bg-brand-surface">
                         <i data-lucide="menu" class="w-5 h-5"></i>
@@ -171,8 +171,17 @@
     </header>
 
     <!-- 3. Business Vehicles Hero Section -->
-    <section class="py-12 lg:py-20 bg-white border-b border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="bg-white border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 lg:pt-8 lg:pb-16">
+            <div class="mb-6">
+                <!-- Single Live Status Box -->
+                <div id="live-status-box" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-surface border border-brand-border text-xs font-bold text-brand-ink w-fit">
+                    <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-neutral-400 shrink-0"></span>
+                    <span id="live-status-main">Checking status...</span>
+                    <span id="live-next-open" class="font-semibold text-brand-slate"></span>
+                </div>
+            </div>
+
             <div class="grid lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-brand-surface border border-brand-border text-xs font-bold uppercase tracking-wider text-brand-ink">
@@ -185,17 +194,18 @@
                     </h1>
 
                     <p class="text-base sm:text-lg text-brand-slate max-w-2xl leading-relaxed">
-                        We keep company cars, rental vehicles, and work pickups running smoothly from the New Industrial Area in Ajman. Our workshop provides mechanical and auto electrical works, diagnostics, and routine maintenance for businesses across the area.
+                        We keep company cars, vans, pickups, and commercial work vehicles running smoothly from the New Industrial Area in Ajman. Our workshop provides mechanical and auto electrical works, diagnostics, and routine maintenance for businesses across the area.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#business-inquiry" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-sm font-bold transition-colors shadow-sm">
-                            Request Business Vehicle Support
+                    <!-- Single-Row Hero Action Buttons -->
+                    <div class="flex flex-nowrap items-center gap-3 overflow-x-auto pb-1 pt-1">
+                        <a href="#fleet-selector" class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-xs sm:text-sm font-bold transition-colors shadow-sm">
+                            <span>Select Fleet Model</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
-                        <a href="https://wa.me/971558285216" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-brand-border bg-brand-surface hover:border-brand-ink text-brand-ink text-sm font-bold transition-colors">
+                        <a href="https://wa.me/971558285216" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-brand-border bg-brand-surface hover:border-brand-ink text-brand-ink text-xs sm:text-sm font-bold transition-colors">
                             <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
-                            WhatsApp (+971 55 828 5216)
+                            <span>WhatsApp</span>
                         </a>
                     </div>
                 </div>
@@ -211,7 +221,7 @@
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0 mt-0.5"></i>
-                                <span><strong class="text-brand-ink">Mechanical &amp; Auto Electrical:</strong> Full bay support for sedans, SUVs, vans, and work pickups based on parts and job scope.</span>
+                                <span><strong class="text-brand-ink">Vans, Pickups &amp; Light Trucks:</strong> Mechanical and auto electrical bay support across common commercial fleet models and other makes upon check.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0 mt-0.5"></i>
@@ -219,7 +229,7 @@
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-red shrink-0 mt-0.5"></i>
-                                <span><strong class="text-brand-ink">Clear AED Job Cards &amp; Billing:</strong> Itemized estimates, photo updates, and consolidated billing options for repeat accounts.</span>
+                                <span><strong class="text-brand-ink">Clear AED Estimates &amp; Updates:</strong> Itemized breakdown, practical repair guidance, and direct WhatsApp coordination.</span>
                             </li>
                         </ul>
                     </div>
@@ -228,191 +238,123 @@
         </div>
     </section>
 
-    <!-- 4. Who We Support & Services -->
-    <section class="py-16 lg:py-20 bg-brand-surface border-b border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-            <div>
-                <div class="max-w-2xl mb-8">
-                    <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Business Vehicle Categories</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-ink uppercase mt-1">Who We Support</h2>
-                    <p class="text-sm text-brand-slate mt-2">
-                        Supporting companies and commercial operators across Ajman who count on consistent maintenance without dealership delays.
+    <!-- 4. Commercial Fleet Models Grid & Indicative Estimator -->
+    <section id="fleet-selector" class="py-14 lg:py-20 bg-brand-surface border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Common Fleet Brands &amp; Models</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-ink uppercase mt-1">Select Fleet Vehicle Model</h2>
+                    <p class="text-sm text-brand-slate mt-1.5">
+                        Choose from common vans, people movers, pickup trucks, light commercial trucks, or <strong>Other Models</strong>.
                     </p>
                 </div>
 
-                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <div class="bg-white border border-brand-border rounded-xl p-6 space-y-2.5">
-                        <div class="w-10 h-10 rounded-lg bg-brand-lightRed text-brand-red flex items-center justify-center">
-                            <i data-lucide="building-2" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">Company Vehicles</h3>
-                        <p class="text-xs text-brand-slate leading-relaxed">Scheduled servicing, AC reliability, brakes, and RTA renewal prep for business and staff vehicles.</p>
-                    </div>
-
-                    <div class="bg-white border border-brand-border rounded-xl p-6 space-y-2.5">
-                        <div class="w-10 h-10 rounded-lg bg-brand-lightRed text-brand-red flex items-center justify-center">
-                            <i data-lucide="key-round" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">Car Rental Agencies</h3>
-                        <p class="text-xs text-brand-slate leading-relaxed">Fast turnaround on periodic oil and filter changes, AC cooling checks, brakes, and safety checks.</p>
-                    </div>
-
-                    <div class="bg-white border border-brand-border rounded-xl p-6 space-y-2.5">
-                        <div class="w-10 h-10 rounded-lg bg-brand-lightRed text-brand-red flex items-center justify-center">
-                            <i data-lucide="car" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">Used Car Dealers</h3>
-                        <p class="text-xs text-brand-slate leading-relaxed">Pre-sale mechanical and electrical checks, OBD-II diagnostics, AC service, and RTA passing readiness.</p>
-                    </div>
-
-                    <div class="bg-white border border-brand-border rounded-xl p-6 space-y-2.5">
-                        <div class="w-10 h-10 rounded-lg bg-brand-lightRed text-brand-red flex items-center justify-center">
-                            <i data-lucide="truck" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">Local Traders &amp; Work Vehicles</h3>
-                        <p class="text-xs text-brand-slate leading-relaxed">Practical upkeep for business pickups, light commercial vehicles, and daily-use cars in UAE heat.</p>
-                    </div>
+                <!-- Single-Row Category Buttons -->
+                <div id="fleet-cat-row" class="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1">
+                    <button type="button" data-cat="all" class="fleet-cat-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-ink text-white transition-colors">All Models</button>
+                    <button type="button" data-cat="vans" class="fleet-cat-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-white border border-brand-border text-brand-ink hover:border-brand-ink transition-colors">Vans &amp; Movers</button>
+                    <button type="button" data-cat="pickups" class="fleet-cat-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-white border border-brand-border text-brand-ink hover:border-brand-ink transition-colors">Pickups</button>
+                    <button type="button" data-cat="trucks" class="fleet-cat-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-white border border-brand-border text-brand-ink hover:border-brand-ink transition-colors">Light Trucks</button>
+                    <button type="button" data-cat="other" class="fleet-cat-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-white border border-brand-border text-brand-ink hover:border-brand-ink transition-colors">Other Models</button>
                 </div>
             </div>
 
-            <!-- Services Grid -->
-            <div class="bg-white border border-brand-border rounded-xl p-6 sm:p-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Workshop Scope</span>
-                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-brand-ink uppercase mt-1">Core Business Vehicle Services</h3>
+            <!-- Always-Grid Model Selection on All Viewports Including Mobile -->
+            <div id="fleet-models-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+            <!-- Custom Model Input When "Other Models" Is Selected -->
+            <div id="other-model-panel" class="hidden bg-white border-2 border-brand-ink rounded-xl p-4 sm:p-5">
+                <label for="other-model-input" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">
+                    Enter Other Brand &amp; Model *
+                </label>
+                <input type="text" id="other-model-input" placeholder="e.g. Mitsubishi Canter, Hino 300, Hyundai Staria, Mercedes Sprinter" class="w-full rounded-lg bg-brand-surface border border-brand-border px-3.5 py-2.5 text-sm font-medium text-brand-ink placeholder-neutral-400 focus:outline-none focus:border-brand-red">
+            </div>
+
+            <!-- Estimate Variance Notice -->
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3 text-xs text-amber-950">
+                <i data-lucide="info" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+                <p class="leading-relaxed">
+                    <strong>Note — Estimates May Vary:</strong> All AED figures shown below are indicative estimates for initial planning only. Final costs may vary depending on vehicle year, engine or payload variant, mileage, part availability, wear condition, and physical inspection at our workshop.
+                </p>
+            </div>
+
+            <!-- Services & Quote Card -->
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 bg-white border border-brand-border rounded-xl p-6 space-y-5">
+                    <h3 class="font-display text-xl sm:text-2xl font-extrabold text-brand-ink uppercase">Select Services &amp; Vehicle Count</h3>
+                    <div id="fleet-services-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                    <div class="grid sm:grid-cols-2 gap-4 pt-1">
+                        <div>
+                            <label for="bv-company" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Company / Business Name</label>
+                            <input type="text" id="bv-company" placeholder="e.g. Ajman Trading / Rental Co." class="w-full rounded-lg bg-brand-surface border border-brand-border px-3.5 py-2.5 text-sm text-brand-ink placeholder-neutral-400 focus:outline-none focus:border-brand-red">
+                        </div>
+                        <div>
+                            <label for="bv-count" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Number of Vehicles</label>
+                            <input type="number" id="bv-count" min="1" max="200" value="1" class="w-full rounded-lg bg-brand-surface border border-brand-border px-3.5 py-2.5 text-sm font-bold text-brand-ink focus:outline-none focus:border-brand-red">
+                        </div>
                     </div>
-                    <a href="estimate.html" class="text-xs font-bold text-brand-red hover:underline">
-                        Individual car owner? See Estimate Calculator →
-                    </a>
+
+                    <div>
+                        <label for="bv-notes" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Notes / Preferred Drop-Off Details</label>
+                        <textarea id="bv-notes" rows="2" placeholder="Share symptoms, upcoming RTA renewal dates, or preferred drop-off window..." class="w-full rounded-lg bg-brand-surface border border-brand-border px-3.5 py-2.5 text-sm text-brand-ink placeholder-neutral-400 focus:outline-none focus:border-brand-red"></textarea>
+                    </div>
                 </div>
 
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border">
-                        <p class="font-extrabold text-brand-ink uppercase mb-1">10,000 KM Preventive Maintenance</p>
-                        <p class="text-brand-slate">Synthetic oil and OEM filter changes, fluid level checks, and service interval tracking.</p>
+                <div class="lg:col-span-5 bg-white border-2 border-brand-ink rounded-xl overflow-hidden shadow-sm">
+                    <div class="bg-brand-ink text-white px-6 py-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-brand-red">Indicative AED Summary</span>
+                            <h3 class="font-display text-2xl font-extrabold uppercase">Fleet Estimate Box</h3>
+                        </div>
+                        <i data-lucide="clipboard-check" class="w-5 h-5 text-brand-red"></i>
                     </div>
-                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border">
-                        <p class="font-extrabold text-brand-ink uppercase mb-1">RTA Passing &amp; Pre-Renewal Prep</p>
-                        <p class="text-brand-slate">Underbody, brake, suspension, lighting, leak, and safety checks before registration renewal.</p>
-                    </div>
-                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border">
-                        <p class="font-extrabold text-brand-ink uppercase mb-1">GCC AC &amp; Cooling System Care</p>
-                        <p class="text-brand-slate">AC gas recharge, condenser and cooling fan checks, and radiator pressure testing for UAE heat.</p>
-                    </div>
-                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border">
-                        <p class="font-extrabold text-brand-ink uppercase mb-1">Brakes, Suspension &amp; Steering</p>
-                        <p class="text-brand-slate">Brake pads, disc skimming, control arm bushings, shocks, and wear-item replacements.</p>
-                    </div>
-                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border">
-                        <p class="font-extrabold text-brand-ink uppercase mb-1">OBD-II &amp; Electrical Diagnostics</p>
-                        <p class="text-brand-slate">Fault code scanning, warning light troubleshooting, batteries, alternators, and starters.</p>
-                    </div>
-                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border">
-                        <p class="font-extrabold text-brand-ink uppercase mb-1">Trial Vehicle Option</p>
-                        <p class="text-brand-slate">Start with 1–2 vehicles to experience our turnaround, communication, and pricing before adding more.</p>
+
+                    <div class="p-6 space-y-4">
+                        <div class="pb-3 border-b border-brand-border flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-slate block">Selected Model</span>
+                                <p id="bv-summary-model" class="text-sm sm:text-base font-extrabold text-brand-ink mt-0.5">Toyota Hiace</p>
+                            </div>
+                            <span id="bv-summary-qty" class="px-2.5 py-1 rounded bg-brand-surface border border-brand-border text-xs font-bold text-brand-ink shrink-0">1 Vehicle</span>
+                        </div>
+
+                        <div id="bv-summary-items" class="space-y-2 text-xs"></div>
+
+                        <div class="p-4 rounded-lg bg-brand-surface border border-brand-border space-y-2 text-xs sm:text-sm">
+                            <div class="flex justify-between text-brand-slate">
+                                <span>Est. Per Vehicle</span>
+                                <span id="bv-per-vehicle" class="font-bold text-brand-ink">AED 0</span>
+                            </div>
+                            <div class="pt-2 border-t border-brand-border flex justify-between items-baseline">
+                                <span class="font-extrabold text-brand-ink uppercase text-xs tracking-wider">Indicative Total</span>
+                                <span id="bv-total-range" class="font-display text-xl sm:text-2xl font-extrabold text-brand-red">AED 0</span>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-brand-slate leading-relaxed">
+                            Estimates may vary based on exact variant, parts needed, wear condition, and physical inspection.
+                        </p>
+
+                        <!-- Single-Row Action Buttons -->
+                        <div class="flex flex-nowrap items-center gap-2.5 overflow-x-auto pb-1">
+                            <button type="button" id="bv-send-whatsapp" class="flex-1 shrink-0 whitespace-nowrap py-3 px-4 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                                <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                                <span>Send via WhatsApp</span>
+                            </button>
+                            <a href="tel:+971508945745" class="shrink-0 whitespace-nowrap py-3 px-4 rounded-lg bg-brand-ink hover:bg-neutral-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                                <i data-lucide="phone" class="w-4 h-4 text-brand-red shrink-0"></i>
+                                <span>Call</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. Business Vehicle Inquiry Form -->
-    <section id="business-inquiry" class="py-16 lg:py-24 bg-white border-b border-brand-border">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-brand-surface border-2 border-brand-ink rounded-xl p-6 sm:p-10 shadow-sm space-y-6">
-                <div class="max-w-2xl">
-                    <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Direct Workshop Desk</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-ink uppercase mt-1">Request a Quote or Trial for Business Vehicles</h2>
-                    <p class="text-sm text-brand-slate mt-2">
-                        Share your business details and vehicle mix below to send a formatted inquiry directly to our WhatsApp (<strong class="text-brand-ink">+971 55 828 5216</strong>) or call <strong class="text-brand-ink">+971 50 894 5745</strong>.
-                    </p>
-                </div>
-
-                <form id="business-vehicle-form" class="space-y-5">
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="bv-company" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Company / Business Name *</label>
-                            <input type="text" id="bv-company" required placeholder="e.g. Ajman Trading / Car Rental Co." class="w-full rounded-lg bg-white border border-brand-border px-3.5 py-2.5 text-sm text-brand-ink placeholder-neutral-400 focus:outline-none focus:border-brand-red">
-                        </div>
-
-                        <div>
-                            <label for="bv-contact-name" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Contact Person &amp; Role *</label>
-                            <input type="text" id="bv-contact-name" required placeholder="e.g. Tariq — Operations / Admin" class="w-full rounded-lg bg-white border border-brand-border px-3.5 py-2.5 text-sm text-brand-ink placeholder-neutral-400 focus:outline-none focus:border-brand-red">
-                        </div>
-
-                        <div>
-                            <label for="bv-phone" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Phone / WhatsApp Number *</label>
-                            <input type="tel" id="bv-phone" required placeholder="055 123 4567" class="w-full rounded-lg bg-white border border-brand-border px-3.5 py-2.5 text-sm text-brand-ink placeholder-neutral-400 focus:outline-none focus:border-brand-red">
-                        </div>
-
-                        <div>
-                            <label for="bv-size" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Number of Vehicles</label>
-                            <select id="bv-size" class="w-full rounded-lg bg-white border border-brand-border px-3.5 py-2.5 text-sm font-semibold text-brand-ink focus:outline-none focus:border-brand-red">
-                                <option value="1–5 Vehicles (Trial / Small Group)">1–5 Vehicles (Trial / Small Group)</option>
-                                <option value="6–15 Vehicles">6–15 Vehicles</option>
-                                <option value="16–30 Vehicles">16–30 Vehicles</option>
-                                <option value="30+ Vehicles">30+ Vehicles</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="bv-vehicles" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Vehicle Types &amp; Makes</label>
-                        <input type="text" id="bv-vehicles" placeholder="e.g. Sedans, SUVs, vans, or work pickups" class="w-full rounded-lg bg-white border border-brand-border px-3.5 py-2.5 text-sm text-brand-ink placeholder-neutral-400 focus:outline-none focus:border-brand-red">
-                    </div>
-
-                    <div>
-                        <span class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-2">Services Needed</span>
-                        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs">
-                            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-brand-border font-semibold text-brand-ink cursor-pointer">
-                                <input type="checkbox" value="Periodic 10,000 KM Service" checked class="bv-service-cb accent-[#D11926] w-4 h-4">
-                                <span>Periodic 10,000 KM Service</span>
-                            </label>
-                            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-brand-border font-semibold text-brand-ink cursor-pointer">
-                                <input type="checkbox" value="RTA Passing & Pre-Renewal Prep" class="bv-service-cb accent-[#D11926] w-4 h-4">
-                                <span>RTA Passing &amp; Prep</span>
-                            </label>
-                            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-brand-border font-semibold text-brand-ink cursor-pointer">
-                                <input type="checkbox" value="GCC AC & Cooling Repairs" class="bv-service-cb accent-[#D11926] w-4 h-4">
-                                <span>GCC AC &amp; Cooling</span>
-                            </label>
-                            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-brand-border font-semibold text-brand-ink cursor-pointer">
-                                <input type="checkbox" value="Brakes & Suspension" class="bv-service-cb accent-[#D11926] w-4 h-4">
-                                <span>Brakes &amp; Suspension</span>
-                            </label>
-                            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-brand-border font-semibold text-brand-ink cursor-pointer">
-                                <input type="checkbox" value="Diagnostics & Electrical" class="bv-service-cb accent-[#D11926] w-4 h-4">
-                                <span>Diagnostics &amp; Electrical</span>
-                            </label>
-                            <label class="flex items-center gap-2 p-2.5 rounded-lg bg-white border border-brand-border font-semibold text-brand-ink cursor-pointer">
-                                <input type="checkbox" value="Monthly Billing Inquiry" class="bv-service-cb accent-[#D11926] w-4 h-4">
-                                <span>Monthly Billing Inquiry</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="bv-notes" class="block text-xs font-bold uppercase tracking-wider text-brand-ink mb-1.5">Additional Notes</label>
-                        <textarea id="bv-notes" rows="3" placeholder="Share preferred drop-off times, trial vehicle details, or monthly billing questions..." class="w-full rounded-lg bg-white border border-brand-border px-3.5 py-2.5 text-sm text-brand-ink placeholder-neutral-400 focus:outline-none focus:border-brand-red"></textarea>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                        <button type="submit" class="flex-1 py-3.5 px-6 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            Send Inquiry via WhatsApp (+971 55 828 5216)
-                        </button>
-                        <a href="tel:+971508945745" class="py-3.5 px-5 rounded-lg bg-brand-ink hover:bg-neutral-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
-                            <i data-lucide="phone" class="w-4 h-4 text-brand-red"></i>
-                            Call +971 50 894 5745
-                        </a>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. Footer -->
+    <!-- 5. Footer -->
     <footer class="bg-brand-ink text-white pt-16 pb-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-800">
@@ -491,40 +433,306 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+            const yearEl = document.getElementById('footer-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
 
             const mobileToggle = document.getElementById('mobile-menu-toggle');
             const mobilePanel = document.getElementById('mobile-menu-panel');
-            mobileToggle.addEventListener('click', () => mobilePanel.classList.toggle('hidden'));
+            if (mobileToggle && mobilePanel) {
+                mobileToggle.addEventListener('click', () => {
+                    mobilePanel.classList.toggle('hidden');
+                });
+            }
 
-            const WORKSHOP_WA_NUMBER = '971558285216';
-            const bvForm = document.getElementById('business-vehicle-form');
-            bvForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const company = document.getElementById('bv-company').value.trim();
-                const contactName = document.getElementById('bv-contact-name').value.trim();
-                const phone = document.getElementById('bv-phone').value.trim();
-                const size = document.getElementById('bv-size').value;
-                const vehicles = document.getElementById('bv-vehicles').value.trim();
-                const notes = document.getElementById('bv-notes').value.trim();
+            // Live Asia/Dubai Open/Closed Status + Next Open Day & Time in a Single Box
+            (function updateWorkshopStatus() {
+                const box = document.getElementById('live-status-box');
+                const dot = document.getElementById('live-status-dot');
+                const mainText = document.getElementById('live-status-main');
+                const nextOpenText = document.getElementById('live-next-open');
+                if (!box || !dot || !mainText || !nextOpenText) return;
 
-                const checkedServices = Array.from(document.querySelectorAll('.bv-service-cb:checked'))
-                    .map(cb => cb.value);
+                const now = new Date();
+                const parts = new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'Asia/Dubai',
+                    weekday: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                }).formatToParts(now);
 
-                let text = `STARS GARAGE AJMAN (SINCE 1991) — BUSINESS VEHICLES INQUIRY\n`;
-                text += `Company: ${company}\n`;
-                text += `Contact: ${contactName}\n`;
-                text += `Phone/WA: ${phone}\n`;
-                text += `Vehicles: ${size}\n`;
-                if (vehicles) text += `Types/Makes: ${vehicles}\n`;
-                if (checkedServices.length > 0) {
-                    text += `Services:\n`;
-                    checkedServices.forEach(s => { text += `• ${s}\n`; });
+                const dayOrder = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const dayNames = {
+                    Sun: 'Sunday',
+                    Mon: 'Monday',
+                    Tue: 'Tuesday',
+                    Wed: 'Wednesday',
+                    Thu: 'Thursday',
+                    Fri: 'Friday',
+                    Sat: 'Saturday'
+                };
+
+                const weekdayShort = parts.find(p => p.type === 'weekday')?.value || 'Sun';
+                const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
+                const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+                const mins = hour * 60 + minute;
+                const dayIdx = dayOrder.indexOf(weekdayShort);
+
+                function getShiftsForDayIndex(idx) {
+                    const d = dayOrder[idx];
+                    if (d === 'Fri') {
+                        return [{ start: 8 * 60, end: 11 * 60, label: '8:00 AM' }];
+                    }
+                    return [
+                        { start: 8 * 60, end: 13 * 60, label: '8:00 AM' },
+                        { start: 15 * 60, end: 21 * 60, label: '3:00 PM' }
+                    ];
                 }
-                if (notes) text += `Notes: ${notes}`;
 
-                window.open(`https://wa.me/${WORKSHOP_WA_NUMBER}?text=${encodeURIComponent(text.trim())}`, '_blank', 'noopener,noreferrer');
+                const todayShifts = getShiftsForDayIndex(dayIdx);
+                const activeShift = todayShifts.find(s => mins >= s.start && mins < s.end);
+
+                if (activeShift) {
+                    box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 w-fit';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0';
+                    mainText.textContent = 'OPEN NOW';
+                    nextOpenText.className = 'font-semibold text-emerald-800';
+                    nextOpenText.textContent = '• Workshop bays active in Ajman';
+                    return;
+                }
+
+                let nextLabel = '';
+                const laterShiftToday = todayShifts.find(s => mins < s.start);
+                if (laterShiftToday) {
+                    nextLabel = `Next open: Today (${dayNames[weekdayShort]}) at ${laterShiftToday.label}.`;
+                } else {
+                    const nextIdx = (dayIdx + 1) % 7;
+                    const nextDayCode = dayOrder[nextIdx];
+                    const nextDayShifts = getShiftsForDayIndex(nextIdx);
+                    nextLabel = `Next open: ${dayNames[nextDayCode]} at ${nextDayShifts[0].label}.`;
+                }
+
+                box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red w-fit';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
+                mainText.textContent = 'CLOSED NOW';
+                nextOpenText.className = 'font-semibold text-brand-ink';
+                nextOpenText.textContent = `• ${nextLabel}`;
+            })();
+
+            const FLEET_MODELS = [
+                { id: 'toyota-hiace', name: 'Toyota Hiace', cat: 'vans', tag: 'Van / Mover', mult: 1.15 },
+                { id: 'toyota-liteace', name: 'Toyota LiteAce', cat: 'vans', tag: 'Van / Mover', mult: 1.0 },
+                { id: 'nissan-nv350-urvan', name: 'Nissan NV350 Urvan', cat: 'vans', tag: 'Van / Mover', mult: 1.15 },
+                { id: 'hyundai-h1', name: 'Hyundai H1', cat: 'vans', tag: 'Van / Mover', mult: 1.15 },
+                { id: 'ford-transit', name: 'Ford Transit', cat: 'vans', tag: 'Van / Mover', mult: 1.2 },
+                { id: 'renault-dokker', name: 'Renault Dokker', cat: 'vans', tag: 'Van / Mover', mult: 1.0 },
+                { id: 'renault-express', name: 'Renault Express', cat: 'vans', tag: 'Van / Mover', mult: 1.0 },
+                { id: 'peugeot-partner', name: 'Peugeot Partner', cat: 'vans', tag: 'Van / Mover', mult: 1.0 },
+                { id: 'peugeot-expert', name: 'Peugeot Expert', cat: 'vans', tag: 'Van / Mover', mult: 1.15 },
+
+                { id: 'toyota-hilux', name: 'Toyota Hilux', cat: 'pickups', tag: 'Pickup', mult: 1.15 },
+                { id: 'mitsubishi-l200', name: 'Mitsubishi L200', cat: 'pickups', tag: 'Pickup', mult: 1.15 },
+                { id: 'nissan-navara', name: 'Nissan Navara', cat: 'pickups', tag: 'Pickup', mult: 1.15 },
+                { id: 'isuzu-d-max', name: 'Isuzu D-Max', cat: 'pickups', tag: 'Pickup', mult: 1.15 },
+
+                { id: 'tata-ultra-t7', name: 'Tata Ultra T.7', cat: 'trucks', tag: 'Light Truck', mult: 1.3 },
+                { id: 'tata-xenon-sc', name: 'Tata Xenon SC', cat: 'trucks', tag: 'Light Truck', mult: 1.15 },
+                { id: 'tata-prima', name: 'Tata Prima', cat: 'trucks', tag: 'Commercial Truck', mult: 1.45 },
+                { id: 'dfsk-c31', name: 'DFSK Fengon C31', cat: 'trucks', tag: 'Light Truck', mult: 1.05 },
+                { id: 'dfsk-c32', name: 'DFSK Fengon C32', cat: 'trucks', tag: 'Light Truck', mult: 1.05 },
+                { id: 'dfsk-c35', name: 'DFSK Fengon C35', cat: 'trucks', tag: 'Light Truck', mult: 1.05 },
+                { id: 'dfsk-kh10', name: 'DFSK Fengon KH10', cat: 'trucks', tag: 'Light Truck', mult: 1.1 },
+
+                { id: 'other-models', name: 'Other Models', cat: 'other', tag: 'Custom Model', mult: 1.15 }
+            ];
+
+            const FLEET_SERVICES = [
+                { id: 'periodic-10k', title: '10,000 KM Periodic Service', base: 230 },
+                { id: 'gcc-ac', title: 'GCC AC & Cooling Service', base: 210 },
+                { id: 'brakes-skimming', title: 'Brake Pads & Disc Skimming', base: 270 },
+                { id: 'suspension-check', title: 'Suspension & Steering Repair', base: 360 },
+                { id: 'diagnostics-elec', title: 'OBD-II & Electrical Check', base: 140 },
+                { id: 'rta-prep', title: 'RTA Passing & Renewal Prep', base: 160 }
+            ];
+
+            let activeCat = 'all';
+            let selectedModelId = 'toyota-hiace';
+            let selectedServices = new Set(['periodic-10k']);
+
+            const modelsGrid = document.getElementById('fleet-models-grid');
+            const otherModelPanel = document.getElementById('other-model-panel');
+            const otherModelInput = document.getElementById('other-model-input');
+            const servicesList = document.getElementById('fleet-services-list');
+            const companyInput = document.getElementById('bv-company');
+            const countInput = document.getElementById('bv-count');
+            const notesInput = document.getElementById('bv-notes');
+
+            function renderModelsGrid() {
+                modelsGrid.innerHTML = '';
+                const items = activeCat === 'all'
+                    ? FLEET_MODELS
+                    : FLEET_MODELS.filter(m => m.cat === activeCat);
+
+                items.forEach(model => {
+                    const isSelected = model.id === selectedModelId;
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = `text-left p-3.5 sm:p-4 rounded-xl border transition-all flex flex-col justify-between gap-2 ${
+                        isSelected
+                            ? 'border-brand-red bg-white ring-2 ring-brand-red/20 shadow-xs'
+                            : 'border-brand-border bg-white hover:border-brand-ink'
+                    }`;
+                    card.innerHTML = `
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded w-fit ${
+                            isSelected ? 'bg-brand-lightRed text-brand-red' : 'bg-brand-surface text-brand-slate'
+                        }">${model.tag}</span>
+                        <span class="text-xs sm:text-sm font-extrabold text-brand-ink leading-snug">${model.name}</span>
+                    `;
+                    card.addEventListener('click', () => {
+                        selectedModelId = model.id;
+                        otherModelPanel.classList.toggle('hidden', selectedModelId !== 'other-models');
+                        renderModelsGrid();
+                        updateSummary();
+                    });
+                    modelsGrid.appendChild(card);
+                });
+
+                otherModelPanel.classList.toggle('hidden', selectedModelId !== 'other-models');
+            }
+
+            function renderServices() {
+                servicesList.innerHTML = '';
+                FLEET_SERVICES.forEach(svc => {
+                    const checked = selectedServices.has(svc.id);
+                    const lbl = document.createElement('label');
+                    lbl.className = `cursor-pointer p-3 rounded-lg border text-xs font-bold flex items-center justify-between gap-2 transition-colors ${
+                        checked ? 'border-brand-red bg-brand-lightRed/40 text-brand-ink' : 'border-brand-border bg-brand-surface/70 text-brand-slate hover:border-brand-ink'
+                    }`;
+                    lbl.innerHTML = `
+                        <span class="flex items-center gap-2">
+                            <input type="checkbox" value="${svc.id}" ${checked ? 'checked' : ''} class="bv-svc-cb accent-[#D11926] w-4 h-4 rounded">
+                            <span>${svc.title}</span>
+                        </span>
+                        <span class="text-[11px] font-extrabold text-brand-ink shrink-0">~AED ${svc.base}+</span>
+                    `;
+                    servicesList.appendChild(lbl);
+                });
+
+                document.querySelectorAll('.bv-svc-cb').forEach(cb => {
+                    cb.addEventListener('change', () => {
+                        if (cb.checked) selectedServices.add(cb.value);
+                        else selectedServices.delete(cb.value);
+                        renderServices();
+                        updateSummary();
+                    });
+                });
+            }
+
+            document.querySelectorAll('.fleet-cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCat = btn.getAttribute('data-cat');
+                    document.querySelectorAll('.fleet-cat-btn').forEach(b => {
+                        const active = b.getAttribute('data-cat') === activeCat;
+                        b.className = active
+                            ? 'fleet-cat-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-brand-ink text-white transition-colors'
+                            : 'fleet-cat-btn shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-bold bg-white border border-brand-border text-brand-ink hover:border-brand-ink transition-colors';
+                    });
+                    renderModelsGrid();
+                });
             });
+
+            function getSelectedModelText() {
+                const found = FLEET_MODELS.find(m => m.id === selectedModelId) || FLEET_MODELS[0];
+                if (found.id === 'other-models') {
+                    const custom = otherModelInput.value.trim();
+                    return custom ? `Other Model (${custom})` : 'Other Models (Specify)';
+                }
+                return found.name;
+            }
+
+            function updateSummary() {
+                const foundModel = FLEET_MODELS.find(m => m.id === selectedModelId) || FLEET_MODELS[0];
+                const qty = Math.max(1, parseInt(countInput.value || '1', 10));
+                const modelText = getSelectedModelText();
+
+                document.getElementById('bv-summary-model').textContent = modelText;
+                document.getElementById('bv-summary-qty').textContent = `${qty} ${qty === 1 ? 'Vehicle' : 'Vehicles'}`;
+
+                const container = document.getElementById('bv-summary-items');
+                container.innerHTML = '';
+
+                let perVehLow = 0;
+                if (selectedServices.size === 0) {
+                    container.innerHTML = `<div class="p-3 rounded-lg bg-brand-surface border border-dashed border-brand-border text-brand-slate text-center">Select at least one service to view an indicative estimate.</div>`;
+                } else {
+                    FLEET_SERVICES.forEach(svc => {
+                        if (selectedServices.has(svc.id)) {
+                            const est = Math.round((svc.base * foundModel.mult) / 5) * 5;
+                            perVehLow += est;
+                            const row = document.createElement('div');
+                            row.className = 'flex items-center justify-between gap-2 py-1.5 px-2.5 rounded bg-brand-surface border border-brand-border';
+                            row.innerHTML = `<span class="font-semibold text-brand-ink">${svc.title}</span><span class="font-bold text-brand-ink shrink-0">~AED ${est}</span>`;
+                            container.appendChild(row);
+                        }
+                    });
+                }
+
+                const perVehHigh = Math.round((perVehLow * 1.25) / 10) * 10;
+                const totLow = perVehLow * qty;
+                const totHigh = perVehHigh * qty;
+
+                document.getElementById('bv-per-vehicle').textContent =
+                    perVehLow > 0 ? `AED ${perVehLow} – ${perVehHigh}` : 'AED 0';
+                document.getElementById('bv-total-range').textContent =
+                    totLow > 0 ? `AED ${totLow} – ${totHigh}` : 'AED 0';
+            }
+
+            [otherModelInput, companyInput, countInput, notesInput].forEach(el => {
+                el.addEventListener('input', updateSummary);
+                el.addEventListener('change', updateSummary);
+            });
+
+            document.getElementById('bv-send-whatsapp').addEventListener('click', () => {
+                const foundModel = FLEET_MODELS.find(m => m.id === selectedModelId) || FLEET_MODELS[0];
+                const qty = Math.max(1, parseInt(countInput.value || '1', 10));
+                const modelText = getSelectedModelText();
+                const company = companyInput.value.trim();
+                const notes = notesInput.value.trim();
+
+                let perVehLow = 0;
+                const svcLines = [];
+                FLEET_SERVICES.forEach(svc => {
+                    if (selectedServices.has(svc.id)) {
+                        const est = Math.round((svc.base * foundModel.mult) / 5) * 5;
+                        perVehLow += est;
+                        svcLines.push(`• ${svc.title} (~AED ${est})`);
+                    }
+                });
+
+                const perVehHigh = Math.round((perVehLow * 1.25) / 10) * 10;
+                const totLow = perVehLow * qty;
+                const totHigh = perVehHigh * qty;
+
+                let msg = `STARS GARAGE AJMAN (SINCE 1991) — BUSINESS FLEET INQUIRY\n`;
+                if (company) msg += `Company: ${company}\n`;
+                msg += `Model: ${modelText}\n`;
+                msg += `Vehicles: ${qty}\n`;
+                if (svcLines.length > 0) {
+                    msg += `Services:\n${svcLines.join('\n')}\n`;
+                    msg += `Indicative Total: AED ${totLow} – ${totHigh}\n`;
+                }
+                msg += `Note: Estimates may vary based on vehicle variant, parts & inspection.\n`;
+                if (notes) msg += `Notes: ${notes}`;
+
+                window.open(`https://wa.me/971558285216?text=${encodeURIComponent(msg.trim())}`, '_blank', 'noopener,noreferrer');
+            });
+
+            renderModelsGrid();
+            renderServices();
+            updateSummary();
         });
     </script>
 </body>
