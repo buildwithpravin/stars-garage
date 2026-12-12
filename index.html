@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stars Garage (Est. 1991) | Automotive Service & Diagnostics Center — Ajman, UAE</title>
-    <meta name="description" content="Established in 1991 in New Industrial Area, Ajman. Stars Garage specializes in Japanese and Korean vehicles, with select support for other makes, computer diagnostics, GCC AC service, and AED estimates.">
+    <title>Stars Garage (Since 1991) | Mechanical & Auto Electrical Works — Ajman, UAE</title>
+    <meta name="description" content="Operating in Ajman since 1991 on Al Doha Street, New Industrial Area. Stars Garage provides mechanical and auto electrical works, computerized OBD-II diagnostics, GCC AC service, and AED estimates.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://starsgarage.co.in/">
+    <link rel="canonical" href="https://starsgarage.co.in/index.html">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Stars Garage (Est. 1991) — Ajman Automotive Service Center">
-    <meta property="og:description" content="Automotive maintenance and diagnostics specializing in Japanese and Korean vehicles on Al Doha Street, New Industrial Area, Ajman.">
-    <meta property="og:url" content="https://starsgarage.co.in/">
+    <meta property="og:title" content="Stars Garage (Since 1991) — Ajman Automotive Service Center">
+    <meta property="og:description" content="Mechanical and auto electrical works, computerized diagnostics, and GCC AC service on Al Doha Street, New Industrial Area, Ajman.">
+    <meta property="og:url" content="https://starsgarage.co.in/index.html">
 
     <script type="application/ld+json">
     {
@@ -22,7 +22,7 @@
       "telephone": "+971508945745",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Al Doha Street (شارع الدوحه), New Industrial Area",
+        "streetAddress": "Al Doha Street, New Industrial Area",
         "addressLocality": "Ajman",
         "addressCountry": "AE"
       },
@@ -53,20 +53,21 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        display: ['Barlow Condensed', 'sans-serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                        brand: ['Montserrat', 'sans-serif'],
                     },
                     colors: {
                         brand: {
-                            red: '#D91E2A',
-                            darkRed: '#B8141F',
+                            red: '#D11926',
+                            darkRed: '#AD121D',
                             lightRed: '#FDF2F3',
                             ink: '#14171A',
                             slate: '#4A525D',
@@ -81,71 +82,76 @@
 </head>
 <body class="bg-white text-brand-ink font-sans antialiased selection:bg-brand-red selection:text-white">
 
-    <!-- 1. Top Utility Bar -->
+    <!-- 1. Single-Line Top Utility Bar -->
     <div class="bg-brand-ink text-white text-xs border-b border-neutral-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap justify-between items-center gap-2">
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+            <!-- Desktop-only items -->
+            <div class="hidden md:flex items-center gap-x-6 whitespace-nowrap">
                 <a href="https://maps.app.goo.gl/QGmuv3PBgX6o1ooC8" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-red"></i>
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-red shrink-0"></i>
                     Al Doha St, New Industrial Area, Ajman, UAE
                 </a>
-                <span class="hidden sm:flex items-center gap-1.5 text-neutral-300">
-                    <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-red"></i>
-                    Sat–Thu: 8 AM–1 PM & 3 PM–9 PM • Fri: 8 AM–11 AM
+                <span class="hidden lg:flex items-center gap-1.5 text-neutral-300">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-red shrink-0"></i>
+                    Sat–Thu: 8 AM–1 PM &amp; 3 PM–9 PM • Fri: 8 AM–11 AM
                 </span>
-                <span class="hidden lg:inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-brand-red/20 text-red-300 border border-brand-red/40 font-semibold tracking-wide uppercase text-[10px]">
-                    Est. 1991 • 35+ Years
+                <span class="hidden xl:inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-brand-red/20 text-red-300 border border-brand-red/40 font-semibold tracking-wide uppercase text-[10px]">
+                    Since 1991 • 35+ Years
                 </span>
             </div>
-            <div class="flex items-center gap-5 ml-auto sm:ml-0">
+
+            <!-- Mobile: Call + WhatsApp on a single line; Desktop: right-aligned contact links -->
+            <div class="flex items-center justify-between md:justify-end w-full md:w-auto gap-4 sm:gap-6 whitespace-nowrap">
                 <a href="tel:+971508945745" class="flex items-center gap-1.5 font-semibold text-white hover:text-red-400 transition-colors">
-                    <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-red"></i>
-                    +971 50 894 5745
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-red shrink-0"></i>
+                    <span>+971 50 894 5745</span>
                 </a>
                 <a href="https://wa.me/971558285216" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
-                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-                    WhatsApp (+971 55 828 5216)
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>WhatsApp</span>
                 </a>
             </div>
         </div>
     </div>
 
     <!-- 2. Main Navigation -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-border">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <a href="/" class="flex items-center gap-3.5 group focus:outline-none">
-                    <svg class="w-11 h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stars Garage Logo">
-                        <polygon points="50,3 63.5,35.5 98,38.5 71.5,61 79.5,95 50,76.5 20.5,95 28.5,61 2,38.5 36.5,35.5" fill="#D91E2A"/>
-                        <path d="M58.5 46.5H49.5V52.5H53.8C53.1 55.3 51.1 56.8 48.2 56.8C44.2 56.8 41.6 53.9 41.6 49.5C41.6 45.1 44.3 42.2 48.3 42.2C50.8 42.2 52.7 43.3 53.6 45.2L59.2 42.3C57.3 38.6 53.4 36.4 48.2 36.4C40.5 36.4 35.1 41.8 35.1 49.5C35.1 57.2 40.4 62.6 47.9 62.6C55.4 62.6 59.6 57.5 59.6 49.8C59.6 48.6 59.2 47.4 58.5 46.5Z" fill="#FFFFFF"/>
+                <a href="index.html" class="flex items-center gap-3.5 group focus:outline-none">
+                    <!-- Circular Crimson Star-G Emblem -->
+                    <svg class="w-12 h-12 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stars Garage Logo">
+                        <circle cx="50" cy="50" r="48" fill="#D11926"/>
+                        <polygon points="50,2 61.2,35.2 95.6,35.2 67.8,55.5 78.2,88.8 50,68.2 21.8,88.8 32.2,55.5 4.4,35.2 38.8,35.2" fill="#FFFFFF"/>
+                        <path d="M58.2 48.2H50.2V53.3H54.1C53.5 55.7 51.7 57.1 49.1 57.1C45.5 57.1 43.1 54.4 43.1 50.4C43.1 46.4 45.6 43.7 49.2 43.7C51.5 43.7 53.2 44.7 54.0 46.4L59.0 43.8C57.3 40.4 53.8 38.5 49.1 38.5C42.1 38.5 37.2 43.4 37.2 50.4C37.2 57.4 42.0 62.3 48.8 62.3C55.6 62.3 59.4 57.7 59.4 50.7C59.4 49.7 59.0 48.9 58.2 48.2Z" fill="#D11926"/>
                     </svg>
                     <div class="flex flex-col">
-                        <span class="font-display text-2xl sm:text-[28px] font-extrabold tracking-tight text-brand-ink leading-none uppercase">
+                        <span class="font-brand text-xl sm:text-2xl font-extrabold tracking-tight text-brand-ink leading-none uppercase">
                             STARS <span class="text-brand-red">GARAGE</span>
                         </span>
-                        <span class="text-[10px] font-bold tracking-[0.22em] text-brand-slate uppercase mt-1">
-                            EST. 1991 • AJMAN, UAE
+                        <span class="text-[10px] font-bold tracking-[0.2em] text-brand-slate uppercase mt-1">
+                            SINCE 1991 • AJMAN, UAE
                         </span>
                     </div>
                 </a>
 
                 <nav class="hidden lg:flex items-center gap-7">
-                    <a href="/" class="text-sm font-bold text-brand-red transition-colors">Home</a>
-                    <a href="/estimate" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Services & Estimate</a>
-                    <a href="/business-vehicles" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Business Vehicles</a>
-                    <a href="/about" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">About Us</a>
-                    <a href="/contact" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Contact Us</a>
+                    <a href="index.html" class="text-sm font-bold text-brand-red transition-colors">Home</a>
+                    <a href="estimate.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Services &amp; Estimate</a>
+                    <a href="business-vehicles.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Business Vehicles</a>
+                    <a href="about.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">About Us</a>
+                    <a href="contact.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Contact Us</a>
                 </nav>
 
                 <div class="hidden md:flex items-center gap-3">
-                    <a href="/estimate" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-sm font-bold shadow-sm transition-colors">
+                    <a href="estimate.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-sm font-bold shadow-sm transition-colors">
                         <i data-lucide="calculator" class="w-4 h-4"></i>
                         Instant Estimate
                     </a>
                 </div>
 
                 <div class="flex items-center gap-2 lg:hidden">
-                    <a href="/estimate" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-red text-white text-xs font-bold">
+                    <a href="estimate.html" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-red text-white text-xs font-bold">
                         Estimate
                     </a>
                     <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation" class="p-2.5 rounded-lg border border-brand-border text-brand-ink hover:bg-brand-surface">
@@ -156,16 +162,16 @@
         </div>
 
         <div id="mobile-menu-panel" class="hidden lg:hidden bg-white border-b border-brand-border px-4 pt-3 pb-6 space-y-2">
-            <a href="/" class="block px-3 py-2.5 rounded-lg text-sm font-bold bg-brand-surface text-brand-red">Home</a>
-            <a href="/estimate" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Services & Estimate Builder</a>
-            <a href="/business-vehicles" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Business Vehicles</a>
-            <a href="/about" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">About Us</a>
-            <a href="/contact" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Contact Us</a>
+            <a href="index.html" class="block px-3 py-2.5 rounded-lg text-sm font-bold bg-brand-surface text-brand-red">Home</a>
+            <a href="estimate.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Services &amp; Estimate Builder</a>
+            <a href="business-vehicles.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Business Vehicles</a>
+            <a href="about.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">About Us</a>
+            <a href="contact.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Contact Us</a>
             <div class="pt-3 grid grid-cols-2 gap-3 border-t border-brand-border">
                 <a href="tel:+971508945745" class="flex items-center justify-center gap-2 py-2.5 rounded-lg border border-brand-border bg-brand-surface text-brand-ink font-bold text-sm">
                     <i data-lucide="phone" class="w-4 h-4 text-brand-red"></i> Call Now
                 </a>
-                <a href="/estimate" class="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-brand-red text-white font-bold text-sm">
+                <a href="estimate.html" class="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-brand-red text-white font-bold text-sm">
                     Get Estimate
                 </a>
             </div>
@@ -177,17 +183,19 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
             <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-md bg-brand-surface border border-brand-border text-brand-ink text-xs font-bold uppercase tracking-wider">
-                        <span class="w-2 h-2 rounded-full bg-brand-red"></span>
-                        Established 1991 • New Industrial Area, Ajman
+                    <!-- Single Live Status Box -->
+                    <div id="live-status-box" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-surface border border-brand-border text-xs font-bold text-brand-ink">
+                        <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-neutral-400 shrink-0"></span>
+                        <span id="live-status-main">Checking status...</span>
+                        <span id="live-next-open" class="font-semibold text-brand-slate"></span>
                     </div>
 
-                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[58px] font-extrabold text-brand-ink uppercase leading-[1.03] tracking-tight">
-                        Precision <span class="text-brand-red">Automotive Maintenance</span> & Diagnostics in Ajman.
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-brand-ink uppercase leading-[1.04] tracking-tight">
+                        Mechanical &amp; <span class="text-brand-red">Auto Electrical Works</span> in Ajman.
                     </h1>
 
                     <p class="text-base sm:text-lg text-brand-slate max-w-2xl leading-relaxed">
-                        Established workshop care in Ajman since 1991, specializing in Japanese and Korean vehicles with select repair support for other makes. We pair computerized diagnostics with reliable OEM parts and clear upfront AED estimates.
+                        Trusted automotive workshop care in Ajman since 1991. Located on Al Doha Street in the New Industrial Area, we pair computerized diagnostics with reliable parts and clear upfront AED estimates for daily drivers and commercial vehicles.
                     </p>
 
                     <div class="grid sm:grid-cols-2 gap-3.5 pt-2">
@@ -196,7 +204,7 @@
                                 <i data-lucide="shield-check" class="w-4 h-4"></i>
                             </div>
                             <div>
-                                <p class="text-sm font-bold text-brand-ink">OEM & Genuine Parts</p>
+                                <p class="text-sm font-bold text-brand-ink">OEM &amp; Genuine Parts</p>
                                 <p class="text-xs text-brand-slate mt-0.5">Direct UAE sourcing with old parts returned</p>
                             </div>
                         </div>
@@ -207,7 +215,7 @@
                             </div>
                             <div>
                                 <p class="text-sm font-bold text-brand-ink">Computerized OBD-II Diagnostics</p>
-                                <p class="text-xs text-brand-slate mt-0.5">Fault scanning & practical troubleshooting</p>
+                                <p class="text-xs text-brand-slate mt-0.5">Fault scanning &amp; practical electrical troubleshooting</p>
                             </div>
                         </div>
 
@@ -217,7 +225,7 @@
                             </div>
                             <div>
                                 <p class="text-sm font-bold text-brand-ink">Transparent Upfront Estimates</p>
-                                <p class="text-xs text-brand-slate mt-0.5">Itemized AED parts & labor before work starts</p>
+                                <p class="text-xs text-brand-slate mt-0.5">Itemized AED parts &amp; labor before work starts</p>
                             </div>
                         </div>
 
@@ -226,14 +234,14 @@
                                 <i data-lucide="award" class="w-4 h-4"></i>
                             </div>
                             <div>
-                                <p class="text-sm font-bold text-brand-ink">Trusted Since 1991</p>
-                                <p class="text-xs text-brand-slate mt-0.5">35+ years serving Ajman drivers & businesses</p>
+                                <p class="text-sm font-bold text-brand-ink">Since 1991</p>
+                                <p class="text-xs text-brand-slate mt-0.5">35+ years serving Ajman drivers &amp; businesses</p>
                             </div>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="/estimate" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-sm font-bold transition-colors shadow-sm">
+                        <a href="estimate.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-sm font-bold transition-colors shadow-sm">
                             Build Instant Service Estimate
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
@@ -250,7 +258,7 @@
                         <div class="flex items-center justify-between pb-4 border-b border-brand-border">
                             <div>
                                 <span class="text-[11px] font-bold uppercase tracking-widest text-brand-red">Online Workshop Desk</span>
-                                <h2 class="font-display text-2xl font-extrabold text-brand-ink uppercase mt-0.5">Japanese & Korean Focus</h2>
+                                <h2 class="font-display text-2xl font-extrabold text-brand-ink uppercase mt-0.5">Instant AED Estimate</h2>
                             </div>
                             <div class="w-10 h-10 rounded-lg bg-brand-red text-white flex items-center justify-center shrink-0">
                                 <i data-lucide="wrench" class="w-5 h-5"></i>
@@ -258,22 +266,22 @@
                         </div>
 
                         <p class="text-sm text-brand-slate leading-relaxed">
-                            From 10,000 KM periodic maintenance and GCC AC repairs to brake skimming, suspension work, and RTA passing prep—calculate your estimated AED cost online in under a minute.
+                            From 10,000 KM periodic maintenance and GCC AC repairs to auto electrical faults, brake skimming, suspension work, and RTA passing prep—calculate your estimated AED cost online in under a minute.
                         </p>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                             <div class="p-3 rounded-lg bg-white border border-brand-border">
-                                <span class="font-extrabold text-brand-ink block uppercase">Japanese & Korean</span>
-                                <span class="text-brand-slate mt-0.5 block">Our core daily specialty across sedans, SUVs & pickups</span>
+                                <span class="font-extrabold text-brand-ink block uppercase">Mechanical &amp; Electrical</span>
+                                <span class="text-brand-slate mt-0.5 block">Workshop bays for cars, SUVs &amp; commercial vehicles</span>
                             </div>
                             <div class="p-3 rounded-lg bg-white border border-brand-border">
-                                <span class="font-extrabold text-brand-ink block uppercase">Select Other Vehicles</span>
-                                <span class="text-brand-slate mt-0.5 block">Occasional jobs considered based on parts & scope</span>
+                                <span class="font-extrabold text-brand-ink block uppercase">Easy Ajman Access</span>
+                                <span class="text-brand-slate mt-0.5 block">Al Doha St, New Industrial Area, Ajman</span>
                             </div>
                         </div>
 
                         <div class="space-y-2.5 pt-1">
-                            <a href="/estimate" class="w-full py-3.5 px-5 rounded-lg bg-brand-ink hover:bg-neutral-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                            <a href="estimate.html" class="w-full py-3.5 px-5 rounded-lg bg-brand-ink hover:bg-neutral-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
                                 Open Interactive Estimate Calculator
                                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
                             </a>
@@ -293,11 +301,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Mechanical & Electrical Care</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Mechanical &amp; Electrical Care</span>
                     <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-ink uppercase mt-1">Core Workshop Capabilities</h2>
                 </div>
-                <a href="/estimate" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-red hover:text-brand-darkRed">
-                    View Full Price Menu & Build Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <a href="estimate.html" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-red hover:text-brand-darkRed">
+                    View Full Price Menu &amp; Build Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </a>
             </div>
 
@@ -307,22 +315,22 @@
                         <i data-lucide="droplets" class="w-5 h-5"></i>
                     </div>
                     <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">Periodic Maintenance</h3>
-                    <p class="text-xs text-brand-slate leading-relaxed">10,000 KM synthetic oil & OEM filter packages, fluid flushes, spark plugs, and scheduled servicing.</p>
+                    <p class="text-xs text-brand-slate leading-relaxed">10,000 KM synthetic oil &amp; OEM filter packages, fluid flushes, spark plugs, and scheduled servicing.</p>
                 </div>
 
                 <div class="bg-white border border-brand-border rounded-xl p-6 space-y-3">
                     <div class="w-10 h-10 rounded-lg bg-brand-lightRed text-brand-red flex items-center justify-center">
                         <i data-lucide="snowflake" class="w-5 h-5"></i>
                     </div>
-                    <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">GCC AC & Cooling</h3>
-                    <p class="text-xs text-brand-slate leading-relaxed">AC gas recharge, compressor & condenser service, radiator pressure testing, and summer heat fixes.</p>
+                    <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">GCC AC &amp; Cooling</h3>
+                    <p class="text-xs text-brand-slate leading-relaxed">AC gas recharge, compressor &amp; condenser service, radiator pressure testing, and summer heat fixes.</p>
                 </div>
 
                 <div class="bg-white border border-brand-border rounded-xl p-6 space-y-3">
                     <div class="w-10 h-10 rounded-lg bg-brand-lightRed text-brand-red flex items-center justify-center">
                         <i data-lucide="disc" class="w-5 h-5"></i>
                     </div>
-                    <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">Brakes & Suspension</h3>
+                    <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">Brakes &amp; Suspension</h3>
                     <p class="text-xs text-brand-slate leading-relaxed">Brake pad replacement, precision disc skimming, control arm bushings, shock absorbers, and steering repair.</p>
                 </div>
 
@@ -330,19 +338,19 @@
                     <div class="w-10 h-10 rounded-lg bg-brand-lightRed text-brand-red flex items-center justify-center">
                         <i data-lucide="activity" class="w-5 h-5"></i>
                     </div>
-                    <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">Diagnostics & RTA Passing</h3>
+                    <h3 class="font-display text-xl font-extrabold text-brand-ink uppercase">Diagnostics &amp; RTA Passing</h3>
                     <p class="text-xs text-brand-slate leading-relaxed">OBD-II fault code diagnostics, electrical troubleshooting, pre-purchase checks, and UAE RTA passing prep.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. Customer Reviews Section (Real Google Business Profile Reviews) -->
+    <!-- 5. Customer Reviews Section -->
     <section id="reviews" class="py-16 lg:py-20 bg-white border-b border-brand-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Verified Google Business Profile Reviews</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Verified Google Review</span>
                     <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-ink uppercase mt-1">What Customers Say About Stars Garage</h2>
                 </div>
                 <a href="https://maps.app.goo.gl/QGmuv3PBgX6o1ooC8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-brand-border bg-brand-surface hover:border-brand-ink text-xs font-bold text-brand-ink transition-colors">
@@ -369,7 +377,7 @@
                     <div class="pt-3 border-t border-brand-border flex items-center justify-between">
                         <div>
                             <p class="text-xs font-extrabold text-brand-ink">Vijeesh Velutholy</p>
-                            <p class="text-[11px] text-brand-slate">Local Guide • Google Review</p>
+                            <p class="text-[11px] text-brand-slate">Verified Google Review</p>
                         </div>
                         <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white border border-brand-border text-brand-slate">5.0 ★</span>
                     </div>
@@ -435,7 +443,7 @@
                     <div class="pt-3 border-t border-brand-border flex items-center justify-between">
                         <div>
                             <p class="text-xs font-extrabold text-brand-ink">Vinod Abraham</p>
-                            <p class="text-[11px] text-brand-slate">Ajman Reviewer • Google</p>
+                            <p class="text-[11px] text-brand-slate">Verified Google Review</p>
                         </div>
                         <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white border border-brand-border text-brand-slate">5.0 ★</span>
                     </div>
@@ -479,7 +487,7 @@
                     <div class="pt-3 border-t border-brand-border flex items-center justify-between">
                         <div>
                             <p class="text-xs font-extrabold text-brand-ink">Yadhu Krishnan</p>
-                            <p class="text-[11px] text-brand-slate">Local Guide • Google Review</p>
+                            <p class="text-[11px] text-brand-slate">Verified Google Review</p>
                         </div>
                         <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white border border-brand-border text-brand-slate">5.0 ★</span>
                     </div>
@@ -505,7 +513,7 @@
                         <div class="bg-white border border-brand-border rounded-lg p-4 flex items-start gap-3.5">
                             <span class="w-7 h-7 rounded bg-brand-red text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">01</span>
                             <div>
-                                <h3 class="text-sm font-bold text-brand-ink">Engine & Fluid Integrity</h3>
+                                <h3 class="text-sm font-bold text-brand-ink">Engine &amp; Fluid Integrity</h3>
                                 <p class="text-xs text-brand-slate mt-0.5">Oil viscosity, valve cover leaks, drive belts, mounts, and spark plug health.</p>
                             </div>
                         </div>
@@ -513,7 +521,7 @@
                         <div class="bg-white border border-brand-border rounded-lg p-4 flex items-start gap-3.5">
                             <span class="w-7 h-7 rounded bg-brand-red text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">02</span>
                             <div>
-                                <h3 class="text-sm font-bold text-brand-ink">UAE Summer Cooling & AC Output</h3>
+                                <h3 class="text-sm font-bold text-brand-ink">UAE Summer Cooling &amp; AC Output</h3>
                                 <p class="text-xs text-brand-slate mt-0.5">Radiator pressure test, thermostat, cooling fans, condenser fins, and vent temp (°C).</p>
                             </div>
                         </div>
@@ -521,7 +529,7 @@
                         <div class="bg-white border border-brand-border rounded-lg p-4 flex items-start gap-3.5">
                             <span class="w-7 h-7 rounded bg-brand-red text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">03</span>
                             <div>
-                                <h3 class="text-sm font-bold text-brand-ink">Transmission & Drivetrain</h3>
+                                <h3 class="text-sm font-bold text-brand-ink">Transmission &amp; Drivetrain</h3>
                                 <p class="text-xs text-brand-slate mt-0.5">ATF/CVT fluid condition, shift solenoid codes, axle boots, and AWD/4WD transfer case.</p>
                             </div>
                         </div>
@@ -529,7 +537,7 @@
                         <div class="bg-white border border-brand-border rounded-lg p-4 flex items-start gap-3.5">
                             <span class="w-7 h-7 rounded bg-brand-red text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">04</span>
                             <div>
-                                <h3 class="text-sm font-bold text-brand-ink">Brakes, Suspension & Underbody</h3>
+                                <h3 class="text-sm font-bold text-brand-ink">Brakes, Suspension &amp; Underbody</h3>
                                 <p class="text-xs text-brand-slate mt-0.5">Pad thickness in mm, rotor runout, lower arm bushings, shocks, and RTA chassis check.</p>
                             </div>
                         </div>
@@ -541,8 +549,9 @@
                         <div class="bg-brand-ink text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
                             <div class="flex items-center gap-3">
                                 <svg class="w-8 h-8 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <polygon points="50,3 63.5,35.5 98,38.5 71.5,61 79.5,95 50,76.5 20.5,95 28.5,61 2,38.5 36.5,35.5" fill="#D91E2A"/>
-                                    <path d="M58.5 46.5H49.5V52.5H53.8C53.1 55.3 51.1 56.8 48.2 56.8C44.2 56.8 41.6 53.9 41.6 49.5C41.6 45.1 44.3 42.2 48.3 42.2C50.8 42.2 52.7 43.3 53.6 45.2L59.2 42.3C57.3 38.6 53.4 36.4 48.2 36.4C40.5 36.4 35.1 41.8 35.1 49.5C35.1 57.2 40.4 62.6 47.9 62.6C55.4 62.6 59.6 57.5 59.6 49.8C59.6 48.6 59.2 47.4 58.5 46.5Z" fill="#FFFFFF"/>
+                                    <circle cx="50" cy="50" r="48" fill="#D11926"/>
+                                    <polygon points="50,2 61.2,35.2 95.6,35.2 67.8,55.5 78.2,88.8 50,68.2 21.8,88.8 32.2,55.5 4.4,35.2 38.8,35.2" fill="#FFFFFF"/>
+                                    <path d="M58.2 48.2H50.2V53.3H54.1C53.5 55.7 51.7 57.1 49.1 57.1C45.5 57.1 43.1 54.4 43.1 50.4C43.1 46.4 45.6 43.7 49.2 43.7C51.5 43.7 53.2 44.7 54.0 46.4L59.0 43.8C57.3 40.4 53.8 38.5 49.1 38.5C42.1 38.5 37.2 43.4 37.2 50.4C37.2 57.4 42.0 62.3 48.8 62.3C55.6 62.3 59.4 57.7 59.4 50.7C59.4 49.7 59.0 48.9 58.2 48.2Z" fill="#D11926"/>
                                 </svg>
                                 <div>
                                     <p class="font-display text-lg font-extrabold tracking-wide uppercase leading-none">STARS GARAGE — DIGITAL HEALTH REPORT</p>
@@ -576,7 +585,7 @@
                         <div class="divide-y divide-brand-border text-sm">
                             <div class="px-6 py-3.5 flex items-center justify-between gap-4">
                                 <div>
-                                    <p class="font-bold text-brand-ink">Front Brake Pads & Rotors</p>
+                                    <p class="font-bold text-brand-ink">Front Brake Pads &amp; Rotors</p>
                                     <p class="text-xs text-brand-slate">Pad lining measured at 2.8mm (Minimum safe spec: 3.0mm)</p>
                                 </div>
                                 <span class="px-2.5 py-1 rounded bg-brand-lightRed text-brand-red border border-red-200 text-xs font-extrabold uppercase shrink-0">
@@ -586,8 +595,8 @@
 
                             <div class="px-6 py-3.5 flex items-center justify-between gap-4">
                                 <div>
-                                    <p class="font-bold text-brand-ink">Engine Cooling & Radiator System</p>
-                                    <p class="text-xs text-brand-slate">Coolant concentration tested, radiator hoses & fan clutch normal</p>
+                                    <p class="font-bold text-brand-ink">Engine Cooling &amp; Radiator System</p>
+                                    <p class="text-xs text-brand-slate">Coolant concentration tested, radiator hoses &amp; fan clutch normal</p>
                                 </div>
                                 <span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold uppercase shrink-0">
                                     Passed
@@ -606,7 +615,7 @@
 
                             <div class="px-6 py-3.5 flex items-center justify-between gap-4">
                                 <div>
-                                    <p class="font-bold text-brand-ink">12V AGM Battery & Alternator Output</p>
+                                    <p class="font-bold text-brand-ink">12V AGM Battery &amp; Alternator Output</p>
                                     <p class="text-xs text-brand-slate">Cranking health 92% • Charging voltage 14.1V under load</p>
                                 </div>
                                 <span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold uppercase shrink-0">
@@ -617,7 +626,7 @@
 
                         <div class="bg-brand-surface px-6 py-3.5 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-brand-slate">
                             <span>*Includes photos of worn components prior to customer approval.</span>
-                            <a href="/estimate" class="font-bold text-brand-red hover:underline">Book Your Vehicle Health Check →</a>
+                            <a href="estimate.html" class="font-bold text-brand-red hover:underline">Book Your Vehicle Health Check →</a>
                         </div>
                     </div>
                 </div>
@@ -630,22 +639,23 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-800">
                 <div class="lg:col-span-5 space-y-4">
-                    <a href="/" class="inline-flex items-center gap-3.5">
+                    <a href="index.html" class="inline-flex items-center gap-3.5">
                         <svg class="w-11 h-11 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stars Garage Logo">
-                            <polygon points="50,3 63.5,35.5 98,38.5 71.5,61 79.5,95 50,76.5 20.5,95 28.5,61 2,38.5 36.5,35.5" fill="#D91E2A"/>
-                            <path d="M58.5 46.5H49.5V52.5H53.8C53.1 55.3 51.1 56.8 48.2 56.8C44.2 56.8 41.6 53.9 41.6 49.5C41.6 45.1 44.3 42.2 48.3 42.2C50.8 42.2 52.7 43.3 53.6 45.2L59.2 42.3C57.3 38.6 53.4 36.4 48.2 36.4C40.5 36.4 35.1 41.8 35.1 49.5C35.1 57.2 40.4 62.6 47.9 62.6C55.4 62.6 59.6 57.5 59.6 49.8C59.6 48.6 59.2 47.4 58.5 46.5Z" fill="#FFFFFF"/>
+                            <circle cx="50" cy="50" r="48" fill="#D11926"/>
+                            <polygon points="50,2 61.2,35.2 95.6,35.2 67.8,55.5 78.2,88.8 50,68.2 21.8,88.8 32.2,55.5 4.4,35.2 38.8,35.2" fill="#FFFFFF"/>
+                            <path d="M58.2 48.2H50.2V53.3H54.1C53.5 55.7 51.7 57.1 49.1 57.1C45.5 57.1 43.1 54.4 43.1 50.4C43.1 46.4 45.6 43.7 49.2 43.7C51.5 43.7 53.2 44.7 54.0 46.4L59.0 43.8C57.3 40.4 53.8 38.5 49.1 38.5C42.1 38.5 37.2 43.4 37.2 50.4C37.2 57.4 42.0 62.3 48.8 62.3C55.6 62.3 59.4 57.7 59.4 50.7C59.4 49.7 59.0 48.9 58.2 48.2Z" fill="#D11926"/>
                         </svg>
                         <div class="flex flex-col">
-                            <span class="font-display text-2xl font-extrabold tracking-tight text-white leading-none uppercase">
+                            <span class="font-brand text-2xl font-extrabold tracking-tight text-white leading-none uppercase">
                                 STARS <span class="text-brand-red">GARAGE</span>
                             </span>
-                            <span class="text-[10px] font-bold tracking-[0.22em] text-neutral-400 uppercase mt-1">
-                                EST. 1991 • AJMAN, UAE
+                            <span class="text-[10px] font-bold tracking-[0.2em] text-neutral-400 uppercase mt-1">
+                                SINCE 1991 • AJMAN, UAE
                             </span>
                         </div>
                     </a>
                     <p class="text-sm text-neutral-400 max-w-md leading-relaxed">
-                        Established in 1991 on Al Doha Street, New Industrial Area, Ajman. Specializing in Japanese and Korean vehicles with select support for other makes, computer diagnostics, AC service, and mechanical maintenance.
+                        Operating since 1991 on Al Doha Street, New Industrial Area, Ajman. Mechanical and auto electrical works, computer diagnostics, AC service, and routine vehicle maintenance.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-1">
                         <a href="tel:+971508945745" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold transition-colors">
@@ -662,21 +672,21 @@
                 <div class="lg:col-span-3 space-y-3">
                     <h4 class="font-display text-base font-extrabold uppercase tracking-wider text-white">Pages</h4>
                     <ul class="space-y-2 text-sm text-neutral-400">
-                        <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
-                        <li><a href="/estimate" class="hover:text-white transition-colors">Services & Estimate Calculator</a></li>
-                        <li><a href="/business-vehicles" class="hover:text-white transition-colors">Business Vehicles</a></li>
-                        <li><a href="/about" class="hover:text-white transition-colors">About Stars Garage (Est. 1991)</a></li>
-                        <li><a href="/contact" class="hover:text-white transition-colors">Contact & Location</a></li>
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="estimate.html" class="hover:text-white transition-colors">Services &amp; Estimate Calculator</a></li>
+                        <li><a href="business-vehicles.html" class="hover:text-white transition-colors">Business Vehicles</a></li>
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Stars Garage (Since 1991)</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors">Contact &amp; Location</a></li>
                     </ul>
                 </div>
 
                 <div class="lg:col-span-4 space-y-3">
-                    <h4 class="font-display text-base font-extrabold uppercase tracking-wider text-white">Workshop Address & Hours (UAE)</h4>
+                    <h4 class="font-display text-base font-extrabold uppercase tracking-wider text-white">Workshop Address &amp; Hours (UAE)</h4>
                     <div class="space-y-2 text-sm text-neutral-400">
                         <p class="flex items-start gap-2">
                             <i data-lucide="map-pin" class="w-4 h-4 text-brand-red shrink-0 mt-1"></i>
                             <a href="https://maps.app.goo.gl/QGmuv3PBgX6o1ooC8" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
-                                Stars Garage, Al Doha Street (شارع الدوحه), New Industrial Area, Ajman, UAE
+                                Stars Garage, Al Doha Street, New Industrial Area, Ajman, UAE
                             </a>
                         </p>
                         <p class="flex items-start gap-2">
@@ -688,19 +698,109 @@
             </div>
 
             <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-neutral-500">
-                <p>© 1991–<span id="footer-year"></span> Stars Garage Automotive Workshop, Ajman, UAE. All rights reserved.</p>
-                <p>Established 1991 • Japanese &amp; Korean Vehicle Focus</p>
+                <p>Since 1991–<span id="footer-year"></span> Stars Garage Automotive Workshop, Ajman, UAE. All rights reserved.</p>
+                <p>Since 1991 • Mechanical &amp; Auto Electrical Works</p>
             </div>
         </div>
     </footer>
 
+    <!-- Floating Bottom-Right WhatsApp Button -->
+    <a href="https://wa.me/971558285216" target="_blank" rel="noopener noreferrer" aria-label="Chat with Stars Garage on WhatsApp" class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xl ring-2 ring-white transition-transform duration-150 hover:scale-105">
+        <i data-lucide="message-circle" class="w-5 h-5 shrink-0"></i>
+        <span class="hidden sm:inline">WhatsApp</span>
+    </a>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+            const yearEl = document.getElementById('footer-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
             const mobileToggle = document.getElementById('mobile-menu-toggle');
             const mobilePanel = document.getElementById('mobile-menu-panel');
-            mobileToggle.addEventListener('click', () => mobilePanel.classList.toggle('hidden'));
+            if (mobileToggle && mobilePanel) {
+                mobileToggle.addEventListener('click', () => {
+                    mobilePanel.classList.toggle('hidden');
+                });
+            }
+
+            // Live Asia/Dubai Open/Closed Status + Next Open Day & Time in a Single Box
+            (function updateWorkshopStatus() {
+                const box = document.getElementById('live-status-box');
+                const dot = document.getElementById('live-status-dot');
+                const mainText = document.getElementById('live-status-main');
+                const nextOpenText = document.getElementById('live-next-open');
+                if (!box || !dot || !mainText || !nextOpenText) return;
+
+                const now = new Date();
+                const parts = new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'Asia/Dubai',
+                    weekday: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                }).formatToParts(now);
+
+                const dayOrder = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const dayNames = {
+                    Sun: 'Sunday',
+                    Mon: 'Monday',
+                    Tue: 'Tuesday',
+                    Wed: 'Wednesday',
+                    Thu: 'Thursday',
+                    Fri: 'Friday',
+                    Sat: 'Saturday'
+                };
+
+                const weekdayShort = parts.find(p => p.type === 'weekday')?.value || 'Sun';
+                const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
+                const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+                const mins = hour * 60 + minute;
+                const dayIdx = dayOrder.indexOf(weekdayShort);
+
+                function getShiftsForDayIndex(idx) {
+                    const d = dayOrder[idx];
+                    if (d === 'Fri') {
+                        return [{ start: 8 * 60, end: 11 * 60, label: '8:00 AM' }];
+                    }
+                    return [
+                        { start: 8 * 60, end: 13 * 60, label: '8:00 AM' },
+                        { start: 15 * 60, end: 21 * 60, label: '3:00 PM' }
+                    ];
+                }
+
+                const todayShifts = getShiftsForDayIndex(dayIdx);
+                const activeShift = todayShifts.find(s => mins >= s.start && mins < s.end);
+
+                if (activeShift) {
+                    box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0';
+                    mainText.textContent = 'OPEN NOW';
+                    nextOpenText.className = 'font-semibold text-emerald-800';
+                    nextOpenText.textContent = '• Workshop bays active in Ajman';
+                    return;
+                }
+
+                let nextLabel = '';
+                const laterShiftToday = todayShifts.find(s => mins < s.start);
+                if (laterShiftToday) {
+                    nextLabel = `Next open: Today (${dayNames[weekdayShort]}) at ${laterShiftToday.label}.`;
+                } else {
+                    const nextIdx = (dayIdx + 1) % 7;
+                    const nextDayCode = dayOrder[nextIdx];
+                    const nextDayShifts = getShiftsForDayIndex(nextIdx);
+                    nextLabel = `Next open: ${dayNames[nextDayCode]} at ${nextDayShifts[0].label}.`;
+                }
+
+                box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
+                mainText.textContent = 'CLOSED NOW';
+                nextOpenText.className = 'font-semibold text-brand-ink';
+                nextOpenText.textContent = `• ${nextLabel}`;
+            })();
         });
     </script>
 </body>
