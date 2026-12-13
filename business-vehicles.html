@@ -809,53 +809,84 @@
                     const fb = buildScheduleAndHolidays(FALLBACK_SCHEDULE_ROWS, []);
                     activeScheduleMap = fb.schedMap;
                     activeHolidayMap = fb.holMap;
-                    const TRUSTED_CSV_CANDIDATES = ['trusted-businesses-v3.csv', 'trusted-businesses.csv'];
-            const FALLBACK_FLEET_BRANDS = [
-                {
-                                "main": "Al Doha",
-                                "sub": "Logistics & Transport",
-                                "main_color": "#14171A"
-                },
-                {
-                                "main": "Gulf",
-                                "sub": "Cold Chain Trading",
-                                "main_color": "#D11926"
-                },
-                {
-                                "main": "Emirates",
-                                "sub": "Technical Services",
-                                "main_color": "#14171A"
-                },
-                {
-                                "main": "Ajman",
-                                "sub": "Express Courier Co.",
-                                "main_color": "#0F4C81"
-                },
-                {
-                                "main": "Al Noor",
-                                "sub": "General Trading LLC",
-                                "main_color": "#14171A"
-                },
-                {
-                                "main": "Horizon",
-                                "sub": "Building Materials",
-                                "main_color": "#1E6F50"
-                },
-                {
-                                "main": "Falcon",
-                                "sub": "Freight & Cargo LLC",
-                                "main_color": "#D11926"
-                },
-                {
-                                "main": "Crescent",
-                                "sub": "Food Supplies",
-                                "main_color": "#14171A"
-                },
-                {
-                                "main": "Pearl",
-                                "sub": "Electro-Mechanical Co.",
-                                "main_color": "#7C2D12"
+                    renderHoursAndStatus();
+                    return;
                 }
+                try {
+                    const sep = HOURS_HOLIDAYS_CSV_URL.includes('?') ? '&' : '?';
+                    const res = await fetch(`${HOURS_HOLIDAYS_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const csvText = await res.text();
+                    const parsed = parseCSV(csvText);
+                    const schedRows = parsed.filter(r => {
+                        const rt = (r.record_type || r.type || '').toLowerCase();
+                        return rt === 'schedule' || (!rt && (r.day || r.shift_1 || r.shift1));
+                    });
+                    const holRows = parsed.filter(r => {
+                        const rt = (r.record_type || r.type || '').toLowerCase();
+                        return rt === 'holiday' || (!rt && (r.holiday_date || r.date));
+                    });
+                    const built = buildScheduleAndHolidays(
+                        schedRows.length > 0 ? schedRows : FALLBACK_SCHEDULE_ROWS,
+                        holRows
+                    );
+                    activeScheduleMap = built.schedMap;
+                    activeHolidayMap = built.holMap;
+                } catch (err) {
+                    const fb = buildScheduleAndHolidays(FALLBACK_SCHEDULE_ROWS, []);
+                    activeScheduleMap = fb.schedMap;
+                    activeHolidayMap = fb.holMap;
+                }
+                renderHoursAndStatus();
+            }
+
+            const TRUSTED_CSV_CANDIDATES = ['https://docs.google.com/spreadsheets/d/e/2PACX-1vTKFTd7XuFioJl6O_W6M4LNTKBf9VCVMuSOIbrck_xwDqiFGXDiT__cjr0St4FuSORWQXnqFK2cCXC_/pub?output=csv', 'trusted-businesses-v3.csv', 'trusted-businesses.csv'];
+            const FALLBACK_FLEET_BRANDS = [
+            {
+                        "main": "Al Doha",
+                        "sub": "Logistics & Transport",
+                        "main_color": "#14171A"
+            },
+            {
+                        "main": "Gulf",
+                        "sub": "Cold Chain Trading",
+                        "main_color": "#D11926"
+            },
+            {
+                        "main": "Emirates",
+                        "sub": "Technical Services",
+                        "main_color": "#14171A"
+            },
+            {
+                        "main": "Ajman",
+                        "sub": "Express Courier Co.",
+                        "main_color": "#0F4C81"
+            },
+            {
+                        "main": "Al Noor",
+                        "sub": "General Trading LLC",
+                        "main_color": "#14171A"
+            },
+            {
+                        "main": "Horizon",
+                        "sub": "Building Materials",
+                        "main_color": "#1E6F50"
+            },
+            {
+                        "main": "Falcon",
+                        "sub": "Freight & Cargo LLC",
+                        "main_color": "#D11926"
+            },
+            {
+                        "main": "Crescent",
+                        "sub": "Food Supplies",
+                        "main_color": "#14171A"
+            },
+            {
+                        "main": "Pearl",
+                        "sub": "Electro-Mechanical Co.",
+                        "main_color": "#7C2D12"
+            }
 ];
             let fleetBrandsData = FALLBACK_FLEET_BRANDS.slice();
             let fleetSlideIndex = 0;
@@ -980,16 +1011,22 @@
                         const parsedRows = parseCSV(rawCsv);
                         const mapped = parsedRows
                             .filter(r => {
-                                const hasMain = String(r.main || '').trim().length > 0;
-                                const activeVal = String(r.active ?? 'yes').trim().toLowerCase();
-                                const isActive = activeVal === '' || activeVal === 'yes' || activeVal === 'true' || activeVal === '1';
-                                return hasMain && isActive;
+                                const rawMain = String(r.main ?? r.name ?? r.brand ?? r.company ?? r.title ?? '').trim();
+                                const activeVal = String(r.active ?? r.status ?? 'yes').trim().toLowerCase();
+                                const isActive = activeVal === '' || activeVal === 'yes' || activeVal === 'true' || activeVal === '1' || activeVal === 'active';
+                                return rawMain.length > 0 && isActive;
                             })
-                            .map(r => ({
-                                main: String(r.main || '').trim(),
-                                sub: String(r.sub || '').trim(),
-                                main_color: sanitizeTileColor(r.main_color || '#14171A')
-                            }));
+                            .map(r => {
+                                const mainVal = String(r.main ?? r.name ?? r.brand ?? r.company ?? r.title ?? '').trim();
+                                const subVal = String(r.sub ?? r.subtitle ?? r.category ?? r.sector ?? r.description ?? '').trim();
+                                const colorVal = String(r.main_color ?? r.color ?? r.hex ?? '#14171A').trim();
+                                return {
+                                    main: mainVal,
+                                    sub: subVal,
+                                    main_color: sanitizeTileColor(colorVal || '#14171A')
+                                };
+                            })
+                            .filter(item => item.main.length > 0);
                         if (mapped.length > 0) {
                             fleetBrandsData = mapped;
                             loadedFromCsv = true;
@@ -1029,37 +1066,6 @@
             startAutoRotate();
             loadFleetBrandsFromCSV();
             window.addEventListener('resize', updateFleetSlideTypography);
-
-            renderHoursAndStatus();
-                    return;
-                }
-                try {
-                    const sep = HOURS_HOLIDAYS_CSV_URL.includes('?') ? '&' : '?';
-                    const res = await fetch(`${HOURS_HOLIDAYS_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const csvText = await res.text();
-                    const parsed = parseCSV(csvText);
-                    const schedRows = parsed.filter(r => {
-                        const rt = (r.record_type || r.type || '').toLowerCase();
-                        return rt === 'schedule' || (!rt && (r.day || r.shift_1 || r.shift1));
-                    });
-                    const holRows = parsed.filter(r => {
-                        const rt = (r.record_type || r.type || '').toLowerCase();
-                        return rt === 'holiday' || (!rt && (r.holiday_date || r.date));
-                    });
-                    const built = buildScheduleAndHolidays(
-                        schedRows.length > 0 ? schedRows : FALLBACK_SCHEDULE_ROWS,
-                        holRows
-                    );
-                    activeScheduleMap = built.schedMap;
-                    activeHolidayMap = built.holMap;
-                } catch (err) {
-                    const fb = buildScheduleAndHolidays(FALLBACK_SCHEDULE_ROWS, []);
-                    activeScheduleMap = fb.schedMap;
-                    activeHolidayMap = fb.holMap;
-                }
-                renderHoursAndStatus();
-            }
 
             renderHoursAndStatus();
             loadHoursAndHolidaysFromCSV();
