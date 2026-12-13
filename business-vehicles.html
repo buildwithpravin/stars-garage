@@ -219,7 +219,9 @@
                             </div>
                         </div>
 
-                        <div id="fleet-brands-grid" class="grid grid-cols-2 gap-3"></div>
+                        <div id="fleet-brands-viewport" class="overflow-hidden w-full">
+                            <div id="fleet-brands-track" class="flex transition-transform duration-500 ease-out will-change-transform"></div>
+                        </div>
 
                         <div class="flex items-center justify-between pt-0.5">
                             <div id="fleet-brands-dots" class="flex items-center gap-1.5"></div>
@@ -323,32 +325,9 @@
                     </div>
                 </div>
 
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border">
-                        <p class="font-extrabold text-brand-ink uppercase mb-1">10,000 KM Preventive Maintenance</p>
-                        <p class="text-brand-slate">Synthetic oil and OEM filter changes, fluid level checks, and service interval tracking.</p>
-                    </div>
-                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border">
-                        <p class="font-extrabold text-brand-ink uppercase mb-1">RTA Passing &amp; Pre-Renewal Prep</p>
-                        <p class="text-brand-slate">Underbody, brake, suspension, lighting, leak, and safety checks before registration renewal.</p>
-                    </div>
-                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border">
-                        <p class="font-extrabold text-brand-ink uppercase mb-1">GCC AC &amp; Cooling System Care</p>
-                        <p class="text-brand-slate">AC gas recharge, condenser and cooling fan checks, and radiator pressure testing for UAE heat.</p>
-                    </div>
-                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border">
-                        <p class="font-extrabold text-brand-ink uppercase mb-1">Brakes, Suspension &amp; Steering</p>
-                        <p class="text-brand-slate">Brake pads, disc skimming, control arm bushings, shocks, and wear-item replacements.</p>
-                    </div>
-                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border">
-                        <p class="font-extrabold text-brand-ink uppercase mb-1">OBD-II &amp; Electrical Diagnostics</p>
-                        <p class="text-brand-slate">Fault code scanning, warning light troubleshooting, batteries, alternators, and starters.</p>
-                    </div>
-                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border">
-                        <p class="font-extrabold text-brand-ink uppercase mb-1">Trial Vehicle Option</p>
-                        <p class="text-brand-slate">Start with 1–2 vehicles to experience our turnaround, communication, and pricing before adding more.</p>
-                    </div>
-                </div>
+                <div id="core-business-services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                    <!-- Populated dynamically from Google Sheets Pricing CSV with instant fallback -->
+                </div>                </div>
             </div>
         </div>
     </section>
@@ -841,57 +820,163 @@
             }
 
             const TRUSTED_CSV_CANDIDATES = ['https://docs.google.com/spreadsheets/d/e/2PACX-1vTKFTd7XuFioJl6O_W6M4LNTKBf9VCVMuSOIbrck_xwDqiFGXDiT__cjr0St4FuSORWQXnqFK2cCXC_/pub?output=csv', 'trusted-businesses-v3.csv', 'trusted-businesses.csv'];
+            const PRICING_CSV_CANDIDATES = ['https://docs.google.com/spreadsheets/d/e/2PACX-1vQjgx6C0MGeupFiJB8srZEOHjknK9Rnd3natmEfoyxA2s_0QQpAEbM_NyC91UPhRigN-YjFrHxUZGH-/pub?output=csv', 'pricing (1).csv', 'pricing.csv'];
+
             const FALLBACK_FLEET_BRANDS = [
-            {
-                        "main": "Al Doha",
-                        "sub": "Logistics & Transport",
-                        "main_color": "#14171A"
-            },
-            {
-                        "main": "Gulf",
-                        "sub": "Cold Chain Trading",
-                        "main_color": "#D11926"
-            },
-            {
-                        "main": "Emirates",
-                        "sub": "Technical Services",
-                        "main_color": "#14171A"
-            },
-            {
-                        "main": "Ajman",
-                        "sub": "Express Courier Co.",
-                        "main_color": "#0F4C81"
-            },
-            {
-                        "main": "Al Noor",
-                        "sub": "General Trading LLC",
-                        "main_color": "#14171A"
-            },
-            {
-                        "main": "Horizon",
-                        "sub": "Building Materials",
-                        "main_color": "#1E6F50"
-            },
-            {
-                        "main": "Falcon",
-                        "sub": "Freight & Cargo LLC",
-                        "main_color": "#D11926"
-            },
-            {
-                        "main": "Crescent",
-                        "sub": "Food Supplies",
-                        "main_color": "#14171A"
-            },
-            {
-                        "main": "Pearl",
-                        "sub": "Electro-Mechanical Co.",
-                        "main_color": "#7C2D12"
-            }
+                { "main": "Al Doha", "sub": "Logistics & Transport", "main_color": "#14171A" },
+                { "main": "Gulf", "sub": "Cold Chain Trading", "main_color": "#D11926" },
+                { "main": "Emirates", "sub": "Technical Services", "main_color": "#14171A" },
+                { "main": "Ajman", "sub": "Express Courier Co.", "main_color": "#0F4C81" },
+                { "main": "Al Noor", "sub": "General Trading LLC", "main_color": "#14171A" },
+                { "main": "Horizon", "sub": "Building Materials", "main_color": "#1E6F50" },
+                { "main": "Falcon", "sub": "Freight & Cargo LLC", "main_color": "#D11926" },
+                { "main": "Crescent", "sub": "Food Supplies", "main_color": "#14171A" },
+                { "main": "Pearl", "sub": "Electro-Mechanical Co.", "main_color": "#7C2D12" }
+            ];
+
+            const FALLBACK_CORE_SERVICES = [
+                {
+                                "id": "major-10k",
+                                "category": "periodic",
+                                "categoryLabel": "Periodic Maintenance",
+                                "title": "10,000 KM Major Periodic Service",
+                                "parts_aed": 140.0,
+                                "labor_aed": 80.0,
+                                "duration_mins": 60,
+                                "time_label": "60 Mins",
+                                "checklist": [
+                                                "Fully synthetic 5W-30 / 5W-40 engine oil & genuine OEM oil filter",
+                                                "Engine air filter & cabin AC filter inspection, cleaning & check",
+                                                "36-point vehicle health & fluid level top-up"
+                                ]
+                },
+                {
+                                "id": "ac-gcc",
+                                "category": "ac",
+                                "categoryLabel": "AC & Electrical",
+                                "title": "GCC Spec AC System & Gas Recharge",
+                                "parts_aed": 110.0,
+                                "labor_aed": 90.0,
+                                "duration_mins": 75,
+                                "time_label": "75 Mins",
+                                "checklist": [
+                                                "Refrigerant recovery, vacuum leak test & precision recharge",
+                                                "Condenser external pressure wash & cooling fan pressure check",
+                                                "Cabin vent temperature & compressor clutch verification"
+                                ]
+                },
+                {
+                                "id": "gearbox-flush",
+                                "category": "mechanical",
+                                "categoryLabel": "Mechanical & Engine",
+                                "title": "Automatic / CVT Gearbox Fluid Flush",
+                                "parts_aed": 190.0,
+                                "labor_aed": 110.0,
+                                "duration_mins": 90,
+                                "time_label": "90 Mins",
+                                "checklist": [
+                                                "Manufacturer-spec ATF / CVT / Dual-Clutch transmission fluid",
+                                                "Transmission pan gasket & strainer inspection",
+                                                "TCM adaptation reset & road shift-quality verification"
+                                ]
+                },
+                {
+                                "id": "brake-overhaul",
+                                "category": "brakes",
+                                "categoryLabel": "Brakes & Suspension",
+                                "title": "Brake Pads & Disc Skimming Package",
+                                "parts_aed": 160.0,
+                                "labor_aed": 100.0,
+                                "duration_mins": 90,
+                                "time_label": "90 Mins",
+                                "checklist": [
+                                                "Front or rear OEM brake pad replacement & caliper pin lubrication",
+                                                "Precision on-car or lathe brake rotor disc resurfacing",
+                                                "Brake fluid moisture test & ABS bleed check"
+                                ]
+                },
+                {
+                                "id": "suspension-overhaul",
+                                "category": "brakes",
+                                "categoryLabel": "Brakes & Suspension",
+                                "title": "Suspension & Steering Overhaul",
+                                "parts_aed": 220.0,
+                                "labor_aed": 150.0,
+                                "duration_mins": 150,
+                                "time_label": "2.5 Hours",
+                                "checklist": [
+                                                "Lower control arm bushings, ball joints & stabilizer link check",
+                                                "Shock absorber rebound test & steering rack boot inspection",
+                                                "Wheel alignment geometry preparation"
+                                ]
+                },
+                {
+                                "id": "obd-scan",
+                                "category": "diagnostics",
+                                "categoryLabel": "Diagnostics & RTA Passing",
+                                "title": "Computerized OBD-II Engine Diagnostics",
+                                "parts_aed": 0.0,
+                                "labor_aed": 100.0,
+                                "duration_mins": 45,
+                                "time_label": "45 Mins",
+                                "checklist": [
+                                                "Full ECU, TCM, ABS & SRS module fault code scan",
+                                                "Live fuel trim, O2 sensor & misfire cylinder analysis",
+                                                "Printed fault report & root-cause repair plan"
+                                ]
+                },
+                {
+                                "id": "rta-prep",
+                                "category": "diagnostics",
+                                "categoryLabel": "Diagnostics & RTA Passing",
+                                "title": "Pre-Purchase & RTA Passing Inspection",
+                                "parts_aed": 0.0,
+                                "labor_aed": 150.0,
+                                "duration_mins": 60,
+                                "time_label": "60 Mins",
+                                "checklist": [
+                                                "Full 36-point mechanical, chassis & underbody hoist check",
+                                                "Engine compression & transmission road test evaluation",
+                                                "RTA renewal readiness checklist (lights, tires, leaks, brakes)"
+                                ]
+                },
+                {
+                                "id": "timing-engine",
+                                "category": "mechanical",
+                                "categoryLabel": "Mechanical & Engine",
+                                "title": "Engine Tune-Up & Timing Service",
+                                "parts_aed": 240.0,
+                                "labor_aed": 180.0,
+                                "duration_mins": 180,
+                                "time_label": "3 Hours",
+                                "checklist": [
+                                                "Iridium spark plugs, throttle body & MAF sensor cleaning",
+                                                "Serpentine drive belt & tensioner pulley inspection",
+                                                "Fuel injector spray balance & PCV valve check"
+                                ]
+                },
+                {
+                                "id": "battery-electrical",
+                                "category": "ac",
+                                "categoryLabel": "AC & Electrical",
+                                "title": "Battery, Alternator & Starter Service",
+                                "parts_aed": 210.0,
+                                "labor_aed": 50.0,
+                                "duration_mins": 35,
+                                "time_label": "35 Mins",
+                                "checklist": [
+                                                "High-heat UAE spec battery replacement with 12-month warranty",
+                                                "Alternator charging output & parasitic draw test",
+                                                "Terminal anti-corrosion treatment & ECU memory saver"
+                                ]
+                }
 ];
+
             let fleetBrandsData = FALLBACK_FLEET_BRANDS.slice();
             let fleetSlideIndex = 0;
             let autoRotateTimer = null;
-            let manualPauseActive = false;
+            let autoResumeTimeout = null;
+            let isHoverPaused = false;
 
             function escapeTileText(val) {
                 return String(val ?? '')
@@ -918,9 +1003,9 @@
             }
 
             function updateFleetSlideTypography() {
-                const tiles = document.querySelectorAll('#fleet-brands-grid .fleet-brand-tile');
-                tiles.forEach((tile, idx) => {
-                    const lbl = document.getElementById(`fleet-brand-main-${idx}`);
+                const tiles = document.querySelectorAll('#fleet-brands-track .fleet-brand-tile');
+                tiles.forEach((tile) => {
+                    const lbl = tile.querySelector('.fleet-brand-main');
                     if (!lbl) return;
                     const txt = tile.getAttribute('data-main-text') || '';
                     const w = tile.clientWidth || tile.getBoundingClientRect().width || 140;
@@ -935,68 +1020,117 @@
                 }
             }
 
-            function pauseForManualControl() {
-                manualPauseActive = true;
-                stopAutoRotate();
-            }
-
             function startAutoRotate() {
                 stopAutoRotate();
-                if (manualPauseActive) return;
                 autoRotateTimer = setInterval(() => {
-                    if (document.hidden || manualPauseActive) return;
+                    if (document.hidden || isHoverPaused) return;
                     const totalSlides = Math.max(1, Math.ceil((fleetBrandsData.length || 1) / 2));
                     if (totalSlides <= 1) return;
-                    fleetSlideIndex = (fleetSlideIndex + 1) % totalSlides;
-                    renderFleetBrandsSlideshow();
-                }, 4000);
+                    goToFleetSlide((fleetSlideIndex + 1) % totalSlides, true);
+                }, 3500);
             }
 
-            function renderFleetBrandsSlideshow() {
-                const grid = document.getElementById('fleet-brands-grid');
+            function scheduleAutoRotateResume() {
+                stopAutoRotate();
+                if (autoResumeTimeout !== null) {
+                    clearTimeout(autoResumeTimeout);
+                }
+                autoResumeTimeout = setTimeout(() => {
+                    startAutoRotate();
+                }, 6000);
+            }
+
+            function updateFleetSlideUI(animate = true) {
+                const track = document.getElementById('fleet-brands-track');
                 const dots = document.getElementById('fleet-brands-dots');
                 const pageInfo = document.getElementById('fleet-brands-page-info');
-                if (!grid) return;
-
                 const list = Array.isArray(fleetBrandsData) && fleetBrandsData.length ? fleetBrandsData : FALLBACK_FLEET_BRANDS;
                 const cols = 2;
                 const totalSlides = Math.max(1, Math.ceil(list.length / cols));
                 if (fleetSlideIndex >= totalSlides) fleetSlideIndex = 0;
+                if (fleetSlideIndex < 0) fleetSlideIndex = totalSlides - 1;
 
-                const start = fleetSlideIndex * cols;
-                const visibleItems = list.slice(start, start + cols);
-
-                grid.innerHTML = visibleItems.map((item, idx) => {
-                    const safeMain = escapeTileText(item.main);
-                    const safeSub = escapeTileText(item.sub);
-                    const safeColor = sanitizeTileColor(item.main_color);
-                    return `
-                    <div data-main-text="${safeMain}" class="fleet-brand-tile aspect-square bg-brand-surface border border-brand-border rounded-xl p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-1 hover:border-brand-ink transition-colors">
-                        <span id="fleet-brand-main-${idx}" class="font-extrabold leading-none tracking-tight break-words" style="color: ${safeColor}; font-size: 18px;">${safeMain}</span>
-                        ${safeSub ? `<span class="text-[11px] sm:text-xs font-semibold text-brand-slate leading-tight line-clamp-2">${safeSub}</span>` : ''}
-                    </div>`;
-                }).join('');
-
-                updateFleetSlideTypography();
+                if (track) {
+                    if (!animate) {
+                        track.style.transition = 'none';
+                    } else {
+                        track.style.transition = 'transform 550ms cubic-bezier(0.22, 1, 0.36, 1)';
+                    }
+                    track.style.transform = `translate3d(-${fleetSlideIndex * 100}%, 0, 0)`;
+                    if (!animate) {
+                        void track.offsetWidth;
+                        track.style.transition = 'transform 550ms cubic-bezier(0.22, 1, 0.36, 1)';
+                    }
+                }
 
                 if (pageInfo) {
                     pageInfo.textContent = `${fleetSlideIndex + 1} / ${totalSlides}`;
                 }
 
                 if (dots) {
+                    dots.querySelectorAll('.fleet-slide-dot').forEach((btn, idx) => {
+                        if (idx === fleetSlideIndex) {
+                            btn.classList.remove('w-2', 'bg-neutral-300', 'hover:bg-neutral-400');
+                            btn.classList.add('w-5', 'bg-brand-red');
+                        } else {
+                            btn.classList.remove('w-5', 'bg-brand-red');
+                            btn.classList.add('w-2', 'bg-neutral-300', 'hover:bg-neutral-400');
+                        }
+                    });
+                }
+            }
+
+            function goToFleetSlide(targetIndex, animate = true) {
+                fleetSlideIndex = targetIndex;
+                updateFleetSlideUI(animate);
+            }
+
+            function buildFleetBrandsTrack() {
+                const track = document.getElementById('fleet-brands-track');
+                const dots = document.getElementById('fleet-brands-dots');
+                if (!track) return;
+
+                const list = Array.isArray(fleetBrandsData) && fleetBrandsData.length ? fleetBrandsData : FALLBACK_FLEET_BRANDS;
+                const cols = 2;
+                const totalSlides = Math.max(1, Math.ceil(list.length / cols));
+                if (fleetSlideIndex >= totalSlides) fleetSlideIndex = 0;
+
+                const slidesHtml = [];
+                for (let s = 0; s < totalSlides; s++) {
+                    const pair = list.slice(s * cols, s * cols + cols);
+                    const tilesHtml = pair.map((item) => {
+                        const safeMain = escapeTileText(item.main);
+                        const safeSub = escapeTileText(item.sub);
+                        const safeColor = sanitizeTileColor(item.main_color);
+                        return `
+                        <div data-main-text="${safeMain}" class="fleet-brand-tile aspect-square bg-brand-surface border border-brand-border rounded-xl p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-1 hover:border-brand-ink transition-colors">
+                            <span class="fleet-brand-main font-extrabold leading-none tracking-tight break-words" style="color: ${safeColor}; font-size: 18px;">${safeMain}</span>
+                            ${safeSub ? `<span class="text-[11px] sm:text-xs font-semibold text-brand-slate leading-tight line-clamp-2">${safeSub}</span>` : ''}
+                        </div>`;
+                    }).join('');
+
+                    slidesHtml.push(`<div class="w-full shrink-0 grid grid-cols-2 gap-3">${tilesHtml}</div>`);
+                }
+
+                track.innerHTML = slidesHtml.join('');
+
+                if (dots) {
                     dots.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
                         const cls = i === fleetSlideIndex ? 'w-5 bg-brand-red' : 'w-2 bg-neutral-300 hover:bg-neutral-400';
-                        return `<button type="button" data-slide="${i}" aria-label="Show slide ${i + 1}" class="fleet-slide-dot h-2 rounded-full transition-all ${cls}"></button>`;
+                        return `<button type="button" data-slide="${i}" aria-label="Show slide ${i + 1}" class="fleet-slide-dot h-2 rounded-full transition-all duration-300 ${cls}"></button>`;
                     }).join('');
 
                     dots.querySelectorAll('.fleet-slide-dot').forEach(btn => {
                         btn.addEventListener('click', () => {
-                            pauseForManualControl();
-                            fleetSlideIndex = parseInt(btn.getAttribute('data-slide'), 10) || 0;
-                            renderFleetBrandsSlideshow();
+                            const target = parseInt(btn.getAttribute('data-slide'), 10) || 0;
+                            goToFleetSlide(target, true);
+                            scheduleAutoRotateResume();
                         });
                     });
                 }
+
+                updateFleetSlideTypography();
+                updateFleetSlideUI(false);
             }
 
             async function loadFleetBrandsFromCSV() {
@@ -1039,32 +1173,153 @@
                 if (!loadedFromCsv) {
                     fleetBrandsData = FALLBACK_FLEET_BRANDS.slice();
                 }
-                renderFleetBrandsSlideshow();
+                buildFleetBrandsTrack();
                 startAutoRotate();
+            }
+
+            function renderCoreBusinessServices(servicesList) {
+                const grid = document.getElementById('core-business-services-grid');
+                if (!grid) return;
+
+                const list = Array.isArray(servicesList) && servicesList.length ? servicesList : FALLBACK_CORE_SERVICES;
+
+                grid.innerHTML = list.map((svc) => {
+                    const safeTitle = escapeTileText(svc.title);
+                    const safeCatLabel = escapeTileText(svc.categoryLabel || '');
+                    const safeTime = escapeTileText(svc.time_label || '');
+                    const partsVal = Number(svc.parts_aed) || 0;
+                    const laborVal = Number(svc.labor_aed) || 0;
+                    const totalAed = partsVal + laborVal;
+                    const items = Array.isArray(svc.checklist) ? svc.checklist : [];
+
+                    const checklistHtml = items.length
+                        ? `<ul class="space-y-1.5 text-brand-slate mt-2.5">${items.map(point => `
+                            <li class="flex items-start gap-1.5 leading-relaxed">
+                                <span class="text-brand-red font-bold mt-0.5">•</span>
+                                <span>${escapeTileText(point)}</span>
+                            </li>`).join('')}</ul>`
+                        : '';
+
+                    return `
+                    <div class="p-4 sm:p-5 rounded-lg bg-brand-surface border border-brand-border flex flex-col justify-between gap-3 hover:border-brand-ink transition-colors">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                ${safeCatLabel ? `<span class="text-[10px] font-bold uppercase tracking-wider text-brand-red">${safeCatLabel}</span>` : '<span></span>'}
+                                ${safeTime ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-brand-border text-brand-slate shrink-0">${safeTime}</span>` : ''}
+                            </div>
+                            <p class="font-extrabold text-brand-ink uppercase text-sm leading-snug">${safeTitle}</p>
+                            ${checklistHtml}
+                        </div>
+                        <div class="pt-2.5 border-t border-brand-border flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-semibold text-brand-slate">Starting Estimate</span>
+                            <span class="text-xs font-extrabold text-brand-ink">AED ${totalAed.toLocaleString('en-US')}</span>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            async function loadCoreBusinessServicesFromCSV() {
+                let loadedServices = null;
+                for (const url of PRICING_CSV_CANDIDATES) {
+                    try {
+                        const sep = url.includes('?') ? '&' : '?';
+                        const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
+                        if (!res.ok) continue;
+                        const rawCsv = await res.text();
+                        if (!rawCsv || rawCsv.trim().startsWith('<')) continue;
+                        const parsedRows = parseCSV(rawCsv);
+                        const mapped = parsedRows
+                            .filter(r => {
+                                const titleVal = String(r.title ?? r.service ?? r.name ?? '').trim();
+                                const activeVal = String(r.active ?? r.status ?? 'yes').trim().toLowerCase();
+                                const isActive = activeVal === '' || activeVal === 'yes' || activeVal === 'true' || activeVal === '1' || activeVal === 'active';
+                                return titleVal.length > 0 && isActive;
+                            })
+                            .map(r => {
+                                const rawChecklist = String(r.checklist ?? r.details ?? r.description ?? '').trim();
+                                const checklistArr = rawChecklist
+                                    ? rawChecklist.split('|').map(s => s.trim()).filter(Boolean)
+                                    : [];
+                                return {
+                                    id: String(r.id ?? '').trim(),
+                                    category: String(r.category ?? '').trim(),
+                                    categoryLabel: String(r.categorylabel ?? r.category_label ?? r.category ?? '').trim(),
+                                    title: String(r.title ?? r.service ?? r.name ?? '').trim(),
+                                    parts_aed: parseFloat(r.parts_aed ?? r.parts ?? 0) || 0,
+                                    labor_aed: parseFloat(r.labor_aed ?? r.labor ?? 0) || 0,
+                                    duration_mins: parseInt(r.duration_mins ?? 0, 10) || 0,
+                                    time_label: String(r.time_label ?? r.duration ?? '').trim(),
+                                    checklist: checklistArr
+                                };
+                            });
+
+                        if (mapped.length > 0) {
+                            loadedServices = mapped;
+                            break;
+                        }
+                    } catch (_) {
+                        // Try next candidate
+                    }
+                }
+                renderCoreBusinessServices(loadedServices || FALLBACK_CORE_SERVICES);
             }
 
             const prevBtn = document.getElementById('fleet-brands-prev');
             const nextBtn = document.getElementById('fleet-brands-next');
+            const brandsCard = document.getElementById('fleet-brands-card');
+
             if (prevBtn) {
                 prevBtn.addEventListener('click', () => {
-                    pauseForManualControl();
                     const totalSlides = Math.max(1, Math.ceil((fleetBrandsData.length || 1) / 2));
-                    fleetSlideIndex = (fleetSlideIndex - 1 + totalSlides) % totalSlides;
-                    renderFleetBrandsSlideshow();
+                    goToFleetSlide((fleetSlideIndex - 1 + totalSlides) % totalSlides, true);
+                    scheduleAutoRotateResume();
                 });
             }
             if (nextBtn) {
                 nextBtn.addEventListener('click', () => {
-                    pauseForManualControl();
                     const totalSlides = Math.max(1, Math.ceil((fleetBrandsData.length || 1) / 2));
-                    fleetSlideIndex = (fleetSlideIndex + 1) % totalSlides;
-                    renderFleetBrandsSlideshow();
+                    goToFleetSlide((fleetSlideIndex + 1) % totalSlides, true);
+                    scheduleAutoRotateResume();
                 });
             }
+            if (brandsCard) {
+                brandsCard.addEventListener('mouseenter', () => { isHoverPaused = true; });
+                brandsCard.addEventListener('mouseleave', () => { isHoverPaused = false; });
 
-            renderFleetBrandsSlideshow();
+                let touchStartX = 0;
+                brandsCard.addEventListener('touchstart', (e) => {
+                    if (e.touches && e.touches.length === 1) {
+                        touchStartX = e.touches[0].clientX;
+                    }
+                }, { passive: true });
+                brandsCard.addEventListener('touchend', (e) => {
+                    if (!e.changedTouches || e.changedTouches.length !== 1) return;
+                    const dx = e.changedTouches[0].clientX - touchStartX;
+                    if (Math.abs(dx) > 36) {
+                        const totalSlides = Math.max(1, Math.ceil((fleetBrandsData.length || 1) / 2));
+                        if (dx < 0) {
+                            goToFleetSlide((fleetSlideIndex + 1) % totalSlides, true);
+                        } else {
+                            goToFleetSlide((fleetSlideIndex - 1 + totalSlides) % totalSlides, true);
+                        }
+                        scheduleAutoRotateResume();
+                    }
+                }, { passive: true });
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && autoRotateTimer === null && autoResumeTimeout === null) {
+                    startAutoRotate();
+                }
+            });
+
+            buildFleetBrandsTrack();
             startAutoRotate();
             loadFleetBrandsFromCSV();
+
+            renderCoreBusinessServices(FALLBACK_CORE_SERVICES);
+            loadCoreBusinessServicesFromCSV();
+
             window.addEventListener('resize', updateFleetSlideTypography);
 
             renderHoursAndStatus();
