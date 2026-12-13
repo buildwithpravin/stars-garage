@@ -629,12 +629,22 @@
                     return;
                 }
 
+                const nextShiftToday = todayShifts.find(s => mins < s.start);
+                const isBreakNow = Boolean(nextShiftToday && todayShifts.some(s => mins >= s.end && mins < nextShiftToday.start));
                 const nextLabel = findNextOpenLabel(1, mins);
-                box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red w-fit';
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
-                mainText.textContent = 'CLOSED NOW';
-                nextOpenText.className = 'font-semibold text-brand-ink';
-                nextOpenText.textContent = `• ${nextLabel}`;
+                if (isBreakNow) {
+                    box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 w-fit';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
+                    mainText.textContent = 'ON BREAK';
+                    nextOpenText.className = 'font-semibold text-amber-800';
+                    nextOpenText.textContent = `• Reopens today at ${nextShiftToday.label}`;
+                } else {
+                    box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red w-fit';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
+                    mainText.textContent = 'CLOSED NOW';
+                    nextOpenText.className = 'font-semibold text-brand-ink';
+                    nextOpenText.textContent = `• ${nextLabel}`;
+                }
             }
 
             async function loadHoursAndHolidaysFromCSV() {
