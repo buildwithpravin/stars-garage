@@ -298,19 +298,16 @@
                 });
             }
 
-            // Optional published Google Sheet CSV URL for commercial client accounts
-            const CLIENTS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTKFTd7XuFioJl6O_W6M4LNTKBf9VCVMuSOIbrck_xwDqiFGXDiT__cjr0St4FuSORWQXnqFK2cCXC_/pub?output=csv';
-
-            const FALLBACK_CLIENT_BUSINESSES = [
-                { business_name: 'Al Doha Logistics & Transport', active: 'yes' },
-                { business_name: 'Gulf Cold Chain Trading', active: 'yes' },
-                { business_name: 'Emirates Technical Services', active: 'yes' },
-                { business_name: 'Ajman Express Courier Co.', active: 'yes' },
-                { business_name: 'Al Noor General Trading LLC', active: 'yes' },
-                { business_name: 'Horizon Building Materials', active: 'yes' },
-                { business_name: 'Falcon Freight & Cargo LLC', active: 'yes' },
-                { business_name: 'Crescent Food Supplies', active: 'yes' },
-                { business_name: 'Pearl Electro-Mechanical Co.', active: 'yes' }
+            const TRUSTED_BUSINESSES = [
+                'Al Doha Logistics & Transport',
+                'Gulf Cold Chain Trading',
+                'Emirates Technical Services',
+                'Ajman Express Courier Co.',
+                'Al Noor General Trading LLC',
+                'Horizon Building Materials',
+                'Falcon Freight & Cargo LLC',
+                'Crescent Food Supplies',
+                'Pearl Electro-Mechanical Co.'
             ];
 
             function escapeHTML(str) {
@@ -322,87 +319,13 @@
                     .replace(/'/g, '&#39;');
             }
 
-            function parseCSVRows(text) {
-                const rows = [];
-                let row = [];
-                let cell = '';
-                let inQuotes = false;
-
-                for (let i = 0; i < text.length; i++) {
-                    const ch = text[i];
-                    const next = text[i + 1];
-                    if (ch === '"' && inQuotes && next === '"') {
-                        cell += '"';
-                        i++;
-                    } else if (ch === '"') {
-                        inQuotes = !inQuotes;
-                    } else if (ch === ',' && !inQuotes) {
-                        row.push(cell.trim());
-                        cell = '';
-                    } else if ((ch === '
-' || ch === '
-') && !inQuotes) {
-                        if (ch === '
-' && next === '
-') i++;
-                        if (cell.length || row.length) {
-                            row.push(cell.trim());
-                            rows.push(row);
-                        }
-                        row = [];
-                        cell = '';
-                    } else {
-                        cell += ch;
-                    }
-                }
-                if (cell.length || row.length) {
-                    row.push(cell.trim());
-                    rows.push(row);
-                }
-                if (!rows.length) return [];
-
-                const headers = rows.shift().map(h => h.trim().toLowerCase().replace(/^﻿/, ''));
-                return rows
-                    .filter(r => r.some(v => v && v.length > 0))
-                    .map(r => Object.fromEntries(headers.map((h, idx) => [h, r[idx] ?? ''])));
-            }
-
-            function normalizeClientNames(rawRows) {
-                return (rawRows || [])
-                    .filter(r => String(r.active ?? 'yes').trim().toLowerCase() !== 'no')
-                    .map(r => String(r.business_name || r.company || r.brand || r.name || '').trim())
-                    .filter(Boolean);
-            }
-
-            function renderClientTiles(names) {
-                const grid = document.getElementById('clients-grid');
-                if (!grid) return;
-
-                grid.innerHTML = names.map(name => `
+            const grid = document.getElementById('clients-grid');
+            if (grid) {
+                grid.innerHTML = TRUSTED_BUSINESSES.map(name => `
                 <div class="bg-brand-surface border border-brand-border rounded-xl p-6 flex items-center justify-center text-center hover:border-brand-ink transition-colors">
                     <span class="text-sm font-extrabold text-brand-ink leading-snug">${escapeHTML(name)}</span>
                 </div>`).join('');
             }
-
-            async function initClients() {
-                renderClientTiles(normalizeClientNames(FALLBACK_CLIENT_BUSINESSES));
-
-                if (!CLIENTS_CSV_URL) return;
-                try {
-                    const sep = CLIENTS_CSV_URL.includes('?') ? '&' : '?';
-                    const res = await fetch(`${CLIENTS_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const csvText = await res.text();
-                    const parsed = normalizeClientNames(parseCSVRows(csvText));
-                    if (parsed.length > 0) {
-                        renderClientTiles(parsed);
-                    }
-                } catch (err) {
-                    // Keep fallback list on error
-                }
-            }
-
-            initClients();
         });
     </script>
 </body>
