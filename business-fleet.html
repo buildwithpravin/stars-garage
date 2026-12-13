@@ -497,6 +497,10 @@
                 nextOpenText.textContent = `• ${nextLabel}`;
             })();
 
+            const WORKSHOP_WA_NUMBER = '971558285216';
+            // Optional: Set FLEET_PRICING_CSV_URL to a published Google Sheets CSV URL (supports both service rows and optional model rows)
+            const FLEET_PRICING_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRNSCK8NQdo0ULO20v36W3ch2rXHhjLTxoj0knQS4lQuarMTgzl9MCAS73jG85Uu3mfEvaXclj40pFL/pub?output=csv';
+
             const FLEET_MODELS = [
                 { id: 'toyota-hiace', name: 'Toyota Hiace', cat: 'vans', tag: 'Van / Mover', mult: 1.15 },
                 { id: 'toyota-liteace', name: 'Toyota LiteAce', cat: 'vans', tag: 'Van / Mover', mult: 1.0 },
@@ -533,6 +537,106 @@
                 { id: 'rta-prep', title: 'RTA Passing & Renewal Prep', base: 160 }
             ];
 
+            const FALLBACK_FLEET_MODELS = FLEET_MODELS.slice();
+            const FALLBACK_FLEET_SERVICES = FLEET_SERVICES.slice();
+
+            let activeFleetModels = FLEET_MODELS.slice();
+            let activeFleetServices = FLEET_SERVICES.slice();
+
+            function parseCSV(text) {
+                const rows = [];
+                let row = [];
+                let cell = '';
+                let inQuotes = false;
+
+                for (let i = 0; i < text.length; i++) {
+                    const ch = text[i];
+                    const next = text[i + 1];
+                    if (ch === '"' && inQuotes && next === '"') {
+                        cell += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = !inQuotes;
+                    } else if (ch === ',' && !inQuotes) {
+                        row.push(cell.trim());
+                        cell = '';
+                    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+                        if (ch === '\r' && next === '\n') i++;
+                        if (cell.length || row.length) {
+                            row.push(cell.trim());
+                            rows.push(row);
+                        }
+                        row = [];
+                        cell = '';
+                    } else {
+                        cell += ch;
+                    }
+                }
+                if (cell.length || row.length) {
+                    row.push(cell.trim());
+                    rows.push(row);
+                }
+                if (!rows.length) return [];
+
+                const headers = rows.shift().map(h => h.trim().toLowerCase());
+                return rows
+                    .filter(r => r.some(v => v && v.length > 0))
+                    .map(r => Object.fromEntries(headers.map((h, idx) => [h, r[idx] ?? ''])));
+            }
+
+            async function loadFleetDataFromCSV() {
+                if (!FLEET_PRICING_CSV_URL) return;
+                try {
+                    const sep = FLEET_PRICING_CSV_URL.includes('?') ? '&' : '?';
+                    const res = await fetch(`${FLEET_PRICING_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const csvText = await res.text();
+                    const parsed = parseCSV(csvText).filter(r => (r.active || 'yes').toLowerCase() === 'yes');
+
+                    const csvModels = parsed
+                        .filter(r => (r.record_type || r.type || '').toLowerCase() === 'model')
+                        .map((r, idx) => ({
+                            id: r.id || `fleet-model-${idx}`,
+                            name: r.name || r.title || 'Fleet Model',
+                            cat: (r.cat || r.category || 'other').toLowerCase(),
+                            tag: r.tag || 'Fleet Vehicle',
+                            mult: Number(r.mult ?? r.multiplier ?? 1.15) || 1.15
+                        }));
+
+                    const csvServices = parsed
+                        .filter(r => {
+                            const t = (r.record_type || r.type || 'service').toLowerCase();
+                            return t === 'service' || t === '';
+                        })
+                        .map((r, idx) => {
+                            const partsVal = Number(r.parts_aed ?? r.partsbase ?? 0) || 0;
+                            const laborVal = Number(r.labor_aed ?? r.laborbase ?? 0) || 0;
+                            const baseVal = Number(r.base ?? r.base_aed ?? 0) || (partsVal + laborVal);
+                            return {
+                                id: r.id || `fleet-svc-${idx}`,
+                                title: r.title || r.name || 'Fleet Service',
+                                base: baseVal
+                            };
+                        });
+
+                    if (csvModels.length > 0) {
+                        activeFleetModels = csvModels;
+                        if (!activeFleetModels.some(m => m.id === selectedModelId)) {
+                            selectedModelId = activeFleetModels[0].id;
+                        }
+                    }
+
+                    if (csvServices.length > 0) {
+                        activeFleetServices = csvServices;
+                        const validIds = new Set(activeFleetServices.map(s => s.id));
+                        selectedServices = new Set(Array.from(selectedServices).filter(id => validIds.has(id)));
+                    }
+                } catch (err) {
+                    activeFleetModels = FALLBACK_FLEET_MODELS.slice();
+                    activeFleetServices = FALLBACK_FLEET_SERVICES.slice();
+                }
+            }
+
             let activeCat = 'all';
             let selectedModelId = 'toyota-hiace';
             let selectedServices = new Set(['periodic-10k']);
@@ -549,7 +653,7 @@
                 modelsGrid.innerHTML = '';
                 const list = activeCat === 'all'
                     ? FLEET_MODELS
-                    : FLEET_MODELS.filter(m => m.cat === activeCat);
+                    : activeFleetModels.filter(m => m.cat === activeCat);
 
                 list.forEach(model => {
                     const isSelected = model.id === selectedModelId;
@@ -580,7 +684,7 @@
 
             function renderServices() {
                 servicesGrid.innerHTML = '';
-                FLEET_SERVICES.forEach(svc => {
+                activeFleetServices.forEach(svc => {
                     const checked = selectedServices.has(svc.id);
                     const label = document.createElement('label');
                     label.className = `cursor-pointer p-3 rounded-lg border text-xs font-bold flex items-center justify-between gap-2 transition-colors ${
@@ -620,7 +724,7 @@
             });
 
             function getActiveModelName() {
-                const found = FLEET_MODELS.find(m => m.id === selectedModelId) || FLEET_MODELS[0];
+                const found = activeFleetModels.find(m => m.id === selectedModelId) || activeFleetModels[0];
                 if (found.id === 'other-models') {
                     const customVal = customModelInput.value.trim();
                     return customVal ? `Other Model (${customVal})` : 'Other Models (Specify)';
@@ -629,7 +733,7 @@
             }
 
             function updateSummary() {
-                const foundModel = FLEET_MODELS.find(m => m.id === selectedModelId) || FLEET_MODELS[0];
+                const foundModel = activeFleetModels.find(m => m.id === selectedModelId) || activeFleetModels[0];
                 const qty = Math.max(1, parseInt(countInput.value || '1', 10));
                 const modelLabel = getActiveModelName();
 
@@ -645,7 +749,7 @@
                 if (selectedServices.size === 0) {
                     svcContainer.innerHTML = `<div class="p-3 rounded-lg bg-brand-surface border border-dashed border-brand-border text-brand-slate text-center">Select at least one service to view an indicative estimate.</div>`;
                 } else {
-                    FLEET_SERVICES.forEach(svc => {
+                    activeFleetServices.forEach(svc => {
                         if (selectedServices.has(svc.id)) {
                             const est = Math.round((svc.base * foundModel.mult) / 5) * 5;
                             perVehicleLow += est;
@@ -674,7 +778,7 @@
             });
 
             document.getElementById('fleet-whatsapp-btn').addEventListener('click', () => {
-                const foundModel = FLEET_MODELS.find(m => m.id === selectedModelId) || FLEET_MODELS[0];
+                const foundModel = activeFleetModels.find(m => m.id === selectedModelId) || activeFleetModels[0];
                 const qty = Math.max(1, parseInt(countInput.value || '1', 10));
                 const modelLabel = getActiveModelName();
                 const company = companyInput.value.trim();
@@ -682,7 +786,7 @@
 
                 let perVehicleLow = 0;
                 const svcLines = [];
-                FLEET_SERVICES.forEach(svc => {
+                activeFleetServices.forEach(svc => {
                     if (selectedServices.has(svc.id)) {
                         const est = Math.round((svc.base * foundModel.mult) / 5) * 5;
                         perVehicleLow += est;
@@ -707,9 +811,11 @@
                 window.open(`https://wa.me/971558285216?text=${encodeURIComponent(msg.trim())}`, '_blank', 'noopener,noreferrer');
             });
 
-            renderModelsGrid();
-            renderServices();
-            updateSummary();
+            loadFleetDataFromCSV().then(() => {
+                renderModelsGrid();
+                renderServices();
+                updateSummary();
+            });
         });
     </script>
 </body>
