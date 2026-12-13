@@ -175,7 +175,7 @@
                 <span id="live-next-open" class="font-semibold text-brand-slate"></span>
             </div>
 
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Since 1991 • Mechanical &amp; Auto Electrical Works</span>
                     <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-ink uppercase mt-1">Repair &amp; Maintenance Catalog</h1>
@@ -190,6 +190,8 @@
                     <button type="button" data-category="diagnostics" class="service-tab px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-brand-surface text-brand-ink hover:bg-neutral-200 transition-colors">Diagnostics &amp; RTA Passing</button>
                 </div>
             </div>
+
+            <p id="pricing-source-note" class="text-xs text-brand-slate mb-6">Loading prices from pricing.csv...</p>
 
             <div id="services-catalog-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
@@ -530,8 +532,9 @@
             })();
 
             const WORKSHOP_WA_NUMBER = '971558285216';
+            const PRICING_CSV_URL = 'pricing.csv';
 
-            const SERVICES_DATA = [
+            const FALLBACK_SERVICES_DATA = [
                 {
                     id: 'major-10k',
                     category: 'periodic',
@@ -543,7 +546,7 @@
                     timeLabel: '60 Mins',
                     checklist: [
                         'Fully synthetic 5W-30 / 5W-40 engine oil & genuine OEM oil filter',
-                        'Engine air filter & cabin AC filter inspection/cleaning',
+                        'Engine air filter & cabin AC filter inspection, cleaning & check',
                         '36-point vehicle health & fluid level top-up'
                     ]
                 },
@@ -668,6 +671,111 @@
                     ]
                 }
             ];
+
+            let SERVICES_DATA = FALLBACK_SERVICES_DATA.slice();
+
+            function parseCSV(text) {
+                const rows = [];
+                let row = [];
+                let cell = '';
+                let inQuotes = false;
+
+                for (let i = 0; i < text.length; i++) {
+                    const ch = text[i];
+                    const next = text[i + 1];
+                    if (ch === '"' && inQuotes && next === '"') {
+                        cell += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = !inQuotes;
+                    } else if (ch === ',' && !inQuotes) {
+                        row.push(cell.trim());
+                        cell = '';
+                    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+                        if (ch === '\r' && next === '\n') i++;
+                        if (cell.length || row.length) {
+                            row.push(cell.trim());
+                            rows.push(row);
+                        }
+                        row = [];
+                        cell = '';
+                    } else {
+                        cell += ch;
+                    }
+                }
+                if (cell.length || row.length) {
+                    row.push(cell.trim());
+                    rows.push(row);
+                }
+                if (!rows.length) return [];
+
+                const headers = rows.shift().map(h => h.trim().toLowerCase());
+                return rows
+                    .filter(r => r.some(v => v && v.length > 0))
+                    .map(r => {
+                        if (r.length > headers.length) {
+                            const checklistIdx = headers.indexOf('checklist');
+                            const targetIdx = checklistIdx >= 0 ? checklistIdx : headers.length - 1;
+                            const extraCount = r.length - headers.length;
+                            const merged = r.slice(targetIdx, targetIdx + extraCount + 1).join(', ');
+                            r = [
+                                ...r.slice(0, targetIdx),
+                                merged,
+                                ...r.slice(targetIdx + extraCount + 1)
+                            ];
+                        }
+                        return Object.fromEntries(headers.map((h, idx) => [h, r[idx] ?? '']));
+                    });
+            }
+
+            async function loadPricingFromCSV() {
+                const noteEl = document.getElementById('pricing-source-note');
+                try {
+                    const sep = PRICING_CSV_URL.includes('?') ? '&' : '?';
+                    const res = await fetch(`${PRICING_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const csvText = await res.text();
+                    const parsed = parseCSV(csvText)
+                        .filter(r => (r.active || 'yes').toLowerCase() === 'yes')
+                        .map((r, idx) => {
+                            const partsBase = Number(r.parts_aed ?? r.partsbase ?? 0) || 0;
+                            const laborBase = Number(r.labor_aed ?? r.laborbase ?? 0) || 0;
+                            const durationMins = Number(r.duration_mins ?? r.durationmins ?? 60) || 60;
+                            const checklistRaw = r.checklist || '';
+                            const checklist = checklistRaw
+                                ? checklistRaw.split('|').map(s => s.trim()).filter(Boolean)
+                                : ['Workshop inspection & OEM parts check'];
+
+                            return {
+                                id: r.id || `svc-${idx}`,
+                                category: (r.category || 'mechanical').toLowerCase(),
+                                categoryLabel: r.categorylabel || r.category || 'Workshop Service',
+                                title: r.title || 'Service Item',
+                                partsBase,
+                                laborBase,
+                                durationMins,
+                                timeLabel: r.time_label || r.timelabel || `${durationMins} Mins`,
+                                checklist
+                            };
+                        });
+
+                    if (parsed.length > 0) {
+                        SERVICES_DATA = parsed;
+                        const validIds = new Set(SERVICES_DATA.map(s => s.id));
+                        selectedServiceIds = new Set(Array.from(selectedServiceIds).filter(id => validIds.has(id)));
+                        if (noteEl) {
+                            noteEl.textContent = `Prices loaded live from ${PRICING_CSV_URL} (${SERVICES_DATA.length} active services).`;
+                        }
+                    } else if (noteEl) {
+                        noteEl.textContent = `No active rows in ${PRICING_CSV_URL}; using default workshop prices.`;
+                    }
+                } catch (err) {
+                    SERVICES_DATA = FALLBACK_SERVICES_DATA.slice();
+                    if (noteEl) {
+                        noteEl.textContent = `Using default workshop prices (place pricing.csv next to estimate.html on a server/host to load live CSV prices).`;
+                    }
+                }
+            }
 
             const ENGINE_MULTIPLIERS = {
                 '4-Cylinder': 1.0,
@@ -946,9 +1054,11 @@
                 window.open(url, '_blank', 'noopener,noreferrer');
             });
 
-            renderCatalog();
-            renderCalculatorCheckboxes();
-            updateEstimateSummary();
+            loadPricingFromCSV().then(() => {
+                renderCatalog();
+                renderCalculatorCheckboxes();
+                updateEstimateSummary();
+            });
         });
     </script>
 </body>
