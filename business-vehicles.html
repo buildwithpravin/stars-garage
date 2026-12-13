@@ -202,8 +202,8 @@
                     </div>                </div>
 
                 <div class="lg:col-span-5 space-y-5">
-                    <!-- Fleet Accounts -> Brands We Serve (2-Column Slideshow) -->
-                    <div class="bg-white border-2 border-brand-border rounded-xl p-5 sm:p-6 space-y-4 shadow-sm">
+                    <!-- Fleet Accounts -> Brands We Serve (2-Column Slideshow with Auto-Advance) -->
+                    <div id="fleet-brands-card" class="bg-white border-2 border-brand-border rounded-xl p-5 sm:p-6 space-y-4 shadow-sm">
                         <div class="flex items-center justify-between gap-2">
                             <div>
                                 <span class="text-[11px] font-bold uppercase tracking-widest text-brand-red block">Fleet Accounts</span>
@@ -859,6 +859,8 @@
 ];
             let fleetBrandsData = FALLBACK_FLEET_BRANDS.slice();
             let fleetSlideIndex = 0;
+            let autoRotateTimer = null;
+            let manualPauseActive = false;
 
             function escapeTileText(val) {
                 return String(val ?? '')
@@ -893,6 +895,30 @@
                     const w = tile.clientWidth || tile.getBoundingClientRect().width || 120;
                     lbl.style.fontSize = `${computeTileTitlePx(txt, w)}px`;
                 });
+            }
+
+            function stopAutoRotate() {
+                if (autoRotateTimer !== null) {
+                    clearInterval(autoRotateTimer);
+                    autoRotateTimer = null;
+                }
+            }
+
+            function pauseForManualControl() {
+                manualPauseActive = true;
+                stopAutoRotate();
+            }
+
+            function startAutoRotate() {
+                stopAutoRotate();
+                if (manualPauseActive) return;
+                autoRotateTimer = setInterval(() => {
+                    if (document.hidden || manualPauseActive) return;
+                    const totalSlides = Math.max(1, Math.ceil((fleetBrandsData.length || 1) / 2));
+                    if (totalSlides <= 1) return;
+                    fleetSlideIndex = (fleetSlideIndex + 1) % totalSlides;
+                    renderFleetBrandsSlideshow();
+                }, 4000);
             }
 
             function renderFleetBrandsSlideshow() {
@@ -934,6 +960,7 @@
 
                     dots.querySelectorAll('.fleet-slide-dot').forEach(btn => {
                         btn.addEventListener('click', () => {
+                            pauseForManualControl();
                             fleetSlideIndex = parseInt(btn.getAttribute('data-slide'), 10) || 0;
                             renderFleetBrandsSlideshow();
                         });
@@ -962,12 +989,14 @@
                     fleetBrandsData = FALLBACK_FLEET_BRANDS.slice();
                 }
                 renderFleetBrandsSlideshow();
+                startAutoRotate();
             }
 
             const prevBtn = document.getElementById('fleet-brands-prev');
             const nextBtn = document.getElementById('fleet-brands-next');
             if (prevBtn) {
                 prevBtn.addEventListener('click', () => {
+                    pauseForManualControl();
                     const totalSlides = Math.max(1, Math.ceil((fleetBrandsData.length || 1) / 2));
                     fleetSlideIndex = (fleetSlideIndex - 1 + totalSlides) % totalSlides;
                     renderFleetBrandsSlideshow();
@@ -975,6 +1004,7 @@
             }
             if (nextBtn) {
                 nextBtn.addEventListener('click', () => {
+                    pauseForManualControl();
                     const totalSlides = Math.max(1, Math.ceil((fleetBrandsData.length || 1) / 2));
                     fleetSlideIndex = (fleetSlideIndex + 1) % totalSlides;
                     renderFleetBrandsSlideshow();
@@ -982,6 +1012,7 @@
             }
 
             renderFleetBrandsSlideshow();
+            startAutoRotate();
             loadFleetBrandsFromCSV();
             window.addEventListener('resize', updateFleetSlideTypography);
 
