@@ -191,7 +191,7 @@
                 </div>
             </div>
 
-            <p id="pricing-source-note" class="text-xs text-brand-slate mb-6">Loading prices from pricing.csv...</p>
+            <p id="pricing-source-note" class="text-xs text-brand-slate mb-6">Loading latest AED service prices...</p>
 
             <div id="services-catalog-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
@@ -532,7 +532,7 @@
             })();
 
             const WORKSHOP_WA_NUMBER = '971558285216';
-            const PRICING_CSV_URL = 'pricing.csv';
+            const PRICING_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQjgx6C0MGeupFiJB8srZEOHjknK9Rnd3natmEfoyxA2s_0QQpAEbM_NyC91UPhRigN-YjFrHxUZGH-/pub?output=csv';
 
             const FALLBACK_SERVICES_DATA = [
                 {
@@ -764,15 +764,15 @@
                         const validIds = new Set(SERVICES_DATA.map(s => s.id));
                         selectedServiceIds = new Set(Array.from(selectedServiceIds).filter(id => validIds.has(id)));
                         if (noteEl) {
-                            noteEl.textContent = `Prices loaded live from ${PRICING_CSV_URL} (${SERVICES_DATA.length} active services).`;
+                            noteEl.textContent = `Live AED rates synced (${SERVICES_DATA.length} active services).`;
                         }
                     } else if (noteEl) {
-                        noteEl.textContent = `No active rows in ${PRICING_CSV_URL}; using default workshop prices.`;
+                        noteEl.textContent = `No active rows found in price sheet; using default workshop prices.`;
                     }
                 } catch (err) {
                     SERVICES_DATA = FALLBACK_SERVICES_DATA.slice();
                     if (noteEl) {
-                        noteEl.textContent = `Using default workshop prices (place pricing.csv next to estimate.html on a server/host to load live CSV prices).`;
+                        noteEl.textContent = `Using standard workshop prices.`;
                     }
                 }
             }
