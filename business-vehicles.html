@@ -136,7 +136,7 @@
                     <a href="index.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Home</a>
                     <a href="estimate.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Services &amp; Estimate</a>
                     <a href="business-vehicles.html" class="text-sm font-bold text-brand-red transition-colors">Business Vehicles</a>
-                    <a href="trusted-businesses.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Trusted Businesses</a>
+                    <a href="trusted-businesses.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Commercial Clients</a>
                     <a href="business-fleet.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Fleet Models</a>
                     <a href="about.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">About Us</a>
                     <a href="contact.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Contact Us</a>
@@ -164,7 +164,7 @@
             <a href="index.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Home</a>
             <a href="estimate.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Services &amp; Estimate Builder</a>
             <a href="business-vehicles.html" class="block px-3 py-2.5 rounded-lg text-sm font-bold bg-brand-surface text-brand-red">Business Vehicles</a>
-            <a href="trusted-businesses.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Trusted Businesses</a>
+            <a href="trusted-businesses.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Commercial Clients</a>
             <a href="business-fleet.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Fleet Models &amp; Estimate</a>
             <a href="about.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">About Us</a>
             <a href="contact.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Contact Us</a>
@@ -197,9 +197,9 @@
                             Fleet Models &amp; Estimate
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
-                        <a href="trusted-businesses.html" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-brand-ink hover:bg-neutral-800 text-white text-sm font-bold transition-colors shadow-sm">
+                        <a href="#commercial-brands-slideshow" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-brand-ink hover:bg-neutral-800 text-white text-sm font-bold transition-colors shadow-sm">
                             <i data-lucide="building-2" class="w-4 h-4 text-brand-red"></i>
-                            Trusted Businesses
+                            Commercial Clients
                         </a>
                         <a href="#business-inquiry" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-brand-border bg-brand-surface hover:border-brand-ink text-brand-ink text-sm font-bold transition-colors">
                             Jump to Business Form
@@ -330,6 +330,33 @@
                         <p class="text-brand-slate">Start with 1–2 vehicles to experience our turnaround, communication, and pricing before adding more.</p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4b. Commercial Brands Slideshow (2 Brands at a Time) -->
+    <section id="commercial-brands-slideshow" class="py-14 lg:py-20 bg-brand-surface border-b border-brand-border">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Commercial Clients &amp; Accounts</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-ink uppercase mt-1">Brands We Serve</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="brand-slide-prev" type="button" aria-label="Previous pair of brands" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-brand-border hover:border-brand-ink text-brand-ink transition-colors">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button id="brand-slide-next" type="button" aria-label="Next pair of brands" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-brand-border hover:border-brand-ink text-brand-ink transition-colors">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="brands-slideshow-pair" class="grid grid-cols-2 gap-4 sm:gap-6"></div>
+
+            <div class="flex items-center justify-between pt-1">
+                <div id="brand-slide-dots" class="flex items-center gap-2"></div>
+                <span id="brand-slide-counter" class="text-xs font-bold text-brand-slate"></span>
             </div>
         </div>
     </section>
@@ -475,7 +502,7 @@
                         <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
                         <li><a href="estimate.html" class="hover:text-white transition-colors">Services &amp; Estimate Calculator</a></li>
                         <li><a href="business-vehicles.html" class="hover:text-white transition-colors">Business Vehicles</a></li>
-                        <li><a href="trusted-businesses.html" class="hover:text-white transition-colors">Trusted Businesses</a></li>
+                        <li><a href="trusted-businesses.html" class="hover:text-white transition-colors">Commercial Clients</a></li>
                         <li><a href="business-fleet.html" class="hover:text-white transition-colors">Fleet Models &amp; Estimate</a></li>
                         <li><a href="about.html" class="hover:text-white transition-colors">About Stars Garage (Since 1991)</a></li>
                         <li><a href="contact.html" class="hover:text-white transition-colors">Contact &amp; Location</a></li>
@@ -791,7 +818,149 @@
                     const fb = buildScheduleAndHolidays(FALLBACK_SCHEDULE_ROWS, []);
                     activeScheduleMap = fb.schedMap;
                     activeHolidayMap = fb.holMap;
-                    renderHoursAndStatus();
+                    const COMMERCIAL_BRANDS = [
+                    {
+                                        "main": "Al Doha",
+                                        "sub": "Logistics & Transport",
+                                        "main_color": "#14171A"
+                    },
+                    {
+                                        "main": "Gulf",
+                                        "sub": "Cold Chain Trading",
+                                        "main_color": "#D11926"
+                    },
+                    {
+                                        "main": "Emirates",
+                                        "sub": "Technical Services",
+                                        "main_color": "#14171A"
+                    },
+                    {
+                                        "main": "Ajman",
+                                        "sub": "Express Courier Co.",
+                                        "main_color": "#0F4C81"
+                    },
+                    {
+                                        "main": "Al Noor",
+                                        "sub": "General Trading LLC",
+                                        "main_color": "#14171A"
+                    },
+                    {
+                                        "main": "Horizon",
+                                        "sub": "Building Materials",
+                                        "main_color": "#1E6F50"
+                    },
+                    {
+                                        "main": "Falcon",
+                                        "sub": "Freight & Cargo LLC",
+                                        "main_color": "#D11926"
+                    },
+                    {
+                                        "main": "Crescent",
+                                        "sub": "Food Supplies",
+                                        "main_color": "#14171A"
+                    },
+                    {
+                                        "main": "Pearl",
+                                        "sub": "Electro-Mechanical Co.",
+                                        "main_color": "#7C2D12"
+                    }
+];
+
+            function escapeBrandHTML(str) {
+                return String(str ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function sanitizeBrandHex(color) {
+                const trimmed = String(color ?? '').trim();
+                return /^#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$/.test(trimmed) ? trimmed : '#14171A';
+            }
+
+            function getBrandMainFontPx(mainText, cardWidthPx) {
+                const len = Math.max(1, String(mainText || '').trim().length);
+                const usableWidth = Math.max(80, (cardWidthPx || 260) - 36);
+                const factor = len <= 3 ? 0.56 : len <= 5 ? 0.44 : len <= 8 ? 0.34 : 0.25;
+                const rawPx = usableWidth / Math.max(2.4, len * factor);
+                const minPx = len <= 3 ? 24 : 16;
+                const maxPx = len <= 3 ? 44 : 30;
+                return Math.round(Math.max(minPx, Math.min(maxPx, rawPx)));
+            }
+
+            const PAIR_SIZE = 2;
+            const totalSlides = Math.max(1, Math.ceil(COMMERCIAL_BRANDS.length / PAIR_SIZE));
+            let currentSlideIndex = 0;
+
+            function renderBrandSlideshow() {
+                const pairContainer = document.getElementById('brands-slideshow-pair');
+                const dotsContainer = document.getElementById('brand-slide-dots');
+                const counterEl = document.getElementById('brand-slide-counter');
+                if (!pairContainer) return;
+
+                const start = currentSlideIndex * PAIR_SIZE;
+                const slice = COMMERCIAL_BRANDS.slice(start, start + PAIR_SIZE);
+
+                pairContainer.innerHTML = slice.map((item, i) => {
+                    const safeMain = escapeBrandHTML(item.main);
+                    const safeSub = escapeBrandHTML(item.sub);
+                    const safeColor = sanitizeBrandHex(item.main_color);
+                    return `
+                    <div data-brand-main="${safeMain}" class="brand-slide-card aspect-square bg-white border border-brand-border rounded-xl p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-1.5 shadow-sm">
+                        <span id="brand-slide-main-${i}" class="font-extrabold leading-none tracking-tight break-words" style="color: ${safeColor}; font-size: 24px;">${safeMain}</span>
+                        ${safeSub ? `<span class="text-xs sm:text-sm font-semibold text-brand-slate leading-snug">${safeSub}</span>` : ''}
+                    </div>`;
+                }).join('');
+
+                const cards = pairContainer.querySelectorAll('.brand-slide-card');
+                cards.forEach((card, i) => {
+                    const label = document.getElementById(`brand-slide-main-${i}`);
+                    if (!label) return;
+                    const textVal = card.getAttribute('data-brand-main') || '';
+                    const w = card.clientWidth || card.getBoundingClientRect().width || 240;
+                    label.style.fontSize = `${getBrandMainFontPx(textVal, w)}px`;
+                });
+
+                if (counterEl) {
+                    counterEl.textContent = `Slide ${currentSlideIndex + 1} of ${totalSlides}`;
+                }
+
+                if (dotsContainer) {
+                    dotsContainer.innerHTML = Array.from({ length: totalSlides }, (_, idx) => {
+                        const activeCls = idx === currentSlideIndex ? 'w-6 bg-brand-red' : 'w-2.5 bg-neutral-300 hover:bg-neutral-400';
+                        return `<button type="button" data-slide-idx="${idx}" aria-label="Go to slide ${idx + 1}" class="brand-dot-btn h-2.5 rounded-full transition-all ${activeCls}"></button>`;
+                    }).join('');
+
+                    dotsContainer.querySelectorAll('.brand-dot-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            currentSlideIndex = parseInt(btn.getAttribute('data-slide-idx'), 10) || 0;
+                            renderBrandSlideshow();
+                        });
+                    });
+                }
+            }
+
+            const prevBtn = document.getElementById('brand-slide-prev');
+            const nextBtn = document.getElementById('brand-slide-next');
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+                    renderBrandSlideshow();
+                });
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+                    renderBrandSlideshow();
+                });
+            }
+
+            renderBrandSlideshow();
+            window.addEventListener('resize', renderBrandSlideshow);
+
+            renderHoursAndStatus();
                     return;
                 }
                 try {
