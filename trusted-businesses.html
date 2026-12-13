@@ -298,53 +298,54 @@
                 });
             }
 
-            const TRUSTED_BUSINESSES = [
-            {
-                        "main": "Al Doha",
-                        "sub": "Logistics & Transport",
-                        "main_color": "#14171A"
-            },
-            {
-                        "main": "Gulf",
-                        "sub": "Cold Chain Trading",
-                        "main_color": "#D11926"
-            },
-            {
-                        "main": "Emirates",
-                        "sub": "Technical Services",
-                        "main_color": "#14171A"
-            },
-            {
-                        "main": "Ajman",
-                        "sub": "Express Courier Co.",
-                        "main_color": "#0F4C81"
-            },
-            {
-                        "main": "Al Noor",
-                        "sub": "General Trading LLC",
-                        "main_color": "#14171A"
-            },
-            {
-                        "main": "Horizon",
-                        "sub": "Building Materials",
-                        "main_color": "#1E6F50"
-            },
-            {
-                        "main": "Falcon",
-                        "sub": "Freight & Cargo LLC",
-                        "main_color": "#D11926"
-            },
-            {
-                        "main": "Crescent",
-                        "sub": "Food Supplies",
-                        "main_color": "#14171A"
-            },
-            {
-                        "main": "Pearl",
-                        "sub": "Electro-Mechanical Co.",
-                        "main_color": "#7C2D12"
+            const TRUSTED_CSV_CANDIDATES = [
+                'https://docs.google.com/spreadsheets/d/e/2PACX-1vTKFTd7XuFioJl6O_W6M4LNTKBf9VCVMuSOIbrck_xwDqiFGXDiT__cjr0St4FuSORWQXnqFK2cCXC_/pub?output=csv',
+                'trusted-businesses-v3.csv',
+                'trusted-businesses.csv'
+            ];
+
+            let trustedBusinessesData = [];
+
+            function parseCSV(text) {
+                const rows = [];
+                let row = [];
+                let cell = '';
+                let inQuotes = false;
+
+                for (let i = 0; i < text.length; i++) {
+                    const ch = text[i];
+                    const next = text[i + 1];
+                    if (ch === '"' && inQuotes && next === '"') {
+                        cell += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = !inQuotes;
+                    } else if (ch === ',' && !inQuotes) {
+                        row.push(cell.trim());
+                        cell = '';
+                    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+                        if (ch === '\r' && next === '\n') i++;
+                        if (cell.length || row.length) {
+                            row.push(cell.trim());
+                            rows.push(row);
+                        }
+                        row = [];
+                        cell = '';
+                    } else {
+                        cell += ch;
+                    }
+                }
+                if (cell.length || row.length) {
+                    row.push(cell.trim());
+                    rows.push(row);
+                }
+                if (!rows.length) return [];
+
+                const headers = rows.shift().map(h => h.trim().toLowerCase());
+                return rows
+                    .filter(r => r.some(v => v && v.length > 0))
+                    .map(r => Object.fromEntries(headers.map((h, idx) => [h, r[idx] ?? ''])));
             }
-];
 
             function escapeHTML(str) {
                 return String(str ?? '')
@@ -374,7 +375,13 @@
                 const grid = document.getElementById('clients-grid');
                 if (!grid) return;
 
-                grid.innerHTML = TRUSTED_BUSINESSES.map((item, idx) => {
+                const list = Array.isArray(trustedBusinessesData) ? trustedBusinessesData : [];
+                if (list.length === 0) {
+                    grid.innerHTML = '';
+                    return;
+                }
+
+                grid.innerHTML = list.map((item, idx) => {
                     const safeMain = escapeHTML(item.main);
                     const safeSub = escapeHTML(item.sub);
                     const safeColor = sanitizeHexColor(item.main_color);
@@ -400,7 +407,51 @@
                 });
             }
 
+            async function loadTrustedBusinessesFromCSV() {
+                let loadedFromCsv = false;
+                for (const url of TRUSTED_CSV_CANDIDATES) {
+                    try {
+                        const sep = url.includes('?') ? '&' : '?';
+                        const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
+                        if (!res.ok) continue;
+                        const rawCsv = await res.text();
+                        if (!rawCsv || rawCsv.trim().startsWith('<')) continue;
+                        const parsedRows = parseCSV(rawCsv);
+                        const mapped = parsedRows
+                            .filter(r => {
+                                const rawMain = String(r.main ?? r.name ?? r.brand ?? r.company ?? r.title ?? '').trim();
+                                const activeVal = String(r.active ?? r.status ?? 'yes').trim().toLowerCase();
+                                const isActive = activeVal === '' || activeVal === 'yes' || activeVal === 'true' || activeVal === '1' || activeVal === 'active';
+                                return rawMain.length > 0 && isActive;
+                            })
+                            .map(r => {
+                                const mainVal = String(r.main ?? r.name ?? r.brand ?? r.company ?? r.title ?? '').trim();
+                                const subVal = String(r.sub ?? r.subtitle ?? r.category ?? r.sector ?? r.description ?? '').trim();
+                                const colorVal = String(r.main_color ?? r.color ?? r.hex ?? '#14171A').trim();
+                                return {
+                                    main: mainVal,
+                                    sub: subVal,
+                                    main_color: sanitizeHexColor(colorVal || '#14171A')
+                                };
+                            })
+                            .filter(item => item.main.length > 0);
+                        if (mapped.length > 0) {
+                            trustedBusinessesData = mapped;
+                            loadedFromCsv = true;
+                            break;
+                        }
+                    } catch (_) {
+                        // Try next candidate
+                    }
+                }
+                if (!loadedFromCsv) {
+                    trustedBusinessesData = [];
+                }
+                renderBusinessTiles();
+            }
+
             renderBusinessTiles();
+            loadTrustedBusinessesFromCSV();
             window.addEventListener('resize', updateTileTypography);
         });
     </script>
