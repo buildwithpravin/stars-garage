@@ -188,7 +188,7 @@
     <!-- 4. Minimal Tile Grid -->
     <section class="py-14 lg:py-20 bg-white border-b border-brand-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div id="clients-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+            <div id="clients-grid" class="grid grid-cols-3 gap-2.5 sm:gap-4"></div>
 
             <div class="bg-brand-surface border border-brand-border rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="space-y-1">
@@ -322,8 +322,8 @@
             const grid = document.getElementById('clients-grid');
             if (grid) {
                 grid.innerHTML = TRUSTED_BUSINESSES.map(name => `
-                <div class="bg-brand-surface border border-brand-border border-l-4 border-l-brand-red rounded-lg px-3.5 py-3 sm:px-4 sm:py-3.5 flex items-center hover:border-brand-ink transition-colors">
-                    <span class="text-xs sm:text-sm font-bold text-brand-ink leading-snug text-left">${escapeHTML(name)}</span>
+                <div class="aspect-square bg-brand-surface border border-brand-border rounded-xl p-2.5 sm:p-4 flex items-center justify-center text-center hover:border-brand-ink transition-colors">
+                    <span class="text-[11px] sm:text-sm font-bold text-brand-ink leading-snug break-words">${escapeHTML(name)}</span>
                 </div>`).join('');
             }
         });
