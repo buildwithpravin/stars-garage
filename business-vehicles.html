@@ -95,9 +95,6 @@
                     <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-red shrink-0"></i>
                     Sat–Thu: 8 AM–1 PM &amp; 3 PM–9 PM • Fri: 8 AM–11 AM
                 </span>
-                <span class="hidden xl:inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-brand-red/20 text-red-300 border border-brand-red/40 font-semibold tracking-wide uppercase text-[10px]">
-                    Since 1991 • 35+ Years
-                </span>
             </div>
 
             <!-- Mobile: Call + WhatsApp on a single line; Desktop: right-aligned contact links -->
@@ -144,24 +141,7 @@
                     <a href="contact.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Contact Us</a>
                 </nav>
 
-                <div class="hidden md:flex items-center gap-3">
-                    <a href="business-fleet.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-brand-border bg-brand-surface hover:border-brand-ink text-brand-ink text-sm font-bold transition-colors">
-                        <i data-lucide="truck" class="w-4 h-4 text-brand-red"></i>
-                        Fleet Models
-                    </a>
-                    <a href="#business-inquiry" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-sm font-bold shadow-sm transition-colors">
-                        <i data-lucide="briefcase" class="w-4 h-4"></i>
-                        Vehicle Inquiry
-                    </a>
-                </div>
-
                 <div class="flex items-center gap-2 lg:hidden">
-                    <a href="business-fleet.html" class="md:hidden inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-brand-border bg-brand-surface text-brand-ink text-xs font-bold">
-                        Fleet
-                    </a>
-                    <a href="#business-inquiry" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-red text-white text-xs font-bold">
-                        Inquiry
-                    </a>
                     <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation" class="p-2.5 rounded-lg border border-brand-border text-brand-ink hover:bg-brand-surface">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
@@ -176,12 +156,27 @@
             <a href="business-fleet.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Fleet Models &amp; Estimate</a>
             <a href="about.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">About Us</a>
             <a href="contact.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Contact Us</a>
+            <div class="pt-3 grid grid-cols-2 gap-3 border-t border-brand-border">
+                <a href="tel:+971508945745" class="flex items-center justify-center gap-2 py-2.5 rounded-lg border border-brand-border bg-brand-surface text-brand-ink font-bold text-sm">
+                    <i data-lucide="phone" class="w-4 h-4 text-brand-red"></i> Call Now
+                </a>
+                <a href="https://wa.me/971558285216" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-brand-red text-white font-bold text-sm">
+                    WhatsApp
+                </a>
+            </div>
         </div>
     </header>
 
     <!-- 3. Business Vehicles Hero Section -->
-    <section class="py-12 lg:py-20 bg-white border-b border-brand-border">
+    <section class="pt-6 pb-12 lg:pt-8 lg:pb-20 bg-white border-b border-brand-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Single Live Status Box -->
+            <div id="live-status-box" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-surface border border-brand-border text-xs font-bold text-brand-ink mb-6">
+                <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-neutral-400 shrink-0"></span>
+                <span id="live-status-main">Checking status...</span>
+                <span id="live-next-open" class="font-semibold text-brand-slate"></span>
+            </div>
+
             <div class="grid lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-brand-surface border border-brand-border text-xs font-bold uppercase tracking-wider text-brand-ink">
@@ -197,13 +192,13 @@
                         We keep company cars, rental vehicles, and work pickups running smoothly from the New Industrial Area in Ajman. Our workshop provides mechanical and auto electrical works, diagnostics, and routine maintenance for businesses across the area.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#business-inquiry" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-sm font-bold transition-colors shadow-sm">
+                    <div class="flex flex-row flex-wrap items-center gap-3 sm:gap-4 pt-2">
+                        <a href="#business-inquiry" class="inline-flex items-center gap-2 px-5 sm:px-6 py-3.5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-sm font-bold transition-colors shadow-sm">
                             Request Business Vehicle Support
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                         </a>
                         <a href="business-fleet.html" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-brand-border bg-brand-surface hover:border-brand-ink text-brand-ink text-sm font-bold transition-colors">
-                            <i data-lucide="truck" class="w-4 h-4 text-brand-red"></i>
+                            <i data-lucide="truck" class="w-4 h-4 text-brand-red shrink-0"></i>
                             Fleet Models &amp; Estimate
                         </a>
                     </div>
@@ -517,6 +512,80 @@
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+            (function updateWorkshopStatus() {
+                const box = document.getElementById('live-status-box');
+                const dot = document.getElementById('live-status-dot');
+                const mainText = document.getElementById('live-status-main');
+                const nextOpenText = document.getElementById('live-next-open');
+                if (!box || !dot || !mainText || !nextOpenText) return;
+
+                const now = new Date();
+                const parts = new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'Asia/Dubai',
+                    weekday: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                }).formatToParts(now);
+
+                const dayOrder = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const dayNames = {
+                    Sun: 'Sunday',
+                    Mon: 'Monday',
+                    Tue: 'Tuesday',
+                    Wed: 'Wednesday',
+                    Thu: 'Thursday',
+                    Fri: 'Friday',
+                    Sat: 'Saturday'
+                };
+
+                const weekdayShort = parts.find(p => p.type === 'weekday')?.value || 'Sun';
+                const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
+                const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+                const mins = hour * 60 + minute;
+                const dayIdx = dayOrder.indexOf(weekdayShort);
+
+                function getShiftsForDayIndex(idx) {
+                    const d = dayOrder[idx];
+                    if (d === 'Fri') {
+                        return [{ start: 8 * 60, end: 11 * 60, label: '8:00 AM' }];
+                    }
+                    return [
+                        { start: 8 * 60, end: 13 * 60, label: '8:00 AM' },
+                        { start: 15 * 60, end: 21 * 60, label: '3:00 PM' }
+                    ];
+                }
+
+                const todayShifts = getShiftsForDayIndex(dayIdx);
+                const activeShift = todayShifts.find(s => mins >= s.start && mins < s.end);
+
+                if (activeShift) {
+                    box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 mb-6';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0';
+                    mainText.textContent = 'OPEN NOW';
+                    nextOpenText.className = 'font-semibold text-emerald-800';
+                    nextOpenText.textContent = '• Workshop bays active in Ajman';
+                    return;
+                }
+
+                let nextLabel = '';
+                const laterShiftToday = todayShifts.find(s => mins < s.start);
+                if (laterShiftToday) {
+                    nextLabel = `Next open: Today (${dayNames[weekdayShort]}) at ${laterShiftToday.label}.`;
+                } else {
+                    const nextIdx = (dayIdx + 1) % 7;
+                    const nextDayCode = dayOrder[nextIdx];
+                    const nextDayShifts = getShiftsForDayIndex(nextIdx);
+                    nextLabel = `Next open: ${dayNames[nextDayCode]} at ${nextDayShifts[0].label}.`;
+                }
+
+                box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red mb-6';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
+                mainText.textContent = 'CLOSED NOW';
+                nextOpenText.className = 'font-semibold text-brand-ink';
+                nextOpenText.textContent = `• ${nextLabel}`;
+            })();
 
             const mobileToggle = document.getElementById('mobile-menu-toggle');
             const mobilePanel = document.getElementById('mobile-menu-panel');
