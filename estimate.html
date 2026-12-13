@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Service Menu &amp; Estimate Builder | Stars Garage (Since 1991) — Ajman, UAE</title>
-    <meta name="description" content="Calculate AED service estimates at Stars Garage in Ajman (Since 1991) on Al Doha Street, New Industrial Area. Periodic service, GCC AC recharge, brakes, suspension, diagnostics &amp; RTA prep.">
+    <meta name="description" content="Calculate AED service estimates at Stars Garage in Ajman (Since 1991) in New Industrial Area. Periodic service, GCC AC recharge, brakes, suspension, diagnostics &amp; RTA prep.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://starsgarage.co.in/estimate.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Service Menu &amp; Estimate Builder — Stars Garage Ajman">
-    <meta property="og:description" content="Build an itemized AED parts &amp; labor estimate and book a drop-off slot on Al Doha Street, New Industrial Area, Ajman.">
+    <meta property="og:description" content="Build an itemized AED parts &amp; labor estimate and book a drop-off slot in New Industrial Area, Ajman.">
     <meta property="og:url" content="https://starsgarage.co.in/estimate.html">
 
     <script type="application/ld+json">
@@ -22,7 +22,7 @@
       "telephone": "+971508945745",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Al Doha Street, New Industrial Area",
+        "streetAddress": "New Industrial Area",
         "addressLocality": "Ajman",
         "addressCountry": "AE"
       },
@@ -89,14 +89,11 @@
             <div class="hidden md:flex items-center gap-x-6 whitespace-nowrap">
                 <a href="https://maps.app.goo.gl/QGmuv3PBgX6o1ooC8" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-red shrink-0"></i>
-                    Al Doha St, New Industrial Area, Ajman, UAE
+                    New Industrial Area, Ajman, UAE
                 </a>
                 <span class="hidden lg:flex items-center gap-1.5 text-neutral-300">
                     <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-red shrink-0"></i>
                     Sat–Thu: 8 AM–1 PM &amp; 3 PM–9 PM • Fri: 8 AM–11 AM
-                </span>
-                <span class="hidden xl:inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-brand-red/20 text-red-300 border border-brand-red/40 font-semibold tracking-wide uppercase text-[10px]">
-                    Since 1991 • 35+ Years
                 </span>
             </div>
 
@@ -143,19 +140,7 @@
                     <a href="contact.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Contact Us</a>
                 </nav>
 
-                <div class="hidden md:flex items-center gap-3">
-                    <a href="#calculator" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-brand-border bg-brand-surface hover:border-brand-ink text-brand-ink text-xs font-bold transition-colors">
-                        <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-red"></i>
-                        <span>Estimate</span>
-                        <span id="nav-estimate-count" class="px-1.5 py-0.5 rounded bg-brand-ink text-white text-[11px] font-extrabold">1</span>
-                    </a>
-                </div>
-
                 <div class="flex items-center gap-2 lg:hidden">
-                    <a href="#calculator" class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-brand-surface border border-brand-border text-brand-ink text-xs font-bold">
-                        <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-red"></i>
-                        <span id="mobile-estimate-count">1</span>
-                    </a>
                     <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation" class="p-2.5 rounded-lg border border-brand-border text-brand-ink hover:bg-brand-surface">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
@@ -173,16 +158,23 @@
                 <a href="tel:+971508945745" class="flex items-center justify-center gap-2 py-2.5 rounded-lg border border-brand-border bg-brand-surface text-brand-ink font-bold text-sm">
                     <i data-lucide="phone" class="w-4 h-4 text-brand-red"></i> Call Now
                 </a>
-                <a href="#calculator" class="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-brand-red text-white font-bold text-sm">
-                    Estimate Box
+                <a href="https://wa.me/971558285216" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-brand-red text-white font-bold text-sm">
+                    WhatsApp
                 </a>
             </div>
         </div>
     </header>
 
     <!-- 3. Filterable Services Catalog -->
-    <section id="services" class="py-12 lg:py-16 bg-white border-b border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" class="bg-white border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 lg:pt-8 lg:pb-16">
+            <!-- Single Live Status Box -->
+            <div id="live-status-box" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-surface border border-brand-border text-xs font-bold text-brand-ink mb-6">
+                <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-neutral-400 shrink-0"></span>
+                <span id="live-status-main">Checking status...</span>
+                <span id="live-next-open" class="font-semibold text-brand-slate"></span>
+            </div>
+
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Since 1991 • Mechanical &amp; Auto Electrical Works</span>
@@ -210,7 +202,7 @@
                 <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Workshop Job Card &amp; Estimate Builder</span>
                 <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-ink uppercase mt-1">Build Your Estimate &amp; Schedule Drop-Off</h2>
                 <p class="text-sm text-brand-slate mt-2">
-                    Enter your vehicle details, pick services, and generate an itemized AED estimate for our Al Doha Street workshop in Ajman.
+                    Enter your vehicle details, pick services, and generate an itemized AED estimate for our workshop in New Industrial Area, Ajman.
                 </p>
             </div>
 
@@ -372,7 +364,7 @@
                                     Send via WhatsApp (+971 55 828 5216)
                                 </button>
                                 <p class="text-[11px] text-center text-brand-slate">
-                                    No advance payment required. Final quote confirmed upon physical inspection.
+                                    Estimates may vary. No advance payment required; final quote confirmed upon physical inspection.
                                 </p>
                             </div>
                         </div>
@@ -397,13 +389,13 @@
                             <span class="font-brand text-2xl font-extrabold tracking-tight text-white leading-none uppercase">
                                 STARS <span class="text-brand-red">GARAGE</span>
                             </span>
-                            <span class="text-[10px] font-bold tracking-[0.2em] text-neutral-400 uppercase mt-1">
+                            <span class="text-[10px] font-bold tracking-[0.22em] text-neutral-400 uppercase mt-1">
                                 SINCE 1991 • AJMAN, UAE
                             </span>
                         </div>
                     </a>
                     <p class="text-sm text-neutral-400 max-w-md leading-relaxed">
-                        Operating since 1991 on Al Doha Street, New Industrial Area, Ajman. Mechanical and auto electrical works, computer diagnostics, AC service, and routine vehicle maintenance.
+                        Operating since 1991 in the New Industrial Area, Ajman. Mechanical and auto electrical works, computer diagnostics, AC service, and routine vehicle maintenance.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-1">
                         <a href="tel:+971508945745" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold transition-colors">
@@ -434,7 +426,7 @@
                         <p class="flex items-start gap-2">
                             <i data-lucide="map-pin" class="w-4 h-4 text-brand-red shrink-0 mt-1"></i>
                             <a href="https://maps.app.goo.gl/QGmuv3PBgX6o1ooC8" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
-                                Stars Garage, Al Doha Street, New Industrial Area, Ajman, UAE
+                                Stars Garage, New Industrial Area, Ajman, UAE
                             </a>
                         </p>
                         <p class="flex items-start gap-2">
@@ -462,6 +454,80 @@
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+            (function updateWorkshopStatus() {
+                const box = document.getElementById('live-status-box');
+                const dot = document.getElementById('live-status-dot');
+                const mainText = document.getElementById('live-status-main');
+                const nextOpenText = document.getElementById('live-next-open');
+                if (!box || !dot || !mainText || !nextOpenText) return;
+
+                const now = new Date();
+                const parts = new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'Asia/Dubai',
+                    weekday: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                }).formatToParts(now);
+
+                const dayOrder = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const dayNames = {
+                    Sun: 'Sunday',
+                    Mon: 'Monday',
+                    Tue: 'Tuesday',
+                    Wed: 'Wednesday',
+                    Thu: 'Thursday',
+                    Fri: 'Friday',
+                    Sat: 'Saturday'
+                };
+
+                const weekdayShort = parts.find(p => p.type === 'weekday')?.value || 'Sun';
+                const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
+                const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+                const mins = hour * 60 + minute;
+                const dayIdx = dayOrder.indexOf(weekdayShort);
+
+                function getShiftsForDayIndex(idx) {
+                    const d = dayOrder[idx];
+                    if (d === 'Fri') {
+                        return [{ start: 8 * 60, end: 11 * 60, label: '8:00 AM' }];
+                    }
+                    return [
+                        { start: 8 * 60, end: 13 * 60, label: '8:00 AM' },
+                        { start: 15 * 60, end: 21 * 60, label: '3:00 PM' }
+                    ];
+                }
+
+                const todayShifts = getShiftsForDayIndex(dayIdx);
+                const activeShift = todayShifts.find(s => mins >= s.start && mins < s.end);
+
+                if (activeShift) {
+                    box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 mb-6';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0';
+                    mainText.textContent = 'OPEN NOW';
+                    nextOpenText.className = 'font-semibold text-emerald-800';
+                    nextOpenText.textContent = '• Workshop bays active in Ajman';
+                    return;
+                }
+
+                let nextLabel = '';
+                const laterShiftToday = todayShifts.find(s => mins < s.start);
+                if (laterShiftToday) {
+                    nextLabel = `Next open: Today (${dayNames[weekdayShort]}) at ${laterShiftToday.label}.`;
+                } else {
+                    const nextIdx = (dayIdx + 1) % 7;
+                    const nextDayCode = dayOrder[nextIdx];
+                    const nextDayShifts = getShiftsForDayIndex(nextIdx);
+                    nextLabel = `Next open: ${dayNames[nextDayCode]} at ${nextDayShifts[0].label}.`;
+                }
+
+                box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red mb-6';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
+                mainText.textContent = 'CLOSED NOW';
+                nextOpenText.className = 'font-semibold text-brand-ink';
+                nextOpenText.textContent = `• ${nextLabel}`;
+            })();
 
             const WORKSHOP_WA_NUMBER = '971558285216';
 
@@ -767,9 +833,6 @@
 
             function updateEstimateSummary() {
                 const count = selectedServiceIds.size;
-                document.getElementById('nav-estimate-count').textContent = count;
-                document.getElementById('mobile-estimate-count').textContent = count;
-
                 const make = calcMake.value;
                 const model = calcModel.value.trim();
                 const year = calcYearSelect.value;
