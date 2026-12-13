@@ -122,62 +122,21 @@
                         <polygon points="50,2 61.2,35.2 95.6,35.2 67.8,55.5 78.2,88.8 50,68.2 21.8,88.8 32.2,55.5 4.4,35.2 38.8,35.2" fill="#FFFFFF"/>
                         <path d="M58.2 48.2H50.2V53.3H54.1C53.5 55.7 51.7 57.1 49.1 57.1C45.5 57.1 43.1 54.4 43.1 50.4C43.1 46.4 45.6 43.7 49.2 43.7C51.5 43.7 53.2 44.7 54.0 46.4L59.0 43.8C57.3 40.4 53.8 38.5 49.1 38.5C42.1 38.5 37.2 43.4 37.2 50.4C37.2 57.4 42.0 62.3 48.8 62.3C55.6 62.3 59.4 57.7 59.4 50.7C59.4 49.7 59.0 48.9 58.2 48.2Z" fill="#D11926"/>
                     </svg>
-                    <div class="flex flex-col">
-                        <span class="font-brand text-xl sm:text-2xl font-extrabold tracking-tight text-brand-ink leading-none uppercase">
-                            STARS <span class="text-brand-red">GARAGE</span>
-                        </span>
-                        <span class="text-[10px] font-bold tracking-[0.2em] text-brand-slate uppercase mt-1">
-                            SINCE 1991 • AJMAN, UAE
-                        </span>
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-2 w-full">
+                        <a href="business-fleet.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-sm font-bold transition-colors shadow-sm whitespace-nowrap">
+                            <i data-lucide="truck" class="w-4 h-4 shrink-0"></i>
+                            <span>Fleet Models &amp; Estimate</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
+                        </a>
+                        <a href="trusted-businesses.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-brand-ink hover:bg-neutral-800 text-white text-sm font-bold transition-colors shadow-sm whitespace-nowrap">
+                            <i data-lucide="building-2" class="w-4 h-4 text-brand-red shrink-0"></i>
+                            <span>Companies We Serve</span>
+                        </a>
+                        <a href="#business-inquiry" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg border border-brand-border bg-brand-surface hover:border-brand-ink text-brand-ink text-sm font-bold transition-colors whitespace-nowrap">
+                            <span>Jump to Business Form</span>
+                        </a>
                     </div>
-                </a>
-
-                <nav class="hidden lg:flex items-center gap-7">
-                    <a href="index.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Home</a>
-                    <a href="estimate.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Services &amp; Estimate</a>
-                    <a href="business-vehicles.html" class="text-sm font-bold text-brand-red transition-colors">Business Vehicles</a>
-                    <a href="business-fleet.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Fleet Models</a>
-                    <a href="about.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">About Us</a>
-                    <a href="contact.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Contact Us</a>
-                </nav>
-
-                <div class="hidden md:flex items-center gap-3">
-                    <a href="business-fleet.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-brand-border bg-brand-surface hover:border-brand-ink text-brand-ink text-sm font-bold transition-colors">
-                        <i data-lucide="truck" class="w-4 h-4 text-brand-red"></i>
-                        Fleet Models
-                    </a>
                 </div>
-
-                <div class="flex items-center gap-2 lg:hidden">
-                    <a href="business-fleet.html" class="md:hidden inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-brand-border bg-brand-surface text-brand-ink text-xs font-bold">
-                        Fleet
-                    </a>
-                    <button id="mobile-menu-toggle" type="button" aria-label="Open Navigation" class="p-2.5 rounded-lg border border-brand-border text-brand-ink hover:bg-brand-surface">
-                        <i data-lucide="menu" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div id="mobile-menu-panel" class="hidden lg:hidden bg-white border-b border-brand-border px-4 pt-3 pb-6 space-y-2">
-            <a href="index.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Home</a>
-            <a href="estimate.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Services &amp; Estimate Builder</a>
-            <a href="business-vehicles.html" class="block px-3 py-2.5 rounded-lg text-sm font-bold bg-brand-surface text-brand-red">Business Vehicles</a>
-            <a href="business-fleet.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Fleet Models &amp; Estimate</a>
-            <a href="about.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">About Us</a>
-            <a href="contact.html" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-brand-ink hover:bg-brand-surface hover:text-brand-red">Contact Us</a>
-        </div>
-    </header>
-
-    <!-- 3. Business Vehicles Hero Section -->
-    <section class="bg-white border-b border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 lg:pt-8 lg:pb-16">
-            <!-- Single Live Status Box -->
-            <div id="live-status-box" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-surface border border-brand-border text-xs font-bold text-brand-ink mb-6">
-                <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-neutral-400 shrink-0"></span>
-                <span id="live-status-main">Checking status...</span>
-                <span id="live-next-open" class="font-semibold text-brand-slate"></span>
-            </div>
 
             <div class="grid lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7 space-y-6">
@@ -195,16 +154,42 @@
                             <span>Fleet Models &amp; Estimate</span>
                             <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                         </a>
-                        <a href="#commercial-clients-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-brand-ink hover:bg-neutral-800 text-white text-sm font-bold transition-colors shadow-sm whitespace-nowrap">
+                        <a href="#brands-we-serve-box" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-brand-ink hover:bg-neutral-800 text-white text-sm font-bold transition-colors shadow-sm whitespace-nowrap">
                             <i data-lucide="building-2" class="w-4 h-4 text-brand-red shrink-0"></i>
-                            <span>Commercial Clients</span>
+                            <span>Brands We Serve</span>
                         </a>
                         <a href="#business-inquiry" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg border border-brand-border bg-brand-surface hover:border-brand-ink text-brand-ink text-sm font-bold transition-colors whitespace-nowrap">
                             <span>Jump to Business Form</span>
                         </a>
                     </div>                </div>
 
-                <div class="lg:col-span-5">
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Brands We Serve (2 Brands at a Time) directly above Business Workshop Support -->
+                    <div id="brands-we-serve-box" class="bg-white border-2 border-brand-border rounded-xl p-5 sm:p-6 space-y-4 shadow-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-brand-red block">Fleet Accounts</span>
+                                <h2 class="font-display text-xl sm:text-2xl font-extrabold text-brand-ink uppercase">Brands We Serve</h2>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button id="brand-pair-prev" type="button" aria-label="Previous 2 brands" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-ink text-brand-ink transition-colors">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <button id="brand-pair-next" type="button" aria-label="Next 2 brands" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-ink text-brand-ink transition-colors">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="brand-pair-grid" class="grid grid-cols-2 gap-3"></div>
+
+                        <div class="flex items-center justify-between pt-0.5">
+                            <div id="brand-pair-dots" class="flex items-center gap-1.5"></div>
+                            <span id="brand-pair-counter" class="text-[11px] font-bold text-brand-slate"></span>
+                        </div>
+                    </div>
+
+                    <!-- Business Workshop Support -->
                     <div class="bg-brand-surface border-2 border-brand-ink rounded-xl p-6 sm:p-7 space-y-4">
                         <span class="text-[11px] font-bold uppercase tracking-widest text-brand-red block">Business Workshop Support</span>
                         <h2 class="font-display text-2xl font-extrabold text-brand-ink uppercase">Why Companies &amp; Dealers Choose Us</h2>
@@ -226,35 +211,7 @@
                                 <span><strong class="text-brand-ink">Clear AED Job Cards &amp; Billing:</strong> Itemized estimates, photo updates, and consolidated billing options for repeat accounts.</span>
                             </li>
                         </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3b. Commercial Clients & Accounts / Brands We Serve (2 Brands per Slide) -->
-    <section id="commercial-clients-section" class="py-12 lg:py-16 bg-white border-b border-brand-border">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div class="space-y-1">
-                    <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Commercial Clients &amp; Accounts</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-ink uppercase leading-tight">Brands We Serve</h2>
-                </div>
-                <div class="flex items-center gap-2 self-start sm:self-auto">
-                    <button id="clients-pair-prev" type="button" aria-label="Previous 2 brands" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-ink text-brand-ink transition-colors">
-                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
-                    </button>
-                    <button id="clients-pair-next" type="button" aria-label="Next 2 brands" class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-ink text-brand-ink transition-colors">
-                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div id="clients-pair-grid" class="grid grid-cols-2 gap-4 sm:gap-6"></div>
-
-            <div class="flex items-center justify-between pt-1">
-                <div id="clients-pair-dots" class="flex items-center gap-2"></div>
-                <span id="clients-pair-counter" class="text-xs font-bold text-brand-slate"></span>
+                    </div>                </div>
             </div>
         </div>
     </section>
@@ -814,8 +771,8 @@
                     const fb = buildScheduleAndHolidays(FALLBACK_SCHEDULE_ROWS, []);
                     activeScheduleMap = fb.schedMap;
                     activeHolidayMap = fb.holMap;
-                    const COMMERCIAL_BRANDS_CSV_URL = 'trusted-businesses-v3.csv';
-            const FALLBACK_COMMERCIAL_BRANDS = [
+                    const BRANDS_CSV_PATH = 'trusted-businesses-v3.csv';
+            const FALLBACK_BRANDS = [
                     {
                                         "main": "Al Doha",
                                         "sub": "Logistics & Transport",
@@ -862,10 +819,10 @@
                                         "main_color": "#7C2D12"
                     }
 ];
-            let activeCommercialBrands = FALLBACK_COMMERCIAL_BRANDS.slice();
-            let pairSlideIdx = 0;
+            let currentBrandsList = FALLBACK_BRANDS.slice();
+            let currentPairPage = 0;
 
-            function escapeBrandText(str) {
+            function escHtml(str) {
                 return String(str ?? '')
                     .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
@@ -874,117 +831,116 @@
                     .replace(/'/g, '&#39;');
             }
 
-            function sanitizeBrandHex(color) {
-                const c = String(color ?? '').trim();
-                return /^#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$/.test(c) ? c : '#14171A';
+            function cleanHex(color) {
+                const val = String(color ?? '').trim();
+                return /^#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$/.test(val) ? val : '#14171A';
             }
 
-            function computeBrandFontPx(mainText, cardWidth) {
+            function calcMainFont(mainText, boxWidth) {
                 const len = Math.max(1, String(mainText || '').trim().length);
-                const usable = Math.max(80, (cardWidth || 260) - 36);
+                const usable = Math.max(60, (boxWidth || 160) - 24);
                 const factor = len <= 3 ? 0.56 : len <= 5 ? 0.44 : len <= 8 ? 0.34 : 0.25;
                 const raw = usable / Math.max(2.4, len * factor);
-                const minPx = len <= 3 ? 24 : 16;
-                const maxPx = len <= 3 ? 44 : 30;
+                const minPx = len <= 3 ? 20 : 14;
+                const maxPx = len <= 3 ? 34 : 24;
                 return Math.round(Math.max(minPx, Math.min(maxPx, raw)));
             }
 
-            function renderClientsPairSlideshow() {
-                const grid = document.getElementById('clients-pair-grid');
-                const dots = document.getElementById('clients-pair-dots');
-                const counter = document.getElementById('clients-pair-counter');
+            function renderTwoBrandSlideshow() {
+                const grid = document.getElementById('brand-pair-grid');
+                const dots = document.getElementById('brand-pair-dots');
+                const counter = document.getElementById('brand-pair-counter');
                 if (!grid) return;
 
-                const list = activeCommercialBrands.length ? activeCommercialBrands : FALLBACK_COMMERCIAL_BRANDS;
+                const source = currentBrandsList.length ? currentBrandsList : FALLBACK_BRANDS;
                 const pairSize = 2;
-                const totalPairs = Math.max(1, Math.ceil(list.length / pairSize));
-                if (pairSlideIdx >= totalPairs) pairSlideIdx = 0;
+                const totalPages = Math.max(1, Math.ceil(source.length / pairSize));
+                if (currentPairPage >= totalPages) currentPairPage = 0;
 
-                const start = pairSlideIdx * pairSize;
-                const pair = list.slice(start, start + pairSize);
+                const start = currentPairPage * pairSize;
+                const pairItems = source.slice(start, start + pairSize);
 
-                grid.innerHTML = pair.map((item, idx) => {
-                    const safeMain = escapeBrandText(item.main);
-                    const safeSub = escapeBrandText(item.sub);
-                    const safeColor = sanitizeBrandHex(item.main_color);
+                grid.innerHTML = pairItems.map((item, idx) => {
+                    const safeMain = escHtml(item.main);
+                    const safeSub = escHtml(item.sub);
+                    const safeColor = cleanHex(item.main_color);
                     return `
-                    <div data-brand-main="${safeMain}" class="client-pair-card aspect-square bg-brand-surface border border-brand-border rounded-xl p-4 sm:p-6 flex flex-col items-center justify-center text-center gap-1.5 shadow-sm">
-                        <span id="client-pair-main-${idx}" class="font-extrabold leading-none tracking-tight break-words" style="color: ${safeColor}; font-size: 24px;">${safeMain}</span>
-                        ${safeSub ? `<span class="text-xs sm:text-sm font-semibold text-brand-slate leading-snug">${safeSub}</span>` : ''}
+                    <div data-main="${safeMain}" class="brand-pair-tile aspect-square bg-brand-surface border border-brand-border rounded-xl p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-1">
+                        <span id="brand-pair-label-${idx}" class="font-extrabold leading-none tracking-tight break-words" style="color: ${safeColor}; font-size: 20px;">${safeMain}</span>
+                        ${safeSub ? `<span class="text-[11px] sm:text-xs font-semibold text-brand-slate leading-tight line-clamp-2">${safeSub}</span>` : ''}
                     </div>`;
                 }).join('');
 
-                const cards = grid.querySelectorAll('.client-pair-card');
-                cards.forEach((card, idx) => {
-                    const label = document.getElementById(`client-pair-main-${idx}`);
-                    if (!label) return;
-                    const textVal = card.getAttribute('data-brand-main') || '';
-                    const w = card.clientWidth || card.getBoundingClientRect().width || 240;
-                    label.style.fontSize = `${computeBrandFontPx(textVal, w)}px`;
+                grid.querySelectorAll('.brand-pair-tile').forEach((tile, idx) => {
+                    const lbl = document.getElementById(`brand-pair-label-${idx}`);
+                    if (!lbl) return;
+                    const txt = tile.getAttribute('data-main') || '';
+                    const w = tile.clientWidth || tile.getBoundingClientRect().width || 160;
+                    lbl.style.fontSize = `${calcMainFont(txt, w)}px`;
                 });
 
                 if (counter) {
-                    counter.textContent = `${pairSlideIdx + 1} / ${totalPairs}`;
+                    counter.textContent = `${currentPairPage + 1} / ${totalPages}`;
                 }
 
                 if (dots) {
-                    dots.innerHTML = Array.from({ length: totalPairs }, (_, i) => {
-                        const cls = i === pairSlideIdx ? 'w-6 bg-brand-red' : 'w-2.5 bg-neutral-300 hover:bg-neutral-400';
-                        return `<button type="button" data-pair-idx="${i}" aria-label="Show brand pair ${i + 1}" class="client-pair-dot h-2.5 rounded-full transition-all ${cls}"></button>`;
+                    dots.innerHTML = Array.from({ length: totalPages }, (_, i) => {
+                        const activeClass = i === currentPairPage ? 'w-5 bg-brand-red' : 'w-2 bg-neutral-300 hover:bg-neutral-400';
+                        return `<button type="button" data-page="${i}" aria-label="Slide ${i + 1}" class="brand-pair-dot h-2 rounded-full transition-all ${activeClass}"></button>`;
                     }).join('');
 
-                    dots.querySelectorAll('.client-pair-dot').forEach(btn => {
+                    dots.querySelectorAll('.brand-pair-dot').forEach(btn => {
                         btn.addEventListener('click', () => {
-                            pairSlideIdx = parseInt(btn.getAttribute('data-pair-idx'), 10) || 0;
-                            renderClientsPairSlideshow();
+                            currentPairPage = parseInt(btn.getAttribute('data-page'), 10) || 0;
+                            renderTwoBrandSlideshow();
                         });
                     });
                 }
             }
 
-            async function loadCommercialBrandsFromCSV() {
+            async function loadBrandsCsvData() {
                 try {
-                    const sep = COMMERCIAL_BRANDS_CSV_URL.includes('?') ? '&' : '?';
-                    const resp = await fetch(`${COMMERCIAL_BRANDS_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
-                    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-                    const csvText = await resp.text();
-                    const rows = parseCSV(csvText);
-                    const mapped = rows
+                    const sep = BRANDS_CSV_PATH.includes('?') ? '&' : '?';
+                    const res = await fetch(`${BRANDS_CSV_PATH}${sep}t=${Date.now()}`, { cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const text = await res.text();
+                    const parsed = parseCSV(text);
+                    const filtered = parsed
                         .filter(r => ((r.active || 'yes').toLowerCase()) !== 'no' && String(r.main || '').trim())
                         .map(r => ({
                             main: String(r.main || '').trim(),
                             sub: String(r.sub || '').trim(),
-                            main_color: sanitizeBrandHex(r.main_color || '#14171A')
+                            main_color: cleanHex(r.main_color || '#14171A')
                         }));
-                    if (mapped.length > 0) {
-                        activeCommercialBrands = mapped;
+                    if (filtered.length > 0) {
+                        currentBrandsList = filtered;
                     }
-                } catch (err) {
-                    activeCommercialBrands = FALLBACK_COMMERCIAL_BRANDS.slice();
+                } catch (e) {
+                    currentBrandsList = FALLBACK_BRANDS.slice();
                 }
-                renderClientsPairSlideshow();
+                renderTwoBrandSlideshow();
             }
 
-            const pairPrevBtn = document.getElementById('clients-pair-prev');
-            const pairNextBtn = document.getElementById('clients-pair-next');
-            if (pairPrevBtn) {
-                pairPrevBtn.addEventListener('click', () => {
-                    const totalPairs = Math.max(1, Math.ceil((activeCommercialBrands.length || 1) / 2));
-                    pairSlideIdx = (pairSlideIdx - 1 + totalPairs) % totalPairs;
-                    renderClientsPairSlideshow();
+            const pairPrev = document.getElementById('brand-pair-prev');
+            const pairNext = document.getElementById('brand-pair-next');
+            if (pairPrev) {
+                pairPrev.addEventListener('click', () => {
+                    const totalPages = Math.max(1, Math.ceil((currentBrandsList.length || 1) / 2));
+                    currentPairPage = (currentPairPage - 1 + totalPages) % totalPages;
+                    renderTwoBrandSlideshow();
                 });
             }
-            if (pairNextBtn) {
-                pairNextBtn.addEventListener('click', () => {
-                    const totalPairs = Math.max(1, Math.ceil((activeCommercialBrands.length || 1) / 2));
-                    pairSlideIdx = (pairSlideIdx + 1) % totalPairs;
-                    renderClientsPairSlideshow();
+            if (pairNext) {
+                pairNext.addEventListener('click', () => {
+                    const totalPages = Math.max(1, Math.ceil((currentBrandsList.length || 1) / 2));
+                    currentPairPage = (currentPairPage + 1) % totalPages;
+                    renderTwoBrandSlideshow();
                 });
             }
 
-            renderClientsPairSlideshow();
-            loadCommercialBrandsFromCSV();
-            window.addEventListener('resize', renderClientsPairSlideshow);
+            renderTwoBrandSlideshow();
+            loadBrandsCsvData();
+            window.addEventListener('resize', renderTwoBrandSlideshow);
 
             renderHoursAndStatus();
                     return;
