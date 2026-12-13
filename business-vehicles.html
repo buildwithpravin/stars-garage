@@ -809,7 +809,7 @@
                     const fb = buildScheduleAndHolidays(FALLBACK_SCHEDULE_ROWS, []);
                     activeScheduleMap = fb.schedMap;
                     activeHolidayMap = fb.holMap;
-                    const TRUSTED_CSV_URL = 'trusted-businesses-v3.csv';
+                    const TRUSTED_CSV_CANDIDATES = ['trusted-businesses-v3.csv', 'trusted-businesses.csv'];
             const FALLBACK_FLEET_BRANDS = [
                 {
                                 "main": "Al Doha",
@@ -878,10 +878,10 @@
 
             function computeTileTitlePx(mainStr, widthPx) {
                 const len = Math.max(1, String(mainStr || '').trim().length);
-                const usable = Math.max(60, (widthPx || 120) - 20);
+                const usable = Math.max(70, (widthPx || 140) - 20);
                 const factor = len <= 3 ? 0.62 : len <= 5 ? 0.50 : len <= 8 ? 0.36 : 0.27;
                 const rawPx = usable / Math.max(2.6, len * factor);
-                const minPx = len <= 3 ? 20 : 13;
+                const minPx = len <= 3 ? 20 : 14;
                 const maxPx = len <= 3 ? 34 : 24;
                 return Math.round(Math.max(minPx, Math.min(maxPx, rawPx)));
             }
@@ -892,7 +892,7 @@
                     const lbl = document.getElementById(`fleet-brand-main-${idx}`);
                     if (!lbl) return;
                     const txt = tile.getAttribute('data-main-text') || '';
-                    const w = tile.clientWidth || tile.getBoundingClientRect().width || 120;
+                    const w = tile.clientWidth || tile.getBoundingClientRect().width || 140;
                     lbl.style.fontSize = `${computeTileTitlePx(txt, w)}px`;
                 });
             }
@@ -927,7 +927,7 @@
                 const pageInfo = document.getElementById('fleet-brands-page-info');
                 if (!grid) return;
 
-                const list = fleetBrandsData.length ? fleetBrandsData : FALLBACK_FLEET_BRANDS;
+                const list = Array.isArray(fleetBrandsData) && fleetBrandsData.length ? fleetBrandsData : FALLBACK_FLEET_BRANDS;
                 const cols = 2;
                 const totalSlides = Math.max(1, Math.ceil(list.length / cols));
                 if (fleetSlideIndex >= totalSlides) fleetSlideIndex = 0;
@@ -940,9 +940,9 @@
                     const safeSub = escapeTileText(item.sub);
                     const safeColor = sanitizeTileColor(item.main_color);
                     return `
-                    <div data-main-text="${safeMain}" class="fleet-brand-tile aspect-square bg-brand-surface border border-brand-border rounded-xl p-2.5 sm:p-4 flex flex-col items-center justify-center text-center gap-1 hover:border-brand-ink transition-colors">
+                    <div data-main-text="${safeMain}" class="fleet-brand-tile aspect-square bg-brand-surface border border-brand-border rounded-xl p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-1 hover:border-brand-ink transition-colors">
                         <span id="fleet-brand-main-${idx}" class="font-extrabold leading-none tracking-tight break-words" style="color: ${safeColor}; font-size: 18px;">${safeMain}</span>
-                        ${safeSub ? `<span class="text-[10px] sm:text-xs font-semibold text-brand-slate leading-tight line-clamp-2">${safeSub}</span>` : ''}
+                        ${safeSub ? `<span class="text-[11px] sm:text-xs font-semibold text-brand-slate leading-tight line-clamp-2">${safeSub}</span>` : ''}
                     </div>`;
                 }).join('');
 
@@ -969,23 +969,37 @@
             }
 
             async function loadFleetBrandsFromCSV() {
-                try {
-                    const sep = TRUSTED_CSV_URL.includes('?') ? '&' : '?';
-                    const res = await fetch(`${TRUSTED_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const rawCsv = await res.text();
-                    const parsedRows = parseCSV(rawCsv);
-                    const mapped = parsedRows
-                        .filter(r => ((r.active || 'yes').toLowerCase()) !== 'no' && String(r.main || '').trim())
-                        .map(r => ({
-                            main: String(r.main || '').trim(),
-                            sub: String(r.sub || '').trim(),
-                            main_color: sanitizeTileColor(r.main_color || '#14171A')
-                        }));
-                    if (mapped.length > 0) {
-                        fleetBrandsData = mapped;
+                let loadedFromCsv = false;
+                for (const url of TRUSTED_CSV_CANDIDATES) {
+                    try {
+                        const sep = url.includes('?') ? '&' : '?';
+                        const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
+                        if (!res.ok) continue;
+                        const rawCsv = await res.text();
+                        if (!rawCsv || rawCsv.trim().startsWith('<')) continue;
+                        const parsedRows = parseCSV(rawCsv);
+                        const mapped = parsedRows
+                            .filter(r => {
+                                const hasMain = String(r.main || '').trim().length > 0;
+                                const activeVal = String(r.active ?? 'yes').trim().toLowerCase();
+                                const isActive = activeVal === '' || activeVal === 'yes' || activeVal === 'true' || activeVal === '1';
+                                return hasMain && isActive;
+                            })
+                            .map(r => ({
+                                main: String(r.main || '').trim(),
+                                sub: String(r.sub || '').trim(),
+                                main_color: sanitizeTileColor(r.main_color || '#14171A')
+                            }));
+                        if (mapped.length > 0) {
+                            fleetBrandsData = mapped;
+                            loadedFromCsv = true;
+                            break;
+                        }
+                    } catch (_) {
+                        // Try next candidate
                     }
-                } catch (err) {
+                }
+                if (!loadedFromCsv) {
                     fleetBrandsData = FALLBACK_FLEET_BRANDS.slice();
                 }
                 renderFleetBrandsSlideshow();
