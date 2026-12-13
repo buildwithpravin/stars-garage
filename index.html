@@ -180,16 +180,16 @@
 
     <!-- 3. Editorial Hero Section -->
     <section class="bg-white border-b border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 lg:pt-8 lg:pb-16">
+            <!-- Single Live Status Box -->
+            <div id="live-status-box" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-surface border border-brand-border text-xs font-bold text-brand-ink mb-6">
+                <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-neutral-400 shrink-0"></span>
+                <span id="live-status-main">Checking status...</span>
+                <span id="live-next-open" class="font-semibold text-brand-slate"></span>
+            </div>
+
             <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 <div class="lg:col-span-7 space-y-6">
-                    <!-- Single Live Status Box -->
-                    <div id="live-status-box" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-surface border border-brand-border text-xs font-bold text-brand-ink">
-                        <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-neutral-400 shrink-0"></span>
-                        <span id="live-status-main">Checking status...</span>
-                        <span id="live-next-open" class="font-semibold text-brand-slate"></span>
-                    </div>
-
                     <h1 class="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-brand-ink uppercase leading-[1.04] tracking-tight">
                         Mechanical &amp; <span class="text-brand-red">Auto Electrical Works</span> in Ajman.
                     </h1>
@@ -657,7 +657,7 @@
                             <span class="font-brand text-2xl font-extrabold tracking-tight text-white leading-none uppercase">
                                 STARS <span class="text-brand-red">GARAGE</span>
                             </span>
-                            <span class="text-[10px] font-bold tracking-[0.2em] text-neutral-400 uppercase mt-1">
+                            <span class="text-[10px] font-bold tracking-[0.22em] text-neutral-400 uppercase mt-1">
                                 SINCE 1991 • AJMAN, UAE
                             </span>
                         </div>
@@ -784,7 +784,7 @@
                 const activeShift = todayShifts.find(s => mins >= s.start && mins < s.end);
 
                 if (activeShift) {
-                    box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900';
+                    box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 mb-6';
                     dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0';
                     mainText.textContent = 'OPEN NOW';
                     nextOpenText.className = 'font-semibold text-emerald-800';
@@ -803,7 +803,7 @@
                     nextLabel = `Next open: ${dayNames[nextDayCode]} at ${nextDayShifts[0].label}.`;
                 }
 
-                box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red';
+                box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red mb-6';
                 dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
                 mainText.textContent = 'CLOSED NOW';
                 nextOpenText.className = 'font-semibold text-brand-ink';
