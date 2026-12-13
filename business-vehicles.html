@@ -836,139 +836,40 @@
 
             const FALLBACK_CORE_SERVICES = [
                 {
-                                "id": "major-10k",
-                                "category": "periodic",
                                 "categoryLabel": "Periodic Maintenance",
-                                "title": "10,000 KM Major Periodic Service",
-                                "parts_aed": 140.0,
-                                "labor_aed": 80.0,
-                                "duration_mins": 60,
-                                "time_label": "60 Mins",
-                                "checklist": [
-                                                "Fully synthetic 5W-30 / 5W-40 engine oil & genuine OEM oil filter",
-                                                "Engine air filter & cabin AC filter inspection, cleaning & check",
-                                                "36-point vehicle health & fluid level top-up"
-                                ]
+                                "title": "10,000 KM Major Periodic Service"
                 },
                 {
-                                "id": "ac-gcc",
-                                "category": "ac",
                                 "categoryLabel": "AC & Electrical",
-                                "title": "GCC Spec AC System & Gas Recharge",
-                                "parts_aed": 110.0,
-                                "labor_aed": 90.0,
-                                "duration_mins": 75,
-                                "time_label": "75 Mins",
-                                "checklist": [
-                                                "Refrigerant recovery, vacuum leak test & precision recharge",
-                                                "Condenser external pressure wash & cooling fan pressure check",
-                                                "Cabin vent temperature & compressor clutch verification"
-                                ]
+                                "title": "GCC Spec AC System & Gas Recharge"
                 },
                 {
-                                "id": "gearbox-flush",
-                                "category": "mechanical",
                                 "categoryLabel": "Mechanical & Engine",
-                                "title": "Automatic / CVT Gearbox Fluid Flush",
-                                "parts_aed": 190.0,
-                                "labor_aed": 110.0,
-                                "duration_mins": 90,
-                                "time_label": "90 Mins",
-                                "checklist": [
-                                                "Manufacturer-spec ATF / CVT / Dual-Clutch transmission fluid",
-                                                "Transmission pan gasket & strainer inspection",
-                                                "TCM adaptation reset & road shift-quality verification"
-                                ]
+                                "title": "Automatic / CVT Gearbox Fluid Flush"
                 },
                 {
-                                "id": "brake-overhaul",
-                                "category": "brakes",
                                 "categoryLabel": "Brakes & Suspension",
-                                "title": "Brake Pads & Disc Skimming Package",
-                                "parts_aed": 160.0,
-                                "labor_aed": 100.0,
-                                "duration_mins": 90,
-                                "time_label": "90 Mins",
-                                "checklist": [
-                                                "Front or rear OEM brake pad replacement & caliper pin lubrication",
-                                                "Precision on-car or lathe brake rotor disc resurfacing",
-                                                "Brake fluid moisture test & ABS bleed check"
-                                ]
+                                "title": "Brake Pads & Disc Skimming Package"
                 },
                 {
-                                "id": "suspension-overhaul",
-                                "category": "brakes",
                                 "categoryLabel": "Brakes & Suspension",
-                                "title": "Suspension & Steering Overhaul",
-                                "parts_aed": 220.0,
-                                "labor_aed": 150.0,
-                                "duration_mins": 150,
-                                "time_label": "2.5 Hours",
-                                "checklist": [
-                                                "Lower control arm bushings, ball joints & stabilizer link check",
-                                                "Shock absorber rebound test & steering rack boot inspection",
-                                                "Wheel alignment geometry preparation"
-                                ]
+                                "title": "Suspension & Steering Overhaul"
                 },
                 {
-                                "id": "obd-scan",
-                                "category": "diagnostics",
                                 "categoryLabel": "Diagnostics & RTA Passing",
-                                "title": "Computerized OBD-II Engine Diagnostics",
-                                "parts_aed": 0.0,
-                                "labor_aed": 100.0,
-                                "duration_mins": 45,
-                                "time_label": "45 Mins",
-                                "checklist": [
-                                                "Full ECU, TCM, ABS & SRS module fault code scan",
-                                                "Live fuel trim, O2 sensor & misfire cylinder analysis",
-                                                "Printed fault report & root-cause repair plan"
-                                ]
+                                "title": "Computerized OBD-II Engine Diagnostics"
                 },
                 {
-                                "id": "rta-prep",
-                                "category": "diagnostics",
                                 "categoryLabel": "Diagnostics & RTA Passing",
-                                "title": "Pre-Purchase & RTA Passing Inspection",
-                                "parts_aed": 0.0,
-                                "labor_aed": 150.0,
-                                "duration_mins": 60,
-                                "time_label": "60 Mins",
-                                "checklist": [
-                                                "Full 36-point mechanical, chassis & underbody hoist check",
-                                                "Engine compression & transmission road test evaluation",
-                                                "RTA renewal readiness checklist (lights, tires, leaks, brakes)"
-                                ]
+                                "title": "Pre-Purchase & RTA Passing Inspection"
                 },
                 {
-                                "id": "timing-engine",
-                                "category": "mechanical",
                                 "categoryLabel": "Mechanical & Engine",
-                                "title": "Engine Tune-Up & Timing Service",
-                                "parts_aed": 240.0,
-                                "labor_aed": 180.0,
-                                "duration_mins": 180,
-                                "time_label": "3 Hours",
-                                "checklist": [
-                                                "Iridium spark plugs, throttle body & MAF sensor cleaning",
-                                                "Serpentine drive belt & tensioner pulley inspection",
-                                                "Fuel injector spray balance & PCV valve check"
-                                ]
+                                "title": "Engine Tune-Up & Timing Service"
                 },
                 {
-                                "id": "battery-electrical",
-                                "category": "ac",
                                 "categoryLabel": "AC & Electrical",
-                                "title": "Battery, Alternator & Starter Service",
-                                "parts_aed": 210.0,
-                                "labor_aed": 50.0,
-                                "duration_mins": 35,
-                                "time_label": "35 Mins",
-                                "checklist": [
-                                                "High-heat UAE spec battery replacement with 12-month warranty",
-                                                "Alternator charging output & parasitic draw test",
-                                                "Terminal anti-corrosion treatment & ECU memory saver"
-                                ]
+                                "title": "Battery, Alternator & Starter Service"
                 }
 ];
 
@@ -1184,36 +1085,12 @@
                 const list = Array.isArray(servicesList) && servicesList.length ? servicesList : FALLBACK_CORE_SERVICES;
 
                 grid.innerHTML = list.map((svc) => {
-                    const safeTitle = escapeTileText(svc.title);
                     const safeCatLabel = escapeTileText(svc.categoryLabel || '');
-                    const safeTime = escapeTileText(svc.time_label || '');
-                    const partsVal = Number(svc.parts_aed) || 0;
-                    const laborVal = Number(svc.labor_aed) || 0;
-                    const totalAed = partsVal + laborVal;
-                    const items = Array.isArray(svc.checklist) ? svc.checklist : [];
-
-                    const checklistHtml = items.length
-                        ? `<ul class="space-y-1.5 text-brand-slate mt-2.5">${items.map(point => `
-                            <li class="flex items-start gap-1.5 leading-relaxed">
-                                <span class="text-brand-red font-bold mt-0.5">•</span>
-                                <span>${escapeTileText(point)}</span>
-                            </li>`).join('')}</ul>`
-                        : '';
-
+                    const safeTitle = escapeTileText(svc.title || '');
                     return `
-                    <div class="p-4 sm:p-5 rounded-lg bg-brand-surface border border-brand-border flex flex-col justify-between gap-3 hover:border-brand-ink transition-colors">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
-                                ${safeCatLabel ? `<span class="text-[10px] font-bold uppercase tracking-wider text-brand-red">${safeCatLabel}</span>` : '<span></span>'}
-                                ${safeTime ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-brand-border text-brand-slate shrink-0">${safeTime}</span>` : ''}
-                            </div>
-                            <p class="font-extrabold text-brand-ink uppercase text-sm leading-snug">${safeTitle}</p>
-                            ${checklistHtml}
-                        </div>
-                        <div class="pt-2.5 border-t border-brand-border flex items-center justify-between gap-2">
-                            <span class="text-[11px] font-semibold text-brand-slate">Starting Estimate</span>
-                            <span class="text-xs font-extrabold text-brand-ink">AED ${totalAed.toLocaleString('en-US')}</span>
-                        </div>
+                    <div class="p-4 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-ink transition-colors">
+                        ${safeCatLabel ? `<p class="text-[10px] font-bold uppercase tracking-wider text-brand-red mb-1">${safeCatLabel}</p>` : ''}
+                        <p class="font-extrabold text-brand-ink uppercase text-sm leading-snug">${safeTitle}</p>
                     </div>`;
                 }).join('');
             }
@@ -1235,23 +1112,11 @@
                                 const isActive = activeVal === '' || activeVal === 'yes' || activeVal === 'true' || activeVal === '1' || activeVal === 'active';
                                 return titleVal.length > 0 && isActive;
                             })
-                            .map(r => {
-                                const rawChecklist = String(r.checklist ?? r.details ?? r.description ?? '').trim();
-                                const checklistArr = rawChecklist
-                                    ? rawChecklist.split('|').map(s => s.trim()).filter(Boolean)
-                                    : [];
-                                return {
-                                    id: String(r.id ?? '').trim(),
-                                    category: String(r.category ?? '').trim(),
-                                    categoryLabel: String(r.categorylabel ?? r.category_label ?? r.category ?? '').trim(),
-                                    title: String(r.title ?? r.service ?? r.name ?? '').trim(),
-                                    parts_aed: parseFloat(r.parts_aed ?? r.parts ?? 0) || 0,
-                                    labor_aed: parseFloat(r.labor_aed ?? r.labor ?? 0) || 0,
-                                    duration_mins: parseInt(r.duration_mins ?? 0, 10) || 0,
-                                    time_label: String(r.time_label ?? r.duration ?? '').trim(),
-                                    checklist: checklistArr
-                                };
-                            });
+                            .map(r => ({
+                                categoryLabel: String(r.categorylabel ?? r.category_label ?? r.category ?? '').trim(),
+                                title: String(r.title ?? r.service ?? r.name ?? '').trim()
+                            }))
+                            .filter(item => item.title.length > 0);
 
                         if (mapped.length > 0) {
                             loadedServices = mapped;
