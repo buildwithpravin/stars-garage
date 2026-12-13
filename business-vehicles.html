@@ -202,7 +202,7 @@
                     </div>                </div>
 
                 <div class="lg:col-span-5 space-y-5">
-                    <!-- Brands We Serve (2 Brands at a Time) above Business Workshop Support -->
+                    <!-- Fleet Accounts -> Brands We Serve (2-Column Slideshow) -->
                     <div class="bg-white border-2 border-brand-border rounded-xl p-5 sm:p-6 space-y-4 shadow-sm">
                         <div class="flex items-center justify-between gap-2">
                             <div>
@@ -210,20 +210,20 @@
                                 <h2 class="font-display text-xl sm:text-2xl font-extrabold text-brand-ink uppercase">Brands We Serve</h2>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button id="brand-pair-prev" type="button" aria-label="Previous 2 brands" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-ink text-brand-ink transition-colors">
+                                <button id="fleet-brands-prev" type="button" aria-label="Previous brands" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-ink text-brand-ink transition-colors">
                                     <i data-lucide="chevron-left" class="w-4 h-4"></i>
                                 </button>
-                                <button id="brand-pair-next" type="button" aria-label="Next 2 brands" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-ink text-brand-ink transition-colors">
+                                <button id="fleet-brands-next" type="button" aria-label="Next brands" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-ink text-brand-ink transition-colors">
                                     <i data-lucide="chevron-right" class="w-4 h-4"></i>
                                 </button>
                             </div>
                         </div>
 
-                        <div id="brand-pair-grid" class="grid grid-cols-2 gap-3"></div>
+                        <div id="fleet-brands-grid" class="grid grid-cols-2 gap-3"></div>
 
                         <div class="flex items-center justify-between pt-0.5">
-                            <div id="brand-pair-dots" class="flex items-center gap-1.5"></div>
-                            <span id="brand-pair-counter" class="text-[11px] font-bold text-brand-slate"></span>
+                            <div id="fleet-brands-dots" class="flex items-center gap-1.5"></div>
+                            <span id="fleet-brands-page-info" class="text-[11px] font-bold text-brand-slate"></span>
                         </div>
                     </div>
 
@@ -809,59 +809,59 @@
                     const fb = buildScheduleAndHolidays(FALLBACK_SCHEDULE_ROWS, []);
                     activeScheduleMap = fb.schedMap;
                     activeHolidayMap = fb.holMap;
-                    const BRANDS_CSV_PATH = 'trusted-businesses-v3.csv';
-            const FALLBACK_BRANDS = [
-                    {
-                                        "main": "Al Doha",
-                                        "sub": "Logistics & Transport",
-                                        "main_color": "#14171A"
-                    },
-                    {
-                                        "main": "Gulf",
-                                        "sub": "Cold Chain Trading",
-                                        "main_color": "#D11926"
-                    },
-                    {
-                                        "main": "Emirates",
-                                        "sub": "Technical Services",
-                                        "main_color": "#14171A"
-                    },
-                    {
-                                        "main": "Ajman",
-                                        "sub": "Express Courier Co.",
-                                        "main_color": "#0F4C81"
-                    },
-                    {
-                                        "main": "Al Noor",
-                                        "sub": "General Trading LLC",
-                                        "main_color": "#14171A"
-                    },
-                    {
-                                        "main": "Horizon",
-                                        "sub": "Building Materials",
-                                        "main_color": "#1E6F50"
-                    },
-                    {
-                                        "main": "Falcon",
-                                        "sub": "Freight & Cargo LLC",
-                                        "main_color": "#D11926"
-                    },
-                    {
-                                        "main": "Crescent",
-                                        "sub": "Food Supplies",
-                                        "main_color": "#14171A"
-                    },
-                    {
-                                        "main": "Pearl",
-                                        "sub": "Electro-Mechanical Co.",
-                                        "main_color": "#7C2D12"
-                    }
+                    const TRUSTED_CSV_URL = 'trusted-businesses-v3.csv';
+            const FALLBACK_FLEET_BRANDS = [
+                {
+                                "main": "Al Doha",
+                                "sub": "Logistics & Transport",
+                                "main_color": "#14171A"
+                },
+                {
+                                "main": "Gulf",
+                                "sub": "Cold Chain Trading",
+                                "main_color": "#D11926"
+                },
+                {
+                                "main": "Emirates",
+                                "sub": "Technical Services",
+                                "main_color": "#14171A"
+                },
+                {
+                                "main": "Ajman",
+                                "sub": "Express Courier Co.",
+                                "main_color": "#0F4C81"
+                },
+                {
+                                "main": "Al Noor",
+                                "sub": "General Trading LLC",
+                                "main_color": "#14171A"
+                },
+                {
+                                "main": "Horizon",
+                                "sub": "Building Materials",
+                                "main_color": "#1E6F50"
+                },
+                {
+                                "main": "Falcon",
+                                "sub": "Freight & Cargo LLC",
+                                "main_color": "#D11926"
+                },
+                {
+                                "main": "Crescent",
+                                "sub": "Food Supplies",
+                                "main_color": "#14171A"
+                },
+                {
+                                "main": "Pearl",
+                                "sub": "Electro-Mechanical Co.",
+                                "main_color": "#7C2D12"
+                }
 ];
-            let currentBrandsList = FALLBACK_BRANDS.slice();
-            let currentPairPage = 0;
+            let fleetBrandsData = FALLBACK_FLEET_BRANDS.slice();
+            let fleetSlideIndex = 0;
 
-            function escHtml(str) {
-                return String(str ?? '')
+            function escapeTileText(val) {
+                return String(val ?? '')
                     .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
                     .replace(/>/g, '&gt;')
@@ -869,116 +869,121 @@
                     .replace(/'/g, '&#39;');
             }
 
-            function cleanHex(color) {
-                const val = String(color ?? '').trim();
-                return /^#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$/.test(val) ? val : '#14171A';
+            function sanitizeTileColor(hexVal) {
+                const clean = String(hexVal ?? '').trim();
+                return /^#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$/.test(clean) ? clean : '#14171A';
             }
 
-            function calcMainFont(mainText, boxWidth) {
-                const len = Math.max(1, String(mainText || '').trim().length);
-                const usable = Math.max(60, (boxWidth || 160) - 24);
-                const factor = len <= 3 ? 0.56 : len <= 5 ? 0.44 : len <= 8 ? 0.34 : 0.25;
-                const raw = usable / Math.max(2.4, len * factor);
-                const minPx = len <= 3 ? 20 : 14;
+            function computeTileTitlePx(mainStr, widthPx) {
+                const len = Math.max(1, String(mainStr || '').trim().length);
+                const usable = Math.max(60, (widthPx || 120) - 20);
+                const factor = len <= 3 ? 0.62 : len <= 5 ? 0.50 : len <= 8 ? 0.36 : 0.27;
+                const rawPx = usable / Math.max(2.6, len * factor);
+                const minPx = len <= 3 ? 20 : 13;
                 const maxPx = len <= 3 ? 34 : 24;
-                return Math.round(Math.max(minPx, Math.min(maxPx, raw)));
+                return Math.round(Math.max(minPx, Math.min(maxPx, rawPx)));
             }
 
-            function renderTwoBrandSlideshow() {
-                const grid = document.getElementById('brand-pair-grid');
-                const dots = document.getElementById('brand-pair-dots');
-                const counter = document.getElementById('brand-pair-counter');
+            function updateFleetSlideTypography() {
+                const tiles = document.querySelectorAll('#fleet-brands-grid .fleet-brand-tile');
+                tiles.forEach((tile, idx) => {
+                    const lbl = document.getElementById(`fleet-brand-main-${idx}`);
+                    if (!lbl) return;
+                    const txt = tile.getAttribute('data-main-text') || '';
+                    const w = tile.clientWidth || tile.getBoundingClientRect().width || 120;
+                    lbl.style.fontSize = `${computeTileTitlePx(txt, w)}px`;
+                });
+            }
+
+            function renderFleetBrandsSlideshow() {
+                const grid = document.getElementById('fleet-brands-grid');
+                const dots = document.getElementById('fleet-brands-dots');
+                const pageInfo = document.getElementById('fleet-brands-page-info');
                 if (!grid) return;
 
-                const source = currentBrandsList.length ? currentBrandsList : FALLBACK_BRANDS;
-                const pairSize = 2;
-                const totalPages = Math.max(1, Math.ceil(source.length / pairSize));
-                if (currentPairPage >= totalPages) currentPairPage = 0;
+                const list = fleetBrandsData.length ? fleetBrandsData : FALLBACK_FLEET_BRANDS;
+                const cols = 2;
+                const totalSlides = Math.max(1, Math.ceil(list.length / cols));
+                if (fleetSlideIndex >= totalSlides) fleetSlideIndex = 0;
 
-                const start = currentPairPage * pairSize;
-                const pairItems = source.slice(start, start + pairSize);
+                const start = fleetSlideIndex * cols;
+                const visibleItems = list.slice(start, start + cols);
 
-                grid.innerHTML = pairItems.map((item, idx) => {
-                    const safeMain = escHtml(item.main);
-                    const safeSub = escHtml(item.sub);
-                    const safeColor = cleanHex(item.main_color);
+                grid.innerHTML = visibleItems.map((item, idx) => {
+                    const safeMain = escapeTileText(item.main);
+                    const safeSub = escapeTileText(item.sub);
+                    const safeColor = sanitizeTileColor(item.main_color);
                     return `
-                    <div data-main="${safeMain}" class="brand-pair-tile aspect-square bg-brand-surface border border-brand-border rounded-xl p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-1">
-                        <span id="brand-pair-label-${idx}" class="font-extrabold leading-none tracking-tight break-words" style="color: ${safeColor}; font-size: 20px;">${safeMain}</span>
-                        ${safeSub ? `<span class="text-[11px] sm:text-xs font-semibold text-brand-slate leading-tight line-clamp-2">${safeSub}</span>` : ''}
+                    <div data-main-text="${safeMain}" class="fleet-brand-tile aspect-square bg-brand-surface border border-brand-border rounded-xl p-2.5 sm:p-4 flex flex-col items-center justify-center text-center gap-1 hover:border-brand-ink transition-colors">
+                        <span id="fleet-brand-main-${idx}" class="font-extrabold leading-none tracking-tight break-words" style="color: ${safeColor}; font-size: 18px;">${safeMain}</span>
+                        ${safeSub ? `<span class="text-[10px] sm:text-xs font-semibold text-brand-slate leading-tight line-clamp-2">${safeSub}</span>` : ''}
                     </div>`;
                 }).join('');
 
-                grid.querySelectorAll('.brand-pair-tile').forEach((tile, idx) => {
-                    const lbl = document.getElementById(`brand-pair-label-${idx}`);
-                    if (!lbl) return;
-                    const txt = tile.getAttribute('data-main') || '';
-                    const w = tile.clientWidth || tile.getBoundingClientRect().width || 160;
-                    lbl.style.fontSize = `${calcMainFont(txt, w)}px`;
-                });
+                updateFleetSlideTypography();
 
-                if (counter) {
-                    counter.textContent = `${currentPairPage + 1} / ${totalPages}`;
+                if (pageInfo) {
+                    pageInfo.textContent = `${fleetSlideIndex + 1} / ${totalSlides}`;
                 }
 
                 if (dots) {
-                    dots.innerHTML = Array.from({ length: totalPages }, (_, i) => {
-                        const activeClass = i === currentPairPage ? 'w-5 bg-brand-red' : 'w-2 bg-neutral-300 hover:bg-neutral-400';
-                        return `<button type="button" data-page="${i}" aria-label="Slide ${i + 1}" class="brand-pair-dot h-2 rounded-full transition-all ${activeClass}"></button>`;
+                    dots.innerHTML = Array.from({ length: totalSlides }, (_, i) => {
+                        const cls = i === fleetSlideIndex ? 'w-5 bg-brand-red' : 'w-2 bg-neutral-300 hover:bg-neutral-400';
+                        return `<button type="button" data-slide="${i}" aria-label="Show slide ${i + 1}" class="fleet-slide-dot h-2 rounded-full transition-all ${cls}"></button>`;
                     }).join('');
 
-                    dots.querySelectorAll('.brand-pair-dot').forEach(btn => {
+                    dots.querySelectorAll('.fleet-slide-dot').forEach(btn => {
                         btn.addEventListener('click', () => {
-                            currentPairPage = parseInt(btn.getAttribute('data-page'), 10) || 0;
-                            renderTwoBrandSlideshow();
+                            fleetSlideIndex = parseInt(btn.getAttribute('data-slide'), 10) || 0;
+                            renderFleetBrandsSlideshow();
                         });
                     });
                 }
             }
 
-            async function loadBrandsCsvData() {
+            async function loadFleetBrandsFromCSV() {
                 try {
-                    const sep = BRANDS_CSV_PATH.includes('?') ? '&' : '?';
-                    const res = await fetch(`${BRANDS_CSV_PATH}${sep}t=${Date.now()}`, { cache: 'no-store' });
+                    const sep = TRUSTED_CSV_URL.includes('?') ? '&' : '?';
+                    const res = await fetch(`${TRUSTED_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
                     if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const text = await res.text();
-                    const parsed = parseCSV(text);
-                    const filtered = parsed
+                    const rawCsv = await res.text();
+                    const parsedRows = parseCSV(rawCsv);
+                    const mapped = parsedRows
                         .filter(r => ((r.active || 'yes').toLowerCase()) !== 'no' && String(r.main || '').trim())
                         .map(r => ({
                             main: String(r.main || '').trim(),
                             sub: String(r.sub || '').trim(),
-                            main_color: cleanHex(r.main_color || '#14171A')
+                            main_color: sanitizeTileColor(r.main_color || '#14171A')
                         }));
-                    if (filtered.length > 0) {
-                        currentBrandsList = filtered;
+                    if (mapped.length > 0) {
+                        fleetBrandsData = mapped;
                     }
-                } catch (e) {
-                    currentBrandsList = FALLBACK_BRANDS.slice();
+                } catch (err) {
+                    fleetBrandsData = FALLBACK_FLEET_BRANDS.slice();
                 }
-                renderTwoBrandSlideshow();
+                renderFleetBrandsSlideshow();
             }
 
-            const pairPrev = document.getElementById('brand-pair-prev');
-            const pairNext = document.getElementById('brand-pair-next');
-            if (pairPrev) {
-                pairPrev.addEventListener('click', () => {
-                    const totalPages = Math.max(1, Math.ceil((currentBrandsList.length || 1) / 2));
-                    currentPairPage = (currentPairPage - 1 + totalPages) % totalPages;
-                    renderTwoBrandSlideshow();
+            const prevBtn = document.getElementById('fleet-brands-prev');
+            const nextBtn = document.getElementById('fleet-brands-next');
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    const totalSlides = Math.max(1, Math.ceil((fleetBrandsData.length || 1) / 2));
+                    fleetSlideIndex = (fleetSlideIndex - 1 + totalSlides) % totalSlides;
+                    renderFleetBrandsSlideshow();
                 });
             }
-            if (pairNext) {
-                pairNext.addEventListener('click', () => {
-                    const totalPages = Math.max(1, Math.ceil((currentBrandsList.length || 1) / 2));
-                    currentPairPage = (currentPairPage + 1) % totalPages;
-                    renderTwoBrandSlideshow();
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    const totalSlides = Math.max(1, Math.ceil((fleetBrandsData.length || 1) / 2));
+                    fleetSlideIndex = (fleetSlideIndex + 1) % totalSlides;
+                    renderFleetBrandsSlideshow();
                 });
             }
 
-            renderTwoBrandSlideshow();
-            loadBrandsCsvData();
-            window.addEventListener('resize', renderTwoBrandSlideshow);
+            renderFleetBrandsSlideshow();
+            loadFleetBrandsFromCSV();
+            window.addEventListener('resize', updateFleetSlideTypography);
 
             renderHoursAndStatus();
                     return;
