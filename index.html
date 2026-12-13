@@ -840,8 +840,21 @@
                     return;
                 }
 
-                let nextLabel = '';
                 const laterShiftToday = todayShifts.find(s => mins < s.start);
+                const isBreakNow = Boolean(
+                    laterShiftToday && todayShifts.some(s => mins >= s.end && mins < laterShiftToday.start)
+                );
+
+                if (isBreakNow) {
+                    box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 mb-6';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
+                    mainText.textContent = 'ON BREAK';
+                    nextOpenText.className = 'font-semibold text-amber-800';
+                    nextOpenText.textContent = `• Reopens today at ${laterShiftToday.label}`;
+                    return;
+                }
+
+                let nextLabel = '';
                 if (laterShiftToday) {
                     nextLabel = `Next open: Today (${dayNames[weekdayShort]}) at ${laterShiftToday.label}.`;
                 } else {
