@@ -6,12 +6,12 @@
     <title>Car Repair, Brakes &amp; AC Service in Ajman | Stars Garage (Since 1991)</title>
     <meta name="description" content="Stars Garage (Since 1991) on New Industrial Area, Ajman offers brake replacement, AC repair, periodic servicing, diagnostics &amp; Toyota/Japanese car repair.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://starsgarage.co.in/">
+    <link rel="canonical" href="https://starsgarage.co.in/index.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Stars Garage">
     <meta property="og:title" content="Car Repair, Brakes &amp; AC Service in Ajman — Stars Garage (Since 1991)">
     <meta property="og:description" content="Mechanical and auto electrical works, brake replacement, GCC AC service, and computerized diagnostics on New Industrial Area, Ajman.">
-    <meta property="og:url" content="https://starsgarage.co.in/">
+    <meta property="og:url" content="https://starsgarage.co.in/index.html">
 
     <script type="application/ld+json">
     {
@@ -804,12 +804,8 @@
                     } else if (ch === ',' && !inQuotes) {
                         row.push(cell.trim());
                         cell = '';
-                    } else if ((ch === '
-' || ch === '
-') && !inQuotes) {
-                        if (ch === '
-' && next === '
-') i++;
+                    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+                        if (ch === '\r' && next === '\n') i++;
                         if (cell.length || row.length) {
                             row.push(cell.trim());
                             rows.push(row);
@@ -826,7 +822,7 @@
                 }
                 if (!rows.length) return [];
 
-                const headers = rows.shift().map(h => h.trim().toLowerCase().replace(/^﻿/, ''));
+                const headers = rows.shift().map(h => h.trim().toLowerCase().replace(/^\ufeff/, ''));
                 return rows
                     .filter(r => r.some(v => v && v.length > 0))
                     .map(r => Object.fromEntries(headers.map((h, idx) => [h, r[idx] ?? ''])));
