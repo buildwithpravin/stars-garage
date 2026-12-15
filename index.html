@@ -704,7 +704,7 @@
                         </p>
                         <p class="flex items-start gap-2">
                             <i data-lucide="clock" class="w-4 h-4 text-brand-red shrink-0 mt-1"></i>
-                            <span id="footer-hours-text">Sat–Thu: 8:00 AM–1:00 PM &amp; 3:00 PM–9:00 PM<br><span class="text-neutral-400">Friday: 8:00 AM–11:00 AM</span></span>
+                            <span>Sat–Thu: 8:00 AM–1:00 PM &amp; 3:00 PM–9:00 PM<br><span class="text-neutral-400">Friday: 8:00 AM–11:00 AM</span></span>
                         </p>
                     </div>
                 </div>
@@ -804,8 +804,12 @@
                     } else if (ch === ',' && !inQuotes) {
                         row.push(cell.trim());
                         cell = '';
-                    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
-                        if (ch === '\r' && next === '\n') i++;
+                    } else if ((ch === '
+' || ch === '
+') && !inQuotes) {
+                        if (ch === '
+' && next === '
+') i++;
                         if (cell.length || row.length) {
                             row.push(cell.trim());
                             rows.push(row);
@@ -822,7 +826,7 @@
                 }
                 if (!rows.length) return [];
 
-                const headers = rows.shift().map(h => h.trim().toLowerCase().replace(/^\ufeff/, ''));
+                const headers = rows.shift().map(h => h.trim().toLowerCase().replace(/^﻿/, ''));
                 return rows
                     .filter(r => r.some(v => v && v.length > 0))
                     .map(r => Object.fromEntries(headers.map((h, idx) => [h, r[idx] ?? ''])));
@@ -965,25 +969,7 @@
                     ];
                 }
 
-                const ymdParts = new Intl.DateTimeFormat('en-US', {
-                    timeZone: 'Asia/Dubai',
-                    year: 'numeric',
-                    month: '2-digit',
-                    day: '2-digit'
-                }).formatToParts(now);
-                const yVal = ymdParts.find(p => p.type === 'year')?.value || '2026';
-                const mVal = ymdParts.find(p => p.type === 'month')?.value || '01';
-                const dVal = ymdParts.find(p => p.type === 'day')?.value || '01';
-                const todayKey = `${yVal}-${mVal}-${dVal}`;
-                if (holMap[todayKey]) {
-                    box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red mb-6';
-                    dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
-                    mainText.textContent = `CLOSED NOW — ${holMap[todayKey]}`;
-                    nextOpenText.className = 'font-semibold text-brand-ink';
-                    nextOpenText.textContent = '• Check workshop schedule for next opening';
-                    return;
-                }
-                const todayShifts = (schedMap[dayOrder[dayIdx]] || []).length ? schedMap[dayOrder[dayIdx]] : getShiftsForDayIndex(dayIdx);
+                const todayShifts = getShiftsForDayIndex(dayIdx);
                 const activeShift = todayShifts.find(s => mins >= s.start && mins < s.end);
 
                 if (activeShift) {
@@ -1024,46 +1010,7 @@
                 mainText.textContent = 'CLOSED NOW';
                 nextOpenText.className = 'font-semibold text-brand-ink';
                 nextOpenText.textContent = `• ${nextLabel}`;
-            }
-
-            async function loadHoursAndHolidaysFromCSV() {
-                if (!HOURS_HOLIDAYS_CSV_URL || typeof parseReviewsCSV !== 'function') {
-                    const fb = buildScheduleAndHolidays(FALLBACK_SCHEDULE_ROWS, []);
-                    activeScheduleMap = fb.schedMap;
-                    activeHolidayMap = fb.holMap;
-                    updateWorkshopStatus();
-                    return;
-                }
-                try {
-                    const sep = HOURS_HOLIDAYS_CSV_URL.includes('?') ? '&' : '?';
-                    const res = await fetch(`${HOURS_HOLIDAYS_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const csvText = await res.text();
-                    const parsed = parseReviewsCSV(csvText);
-                    const schedRows = parsed.filter(r => {
-                        const rt = (r.record_type || r.type || '').toLowerCase();
-                        return rt === 'schedule' || (!rt && (r.day || r.shift_1 || r.shift1));
-                    });
-                    const holRows = parsed.filter(r => {
-                        const rt = (r.record_type || r.type || '').toLowerCase();
-                        return rt === 'holiday' || (!rt && (r.holiday_date || r.date));
-                    });
-                    const built = buildScheduleAndHolidays(
-                        schedRows.length > 0 ? schedRows : FALLBACK_SCHEDULE_ROWS,
-                        holRows
-                    );
-                    activeScheduleMap = built.schedMap;
-                    activeHolidayMap = built.holMap;
-                } catch (err) {
-                    const fb = buildScheduleAndHolidays(FALLBACK_SCHEDULE_ROWS, []);
-                    activeScheduleMap = fb.schedMap;
-                    activeHolidayMap = fb.holMap;
-                }
-                updateWorkshopStatus();
-            }
-
-            updateWorkshopStatus();
-            loadHoursAndHolidaysFromCSV();
+            })();
         });
     </script>
 </body>
