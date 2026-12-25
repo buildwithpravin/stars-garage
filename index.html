@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Car Repair, Brakes &amp; AC Service in Ajman | Stars Garage (Since 1991)</title>
-    <meta name="description" content="Stars Garage (Since 1991) on New Industrial Area, Ajman offers gearbox &amp; transmission service, ECU diagnostics, brake replacement, AC repair, oil changes &amp; Japanese/Korean car repair.">
+    <meta name="description" content="Stars Garage (Since 1991) in New Industrial Area, Ajman offers gearbox &amp; transmission service, ECU diagnostics, brake replacement, AC repair, oil changes &amp; Japanese/Korean car repair.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://starsgarage.co.in/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Stars Garage">
     <meta property="og:title" content="Car Repair, Brakes &amp; AC Service in Ajman — Stars Garage (Since 1991)">
-    <meta property="og:description" content="Mechanical and auto electrical works, brake replacement, GCC AC service, and computerized diagnostics on New Industrial Area, Ajman.">
+    <meta property="og:description" content="Mechanical and auto electrical works, brake replacement, GCC AC service, and computerized diagnostics in New Industrial Area, Ajman.">
     <meta property="og:url" content="https://starsgarage.co.in/">
 
     <script type="application/ld+json">
@@ -141,6 +141,8 @@
                     <a href="index.html" class="text-sm font-bold text-brand-red transition-colors">Home</a>
                     <a href="estimate.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Services &amp; Estimate</a>
                     <a href="business-vehicles.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Business Vehicles</a>
+                    <a href="business-fleet.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Fleet Estimate</a>
+                    <a href="trusted-businesses.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Trusted Clients</a>
                     <a href="about.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">About Us</a>
                     <a href="contact.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Contact Us</a>
                 </nav>
@@ -1007,53 +1009,245 @@
             loadReviewsFromCSV();
 
             // Live Asia/Dubai Open/Closed Status + Next Open Day & Time in a Single Box
-            (function updateWorkshopStatus() {
+            
+            const HOURS_HOLIDAYS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTlBENRCk8IicNie7MDvgIBsY_zBYPPNixQE2qCcZcXF8M19pseu0-ZJl-xJQSXY1zVL7VR28yWRdep/pub?output=csv';
+            const FALLBACK_SCHEDULE_ROWS = [
+                { day: 'Sat', shift_1: '08:00-13:00', shift_2: '15:00-21:00', active: 'yes' },
+                { day: 'Sun', shift_1: '08:00-13:00', shift_2: '15:00-21:00', active: 'yes' },
+                { day: 'Mon', shift_1: '08:00-13:00', shift_2: '15:00-21:00', active: 'yes' },
+                { day: 'Tue', shift_1: '08:00-13:00', shift_2: '15:00-21:00', active: 'yes' },
+                { day: 'Wed', shift_1: '08:00-13:00', shift_2: '15:00-21:00', active: 'yes' },
+                { day: 'Thu', shift_1: '08:00-13:00', shift_2: '15:00-21:00', active: 'yes' },
+                { day: 'Fri', shift_1: '08:00-11:00', shift_2: '', active: 'yes' }
+            ];
+            let activeScheduleMap = null;
+            let activeHolidayMap = null;
+
+            function parseCSV(text) {
+                const rows = [];
+                let row = [];
+                let cell = '';
+                let inQuotes = false;
+
+                for (let i = 0; i < text.length; i++) {
+                    const ch = text[i];
+                    const next = text[i + 1];
+                    if (ch === '"' && inQuotes && next === '"') {
+                        cell += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = !inQuotes;
+                    } else if (ch === ',' && !inQuotes) {
+                        row.push(cell.trim());
+                        cell = '';
+                    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+                        if (ch === '\r' && next === '\n') i++;
+                        if (cell.length || row.length) {
+                            row.push(cell.trim());
+                            rows.push(row);
+                        }
+                        row = [];
+                        cell = '';
+                    } else {
+                        cell += ch;
+                    }
+                }
+                if (cell.length || row.length) {
+                    row.push(cell.trim());
+                    rows.push(row);
+                }
+                if (!rows.length) return [];
+
+                const headers = rows.shift().map(h => h.trim().toLowerCase());
+                return rows
+                    .filter(r => r.some(v => v && v.length > 0))
+                    .map(r => Object.fromEntries(headers.map((h, idx) => [h, r[idx] ?? ''])));
+            }
+
+            function parseHHMMToMinutes(timeStr) {
+                if (!timeStr) return null;
+                const clean = String(timeStr).trim();
+                const m24 = clean.match(/^(\d{1,2}):(\d{2})$/);
+                if (m24) {
+                    const h = parseInt(m24[1], 10);
+                    const min = parseInt(m24[2], 10);
+                    if (h >= 0 && h <= 23 && min >= 0 && min <= 59) return h * 60 + min;
+                }
+                const m12 = clean.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+                if (m12) {
+                    let h = parseInt(m12[1], 10);
+                    const min = parseInt(m12[2], 10);
+                    const mer = m12[3].toUpperCase();
+                    if (mer === 'PM' && h < 12) h += 12;
+                    if (mer === 'AM' && h === 12) h = 0;
+                    if (h >= 0 && h <= 23 && min >= 0 && min <= 59) return h * 60 + min;
+                }
+                return null;
+            }
+
+            function formatMinutes12h(totalMins) {
+                const h24 = Math.floor(totalMins / 60) % 24;
+                const min = totalMins % 60;
+                const period = h24 >= 12 ? 'PM' : 'AM';
+                const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+                return `${h12}:${String(min).padStart(2, '0')} ${period}`;
+            }
+
+            function formatCompactHour12h(totalMins) {
+                const h24 = Math.floor(totalMins / 60) % 24;
+                const min = totalMins % 60;
+                const period = h24 >= 12 ? 'PM' : 'AM';
+                const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+                return min === 0 ? `${h12} ${period}` : `${h12}:${String(min).padStart(2, '0')} ${period}`;
+            }
+
+            function parseShiftWindow(windowStr) {
+                if (!windowStr || !String(windowStr).trim()) return null;
+                const parts = String(windowStr).trim().split(/[-–—to]+/i).map(s => s.trim()).filter(Boolean);
+                if (parts.length < 2) return null;
+                const start = parseHHMMToMinutes(parts[0]);
+                const end = parseHHMMToMinutes(parts[1]);
+                if (start === null || end === null || end <= start) return null;
+                return {
+                    start,
+                    end,
+                    label: formatMinutes12h(start),
+                    range12: `${formatMinutes12h(start)}–${formatMinutes12h(end)}`,
+                    compactRange: `${formatCompactHour12h(start)}–${formatCompactHour12h(end)}`
+                };
+            }
+
+            function normalizeDayKey(rawDay) {
+                const k = String(rawDay || '').trim().toLowerCase();
+                const map = {
+                    sun: 'Sun', sunday: 'Sun', mon: 'Mon', monday: 'Mon',
+                    tue: 'Tue', tues: 'Tue', tuesday: 'Tue', wed: 'Wed', wednesday: 'Wed',
+                    thu: 'Thu', thur: 'Thu', thurs: 'Thu', thursday: 'Thu',
+                    fri: 'Fri', friday: 'Fri', sat: 'Sat', saturday: 'Sat'
+                };
+                return map[k] || null;
+            }
+
+            function buildScheduleAndHolidays(scheduleRows, holidayRows) {
+                const dayOrder = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+                const schedMap = {};
+                dayOrder.forEach(d => { schedMap[d] = []; });
+                (scheduleRows || []).forEach(r => {
+                    if (((r.active || 'yes').toLowerCase()) !== 'yes') return;
+                    const dayKey = normalizeDayKey(r.day);
+                    if (!dayKey) return;
+                    const shifts = [];
+                    const s1 = parseShiftWindow(r.shift_1 || r.shift1);
+                    const s2 = parseShiftWindow(r.shift_2 || r.shift2);
+                    if (s1) shifts.push(s1);
+                    if (s2) shifts.push(s2);
+                    schedMap[dayKey] = shifts;
+                });
+                const holMap = {};
+                (holidayRows || []).forEach(r => {
+                    if (((r.active || 'yes').toLowerCase()) !== 'yes') return;
+                    const dateKey = String(r.holiday_date || r.date || '').trim();
+                    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return;
+                    holMap[dateKey] = String(r.holiday_name || r.name || 'Holiday Closure').trim();
+                });
+                return { schedMap, holMap };
+            }
+
+            function renderHoursAndStatus() {
                 const box = document.getElementById('live-status-box');
                 const dot = document.getElementById('live-status-dot');
                 const mainText = document.getElementById('live-status-main');
                 const nextOpenText = document.getElementById('live-next-open');
                 if (!box || !dot || !mainText || !nextOpenText) return;
 
+                const { schedMap, holMap } = {
+                    schedMap: activeScheduleMap || buildScheduleAndHolidays(FALLBACK_SCHEDULE_ROWS, []).schedMap,
+                    holMap: activeHolidayMap || {}
+                };
+
+                const satThu = schedMap['Sat'] || [];
+                const fri = schedMap['Fri'] || [];
+                const satThuText = satThu.length ? satThu.map(s => s.range12).join(' & ') : 'Closed';
+                const friText = fri.length ? fri.map(s => s.range12).join(' & ') : 'Closed';
+                const compactSatThu = satThu.length ? satThu.map(s => s.compactRange).join(' & ') : 'Closed';
+                const compactFri = fri.length ? fri.map(s => s.compactRange).join(' & ') : 'Closed';
+
+                const footerHoursEl = document.getElementById('footer-hours-text');
+                if (footerHoursEl) {
+                    footerHoursEl.innerHTML = `Sat–Thu: ${satThuText}<br><span class="text-neutral-400">Friday: ${friText}</span>`;
+                }
+                const topbarHoursEl = document.getElementById('topbar-hours-text');
+                if (topbarHoursEl) {
+                    topbarHoursEl.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-brand-red shrink-0"></i>Sat–Thu: ${compactSatThu} • Fri: ${compactFri}`;
+                    lucide.createIcons();
+                }
+
                 const now = new Date();
                 const parts = new Intl.DateTimeFormat('en-US', {
                     timeZone: 'Asia/Dubai',
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
                     weekday: 'short',
                     hour: '2-digit',
                     minute: '2-digit',
                     hour12: false
                 }).formatToParts(now);
 
+                const yearStr = parts.find(p => p.type === 'year')?.value || '2026';
+                const monthStr = parts.find(p => p.type === 'month')?.value || '01';
+                const dayNumStr = parts.find(p => p.type === 'day')?.value || '01';
+                const todayDateKey = `${yearStr}-${monthStr}-${dayNumStr}`;
+
                 const dayOrder = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
                 const dayNames = {
-                    Sun: 'Sunday',
-                    Mon: 'Monday',
-                    Tue: 'Tuesday',
-                    Wed: 'Wednesday',
-                    Thu: 'Thursday',
-                    Fri: 'Friday',
-                    Sat: 'Saturday'
+                    Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday',
+                    Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday'
                 };
 
                 const weekdayShort = parts.find(p => p.type === 'weekday')?.value || 'Sun';
                 const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
                 const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
                 const mins = hour * 60 + minute;
-                const dayIdx = dayOrder.indexOf(weekdayShort);
+                const dayIdx = Math.max(0, dayOrder.indexOf(weekdayShort));
+                const baseUtcMs = Date.UTC(parseInt(yearStr, 10), parseInt(monthStr, 10) - 1, parseInt(dayNumStr, 10));
 
-                function getShiftsForDayIndex(idx) {
-                    const d = dayOrder[idx];
-                    if (d === 'Fri') {
-                        return [{ start: 8 * 60, end: 11 * 60, label: '8:00 AM' }];
+                function findNextOpenLabel(startOffsetDays, checkTodayAfterMins) {
+                    if (checkTodayAfterMins !== null && checkTodayAfterMins !== undefined && !holMap[todayDateKey]) {
+                        const todayShifts = schedMap[dayOrder[dayIdx]] || [];
+                        const laterToday = todayShifts.find(s => checkTodayAfterMins < s.start);
+                        if (laterToday) {
+                            return `Next open: Today (${dayNames[weekdayShort]}) at ${laterToday.label}.`;
+                        }
                     }
-                    return [
-                        { start: 8 * 60, end: 13 * 60, label: '8:00 AM' },
-                        { start: 15 * 60, end: 21 * 60, label: '3:00 PM' }
-                    ];
+                    for (let offset = startOffsetDays; offset <= 14; offset++) {
+                        const candidateMs = baseUtcMs + offset * 86400000;
+                        const cDate = new Date(candidateMs);
+                        const cKey = `${cDate.getUTCFullYear()}-${String(cDate.getUTCMonth() + 1).padStart(2, '0')}-${String(cDate.getUTCDate()).padStart(2, '0')}`;
+                        if (holMap[cKey]) continue;
+                        const cIdx = (dayIdx + offset) % 7;
+                        const cDayCode = dayOrder[cIdx];
+                        const cShifts = schedMap[cDayCode] || [];
+                        if (cShifts.length > 0) {
+                            return `Next open: ${dayNames[cDayCode]} at ${cShifts[0].label}.`;
+                        }
+                    }
+                    return 'Next open: Please contact workshop for schedule.';
                 }
 
-                const todayShifts = getShiftsForDayIndex(dayIdx);
-                const activeShift = todayShifts.find(s => mins >= s.start && mins < s.end);
+                if (holMap[todayDateKey]) {
+                    const holidayTitle = holMap[todayDateKey];
+                    const nextLabel = findNextOpenLabel(1, null);
+                    box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red mb-6';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
+                    mainText.textContent = `CLOSED NOW — ${holidayTitle}`;
+                    nextOpenText.className = 'font-semibold text-brand-ink';
+                    nextOpenText.textContent = `• ${nextLabel}`;
+                    return;
+                }
 
+                const todayShifts = schedMap[dayOrder[dayIdx]] || [];
+                const activeShift = todayShifts.find(s => mins >= s.start && mins < s.end);
                 if (activeShift) {
                     box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 mb-6';
                     dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0';
@@ -1063,37 +1257,63 @@
                     return;
                 }
 
-                const laterShiftToday = todayShifts.find(s => mins < s.start);
-                const isBreakNow = Boolean(
-                    laterShiftToday && todayShifts.some(s => mins >= s.end && mins < laterShiftToday.start)
-                );
-
+                const nextShiftToday = todayShifts.find(s => mins < s.start);
+                const isBreakNow = Boolean(nextShiftToday && todayShifts.some(s => mins >= s.end && mins < nextShiftToday.start));
+                const nextLabel = findNextOpenLabel(1, mins);
                 if (isBreakNow) {
                     box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 mb-6';
                     dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0';
                     mainText.textContent = 'ON BREAK';
                     nextOpenText.className = 'font-semibold text-amber-800';
-                    nextOpenText.textContent = `• Reopens today at ${laterShiftToday.label}`;
+                    nextOpenText.textContent = `• Reopens today at ${nextShiftToday.label}`;
+                } else {
+                    box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red mb-6';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
+                    mainText.textContent = 'CLOSED NOW';
+                    nextOpenText.className = 'font-semibold text-brand-ink';
+                    nextOpenText.textContent = `• ${nextLabel}`;
+                }
+            }
+
+            async function loadHoursAndHolidaysFromCSV() {
+                if (!HOURS_HOLIDAYS_CSV_URL) {
+                    const fb = buildScheduleAndHolidays(FALLBACK_SCHEDULE_ROWS, []);
+                    activeScheduleMap = fb.schedMap;
+                    activeHolidayMap = fb.holMap;
+                    renderHoursAndStatus();
                     return;
                 }
-
-                let nextLabel = '';
-                if (laterShiftToday) {
-                    nextLabel = `Next open: Today (${dayNames[weekdayShort]}) at ${laterShiftToday.label}.`;
-                } else {
-                    const nextIdx = (dayIdx + 1) % 7;
-                    const nextDayCode = dayOrder[nextIdx];
-                    const nextDayShifts = getShiftsForDayIndex(nextIdx);
-                    nextLabel = `Next open: ${dayNames[nextDayCode]} at ${nextDayShifts[0].label}.`;
+                try {
+                    const sep = HOURS_HOLIDAYS_CSV_URL.includes('?') ? '&' : '?';
+                    const res = await fetch(`${HOURS_HOLIDAYS_CSV_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const csvText = await res.text();
+                    const parsed = parseCSV(csvText);
+                    const schedRows = parsed.filter(r => {
+                        const rt = (r.record_type || r.type || '').toLowerCase();
+                        return rt === 'schedule' || (!rt && (r.day || r.shift_1 || r.shift1));
+                    });
+                    const holRows = parsed.filter(r => {
+                        const rt = (r.record_type || r.type || '').toLowerCase();
+                        return rt === 'holiday' || (!rt && (r.holiday_date || r.date));
+                    });
+                    const built = buildScheduleAndHolidays(
+                        schedRows.length > 0 ? schedRows : FALLBACK_SCHEDULE_ROWS,
+                        holRows
+                    );
+                    activeScheduleMap = built.schedMap;
+                    activeHolidayMap = built.holMap;
+                } catch (err) {
+                    const fb = buildScheduleAndHolidays(FALLBACK_SCHEDULE_ROWS, []);
+                    activeScheduleMap = fb.schedMap;
+                    activeHolidayMap = fb.holMap;
                 }
+                renderHoursAndStatus();
+            }
 
-                box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red mb-6';
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
-                mainText.textContent = 'CLOSED NOW';
-                nextOpenText.className = 'font-semibold text-brand-ink';
-                nextOpenText.textContent = `• ${nextLabel}`;
-            })();
+            renderHoursAndStatus();
+            loadHoursAndHolidaysFromCSV();
         });
-    </script>
+        </script>
 </body>
 </html>
