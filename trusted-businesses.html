@@ -18,14 +18,35 @@
       "@type": "AutoRepair",
       "name": "Stars Garage",
       "foundingDate": "1991",
-      "url": "https://starsgarage.co.in/",
+      "url": "https://starsgarage.co.in/trusted-businesses.html",
       "telephone": "+971508945745",
+      "areaServed": ["Ajman", "New Industrial Area", "Al Nuaimiya", "Al Rashidiya", "Al Rawda", "Al Jurf", "Al Hamidiyah", "Mowaihat", "Sharjah", "Umm Al Quwain", "Dubai", "Ras Al Khaimah"],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Al Doha Street, New Industrial Area",
+        "streetAddress": "New Industrial Area",
         "addressLocality": "Ajman",
         "addressCountry": "AE"
       },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+          "opens": "08:00",
+          "closes": "13:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+          "opens": "15:00",
+          "closes": "21:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Friday"],
+          "opens": "08:00",
+          "closes": "11:00"
+        }
+      ],
       "hasMap": "https://maps.app.goo.gl/QGmuv3PBgX6o1ooC8"
     }
     </script>
@@ -68,7 +89,7 @@
             <div class="hidden md:flex items-center gap-x-6 whitespace-nowrap">
                 <a href="https://maps.app.goo.gl/QGmuv3PBgX6o1ooC8" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-red shrink-0"></i>
-                    Al Doha St, New Industrial Area, Ajman, UAE
+                    New Industrial Area, Ajman, UAE
                 </a>
                 <span class="hidden lg:flex items-center gap-1.5 text-neutral-300">
                     <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-red shrink-0"></i>
@@ -116,6 +137,7 @@
                     <a href="index.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Home</a>
                     <a href="estimate.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Services &amp; Estimate</a>
                     <a href="business-vehicles.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Business Vehicles</a>
+                    <a href="business-fleet.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Fleet Estimate</a>
                     <a href="trusted-businesses.html" class="text-sm font-bold text-brand-red transition-colors">Trusted Businesses</a>
                     <a href="about.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">About Us</a>
                     <a href="contact.html" class="text-sm font-semibold text-brand-ink hover:text-brand-red transition-colors">Contact Us</a>
@@ -160,6 +182,11 @@
     <!-- 3. Page Header -->
     <section class="bg-brand-surface border-b border-brand-border py-12 lg:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="live-status-box" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-surface border border-brand-border text-xs font-bold text-brand-ink mb-6">
+                <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-neutral-400 shrink-0"></span>
+                <span id="live-status-main">Checking status...</span>
+                <span id="live-next-open" class="font-semibold text-brand-slate"></span>
+            </div>
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div class="max-w-3xl space-y-3">
                     <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Commercial &amp; Brand Accounts</span>
@@ -211,7 +238,7 @@
     </section>
 
     <!-- 5. Footer -->
-    <footer class="bg-brand-ink text-white pt-16 pb-10">
+    <footer class="bg-brand-ink text-white pt-16 pb-20 sm:pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutral-800">
                 <div class="lg:col-span-5 space-y-4">
@@ -231,14 +258,14 @@
                         </div>
                     </a>
                     <p class="text-sm text-neutral-400 max-w-md leading-relaxed">
-                        Operating since 1991 on Al Doha Street, New Industrial Area, Ajman. Mechanical and auto electrical works, computer diagnostics, AC service, and routine vehicle maintenance.
+                        Operating since 1991 in the New Industrial Area, Ajman. Mechanical and auto electrical works, computer diagnostics, AC service, and routine vehicle maintenance.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <a href="tel:+971508945745" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold transition-colors">
+                        <a href="tel:+971508945745" class="inline-flex items-center min-h-[44px] gap-2 px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-bold transition-colors">
                             <i data-lucide="phone" class="w-3.5 h-3.5 text-brand-red"></i>
                             +971 50 894 5745
                         </a>
-                        <a href="https://wa.me/971558285216" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-xs font-bold transition-colors">
+                        <a href="https://wa.me/971558285216" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] gap-2 px-4 py-2 rounded-lg bg-brand-red hover:bg-brand-darkRed text-white text-xs font-bold transition-colors">
                             <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                             WhatsApp: +971 55 828 5216
                         </a>
@@ -263,7 +290,7 @@
                         <p class="flex items-start gap-2">
                             <i data-lucide="map-pin" class="w-4 h-4 text-brand-red shrink-0 mt-1"></i>
                             <a href="https://maps.app.goo.gl/QGmuv3PBgX6o1ooC8" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
-                                Stars Garage, Al Doha Street, New Industrial Area, Ajman, UAE
+                                Stars Garage, New Industrial Area, Ajman, UAE
                             </a>
                         </p>
                         <p class="flex items-start gap-2">
@@ -454,6 +481,122 @@
             loadTrustedBusinessesFromCSV();
             window.addEventListener('resize', updateTileTypography);
         });
+    </script>
+
+    <!-- Floating Bottom-Right WhatsApp Button -->
+    <a href="https://wa.me/971558285216" target="_blank" rel="noopener noreferrer" aria-label="Chat with Stars Garage on WhatsApp" class="fixed bottom-20 right-5 z-50 inline-flex items-center min-h-[44px] gap-2.5 px-4 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xl ring-2 ring-white transition-transform duration-150 hover:scale-105">
+        <i data-lucide="message-circle" class="w-5 h-5 shrink-0"></i>
+        <span class="hidden sm:inline">WhatsApp</span>
+    </a>
+
+    <script>
+    (function() {
+        const HOURS_HOLIDAYS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTlBENRCk8IicNie7MDvgIBsY_zBYPPNixQE2qCcZcXF8M19pseu0-ZJl-xJQSXY1zVL7VR28yWRdep/pub?output=csv';
+        const FALLBACK_SCHEDULE_ROWS = [
+            { day: 'Sat', shift_1: '08:00-13:00', shift_2: '15:00-21:00', active: 'yes' },
+            { day: 'Sun', shift_1: '08:00-13:00', shift_2: '15:00-21:00', active: 'yes' },
+            { day: 'Mon', shift_1: '08:00-13:00', shift_2: '15:00-21:00', active: 'yes' },
+            { day: 'Tue', shift_1: '08:00-13:00', shift_2: '15:00-21:00', active: 'yes' },
+            { day: 'Wed', shift_1: '08:00-13:00', shift_2: '15:00-21:00', active: 'yes' },
+            { day: 'Thu', shift_1: '08:00-13:00', shift_2: '15:00-21:00', active: 'yes' },
+            { day: 'Fri', shift_1: '08:00-11:00', shift_2: '', active: 'yes' }
+        ];
+        function parseCSV(text) {
+            const rows = []; let row = []; let cell = ''; let inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i], next = text[i + 1];
+                if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+                else if (ch === '"') { inQuotes = !inQuotes; }
+                else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
+                else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+                    if (ch === '\r' && next === '\n') i++;
+                    if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
+                    row = []; cell = '';
+                } else { cell += ch; }
+            }
+            if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
+            if (!rows.length) return [];
+            const headers = rows.shift().map(h => h.trim().toLowerCase());
+            return rows.filter(r => r.some(v => v)).map(r => Object.fromEntries(headers.map((h, idx) => [h, r[idx] ?? ''])));
+        }
+        function parseHM(s) {
+            const m = String(s || '').trim().match(/^(\d{1,2}):(\d{2})$/);
+            return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null;
+        }
+        function fmt12(mins) {
+            const h24 = Math.floor(mins / 60) % 24, min = mins % 60;
+            const p = h24 >= 12 ? 'PM' : 'AM', h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+            return `${h12}:${String(min).padStart(2, '0')} ${p}`;
+        }
+        function buildMaps(schedRows, holRows) {
+            const dayMap = { sun:'Sun',mon:'Mon',tue:'Tue',wed:'Wed',thu:'Thu',fri:'Fri',sat:'Sat' };
+            const sched = { Sun:[],Mon:[],Tue:[],Wed:[],Thu:[],Fri:[],Sat:[] };
+            (schedRows || []).forEach(r => {
+                if (((r.active || 'yes').toLowerCase()) !== 'yes') return;
+                const d = dayMap[String(r.day || '').trim().slice(0,3).toLowerCase()];
+                if (!d) return;
+                ['shift_1','shift_2'].forEach(k => {
+                    const parts = String(r[k] || '').split(/[-–—]/).map(s => s.trim());
+                    if (parts.length >= 2) {
+                        const a = parseHM(parts[0]), b = parseHM(parts[1]);
+                        if (a !== null && b !== null && b > a) sched[d].push({ start:a, end:b, label:fmt12(a) });
+                    }
+                });
+            });
+            const hol = {};
+            (holRows || []).forEach(r => {
+                if (((r.active || 'yes').toLowerCase()) !== 'yes') return;
+                const k = String(r.holiday_date || r.date || '').trim();
+                if (/^\d{4}-\d{2}-\d{2}$/.test(k)) hol[k] = String(r.holiday_name || r.name || 'Holiday Closure').trim();
+            });
+            return { sched, hol };
+        }
+        function renderStatus(sched, hol) {
+            const box = document.getElementById('live-status-box');
+            const dot = document.getElementById('live-status-dot');
+            const main = document.getElementById('live-status-main');
+            const next = document.getElementById('live-next-open');
+            if (!box || !dot || !main || !next) return;
+            const now = new Date();
+            const parts = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Dubai', year:'numeric', month:'2-digit', day:'2-digit', weekday:'short', hour:'2-digit', minute:'2-digit', hour12:false }).formatToParts(now);
+            const y = parts.find(p=>p.type==='year')?.value||'2026', m = parts.find(p=>p.type==='month')?.value||'01', d = parts.find(p=>p.type==='day')?.value||'01';
+            const key = `${y}-${m}-${d}`;
+            const wd = parts.find(p=>p.type==='weekday')?.value||'Sun';
+            const mins = parseInt(parts.find(p=>p.type==='hour')?.value||'0',10)*60 + parseInt(parts.find(p=>p.type==='minute')?.value||'0',10);
+            if (hol[key]) {
+                box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red mb-6';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
+                main.textContent = `CLOSED NOW — ${hol[key]}`; next.textContent = ''; return;
+            }
+            const shifts = sched[wd] || [];
+            const active = shifts.find(s => mins >= s.start && mins < s.end);
+            if (active) {
+                box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 mb-6';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0';
+                main.textContent = 'OPEN NOW'; next.textContent = '• Workshop bays active in Ajman'; return;
+            }
+            const later = shifts.find(s => mins < s.start);
+            box.className = 'inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-lightRed border border-red-200 text-xs font-bold text-brand-red mb-6';
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-brand-red shrink-0';
+            main.textContent = 'CLOSED NOW';
+            next.textContent = later ? `• Next open today at ${later.label}` : '• Check UAE shift schedule';
+        }
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (window.lucide) lucide.createIcons();
+            const fb = buildMaps(FALLBACK_SCHEDULE_ROWS, []);
+            renderStatus(fb.sched, fb.hol);
+            try {
+                const res = await fetch(`${HOURS_HOLIDAYS_CSV_URL}&t=${Date.now()}`, { cache:'no-store' });
+                if (res.ok) {
+                    const rows = parseCSV(await res.text());
+                    const schedRows = rows.filter(r => (r.record_type || r.type || '').toLowerCase() === 'schedule' || r.day);
+                    const holRows = rows.filter(r => (r.record_type || r.type || '').toLowerCase() === 'holiday' || r.holiday_date);
+                    const built = buildMaps(schedRows.length ? schedRows : FALLBACK_SCHEDULE_ROWS, holRows);
+                    renderStatus(built.sched, built.hol);
+                }
+            } catch (_) {}
+        });
+    })();
     </script>
 </body>
 </html>
